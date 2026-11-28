@@ -9,11 +9,11 @@
 #include <Frame.hpp>
 #include <ImgScaler.hpp>
 
-class OpenGLDrawable final : public QWidget
+class QPainterDrawable final : public QWidget
 {
 public:
-    OpenGLDrawable(class QPainterWriter &);
-    ~OpenGLDrawable();
+    QPainterDrawable(class QPainterWriter &);
+    ~QPainterDrawable();
 
     void draw(const Frame &newVideoFrame, bool, bool);
 
@@ -37,7 +37,7 @@ private:
 
 class QPainterWriter final : public VideoWriter
 {
-    friend class OpenGLDrawable;
+    friend class QPainterDrawable;
 public:
     QPainterWriter(Module &);
 private:
@@ -62,7 +62,7 @@ private:
     int outW, outH, flip;
     double aspect_ratio, zoom;
 
-    OpenGLDrawable *drawable;
+    QPainterDrawable *drawable;
 };
 
 #define QPainterWriterName "QPainter"

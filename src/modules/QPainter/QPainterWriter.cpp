@@ -7,7 +7,7 @@
 #include <Frame.hpp>
 #include <Functions.hpp>
 
-OpenGLDrawable::OpenGLDrawable(QPainterWriter &writer) :
+QPainterDrawable::QPainterDrawable(QPainterWriter &writer) :
     writer(writer)
 {
     grabGesture(Qt::PinchGesture);
@@ -15,10 +15,10 @@ OpenGLDrawable::OpenGLDrawable(QPainterWriter &writer) :
     setMouseTracking(true);
     setPalette(Qt::black);
 }
-OpenGLDrawable::~OpenGLDrawable()
+QPainterDrawable::~QPainterDrawable()
 {}
 
-void OpenGLDrawable::draw(const Frame &newVideoFrame, bool canRepaint, bool entireScreen)
+void QPainterDrawable::draw(const Frame &newVideoFrame, bool canRepaint, bool entireScreen)
 {
     if (!newVideoFrame.isEmpty())
         videoFrame = newVideoFrame;
@@ -56,7 +56,7 @@ void OpenGLDrawable::draw(const Frame &newVideoFrame, bool canRepaint, bool enti
         update();
 }
 
-void OpenGLDrawable::resizeEvent(QResizeEvent *e)
+void QPainterDrawable::resizeEvent(QResizeEvent *e)
 {
     const qreal dpr = devicePixelRatioF();
     Functions::getImageSize(writer.aspect_ratio, writer.zoom, width(), height(), W, H, &X, &Y);
@@ -67,7 +67,7 @@ void OpenGLDrawable::resizeEvent(QResizeEvent *e)
 
     draw(Frame(), e ? false : true, true);
 }
-void OpenGLDrawable::paintEvent(QPaintEvent *)
+void QPainterDrawable::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
 
@@ -85,7 +85,7 @@ void OpenGLDrawable::paintEvent(QPaintEvent *)
         Functions::paintOSD(true, osd_list, W * dpr / writer.outW, H * dpr / writer.outH, p);
     }
 }
-bool OpenGLDrawable::event(QEvent *e)
+bool QPainterDrawable::event(QEvent *e)
 {
     /* Pass gesture and touch event to the parent */
     switch (e->type())
@@ -135,7 +135,7 @@ bool QPainterWriter::readyWrite() const
 bool QPainterWriter::processParams(bool *)
 {
     if (!drawable)
-        drawable = new OpenGLDrawable(*this);
+        drawable = new QPainterDrawable(*this);
 
     bool doResizeEvent = false;
 
