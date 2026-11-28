@@ -19,18 +19,26 @@ public:
 
     void resizeEvent(QResizeEvent *) override;
 
+    void mousePressEvent(QMouseEvent *) override;
+    void mouseMoveEvent(QMouseEvent *) override;
+    void mouseReleaseEvent(QMouseEvent *) override;
+
+    void resetOffsets();
+
     Frame videoFrame;
     QMPlay2OSDList osd_list;
-    int Brightness, Contrast;
+    int Brightness {}, Contrast {}, Gamma {};
 private:
     void paintEvent(QPaintEvent *) override;
     bool event(QEvent *) override;
 
-    int X, Y, W, H, imgW, imgH;
+    int X {}, Y {}, W {}, H {}, imgW {}, imgH {};
+    int osdX {}, osdY {}, osdW {}, osdH {};
     QPainterWriter &writer;
     QImage img;
     ImgScaler imgScaler;
-    bool m_scaleByQt = false;
+    QPoint m_videoOffset {}, m_osdOffset {}, m_mousePos {};
+    bool m_smoothTransform {}, m_moveVideo {}, m_moveOSD {};
 };
 
 /**/
@@ -59,10 +67,11 @@ private:
 
     /**/
 
-    int outW, outH, flip;
-    double aspect_ratio, zoom;
+    int outW {-1}, outH {-1}, flip {};
+    bool m_rotate90 {};
+    double aspect_ratio {}, zoom {};
 
-    QPainterDrawable *drawable;
+    QPainterDrawable *drawable {};
 };
 
 #define QPainterWriterName "QPainter"

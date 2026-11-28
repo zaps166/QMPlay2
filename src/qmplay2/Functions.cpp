@@ -506,16 +506,27 @@ QPixmap Functions::applyBlur(const QPixmap &input, const qreal blurRadius)
     return blurred;
 }
 
-void Functions::ImageEQ(int Contrast, int Brightness, quint8 *imageBits, unsigned bitsCount)
+void Functions::ImageEQ(int Contrast, int Brightness, int Gamma, quint8 *imageBits, unsigned bitsCount)
 {
     auto clip8 = [](int val)->quint8 {
-        return val > 255 ? (quint8)255 : (val < 0 ? (quint8)0 : val);
+        return clamp(val, 0, 255);
     };
+
+    const float gamma = sliderValueToGamma(Gamma);
+    const bool useGamma = !qFuzzyCompare(gamma, 1.0f);
+
+    quint8 lut[256];
+    for (int i = 0; i < 256; ++i)
+    {
+        lut[i] = clip8((i - 127) * Contrast / 100 + 127 + Brightness);
+        if (useGamma)
+            lut[i] = clip8(std::pow(lut[i] / 255.0f, 1.0f / gamma) * 255.0f);
+    }
     for (unsigned i = 0; i < bitsCount; i += 4)
     {
-        imageBits[i+0] = clip8((imageBits[i+0] - 127) * Contrast / 100 + 127 + Brightness);
-        imageBits[i+1] = clip8((imageBits[i+1] - 127) * Contrast / 100 + 127 + Brightness);
-        imageBits[i+2] = clip8((imageBits[i+2] - 127) * Contrast / 100 + 127 + Brightness);
+        imageBits[i + 0] = lut[imageBits[i + 0]];
+        imageBits[i + 1] = lut[imageBits[i + 1]];
+        imageBits[i + 2] = lut[imageBits[i + 2]];
     }
 }
 int Functions::scaleEQValue(int val, int min, int max)

@@ -44,6 +44,7 @@
 # include <atomic>
 # include <memory>
 # include <vector>
+# include <cmath>
 # include <array>
 # include <deque>
 # include <mutex>
@@ -72,7 +73,6 @@ extern "C" {
 # include <stdlib.h>
 # include <string.h>
 # include <stdio.h>
-# include <math.h>
 
 # include <time.h>
 
