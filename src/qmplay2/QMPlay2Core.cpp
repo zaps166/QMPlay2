@@ -316,12 +316,6 @@ void QMPlay2CoreClass::init(bool loadModulesAndGpu, bool modulesInSubdirs, const
                     CreateQMPlay2ModuleInstance createQMPlay2ModuleInstance = (CreateQMPlay2ModuleInstance)lib.resolve("createQMPlay2ModuleInstance");
 
                     const auto checkModuleAPIVersion = [&](const quint32 v)->bool {
-                        const quint8 moduleApiVersion = (v & 0xFF);
-                        if (moduleApiVersion != QMPLAY2_MODULES_API_VERSION)
-                        {
-                            log(fInfo.fileName() + " - " + tr("mismatch module API version"), AddTimeToLog | ErrorLog | SaveLog);
-                            return false;
-                        }
                         const quint8 qtMajorVersion = ((v >> 24) & 0xFF);
                         const quint8 qtMinorVersion = ((v >> 16) & 0xFF);
                         if (qtMajorVersion != QT_VERSION_MAJOR || qtMinorVersion < QT_VERSION_MINOR)

@@ -118,12 +118,10 @@ void Module::setInstance()
 
 /**/
 
-#define QMPLAY2_MODULES_API_VERSION 32
-
 #define QMPLAY2_EXPORT_MODULE(ModuleClass) \
     extern "C" Q_DECL_EXPORT quint32 getQMPlay2ModuleAPIVersion() \
     { \
-        return (QT_VERSION << 8) | QMPLAY2_MODULES_API_VERSION; \
+        return (QT_VERSION << 8); \
     } \
     extern "C" Q_DECL_EXPORT Module *createQMPlay2ModuleInstance() \
     { \
