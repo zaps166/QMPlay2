@@ -29,7 +29,6 @@ set(QMPLAY2_HDR
     SndResampler.hpp
     VideoWriter.hpp
     SubsDec.hpp
-    ByteArray.hpp
     Packet.hpp
     Frame.hpp
     StreamInfo.hpp

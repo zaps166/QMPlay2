@@ -3,7 +3,6 @@
 
 #include <PCM.hpp>
 
-#include <ByteArray.hpp>
 #include <Packet.hpp>
 #include <Reader.hpp>
 
@@ -76,32 +75,61 @@ bool PCM::read(Packet &decoded, int &idx)
     const int samples_with_channels = dataBA.size() / bytes[fmt];
     decoded.resize(samples_with_channels * sizeof(float));
     float *decoded_data = (float *)decoded.data();
-    ByteArray data(dataBA.constData(), dataBA.size(), bigEndian);
+    const auto *src = reinterpret_cast<const quint8 *>(dataBA.constData());
+    const auto getU32 = [src, be = bigEndian](int i) -> quint32 {
+        const auto *p = src + 4 * i;
+        return be
+            ? qFromBigEndian<quint32>(p)
+            : qFromLittleEndian<quint32>(p)
+        ;
+    };
     switch (fmt)
     {
         case PCM_U8:
             for (int i = 0; i < samples_with_channels; i++)
-                decoded_data[i] = (data.getBYTE() - 0x7F) / 128.0f;
+                decoded_data[i] = (src[i] - 0x7F) / 128.0f;
             break;
         case PCM_S8:
             for (int i = 0; i < samples_with_channels; i++)
-                decoded_data[i] = (qint8)data.getBYTE() / 128.0f;
+                decoded_data[i] = static_cast<qint8>(src[i]) / 128.0f;
             break;
         case PCM_S16:
             for (int i = 0; i < samples_with_channels; i++)
-                decoded_data[i] = (qint16)data.getWORD() / 32768.0f;
+            {
+                const auto *p = src + 2 * i;
+                const quint16 v = bigEndian
+                    ? qFromBigEndian<quint16>(p)
+                    : qFromLittleEndian<quint16>(p)
+                ;
+                decoded_data[i] = static_cast<qint16>(v) / 32768.0f;
+            }
             break;
         case PCM_S24:
             for (int i = 0; i < samples_with_channels; i++)
-                decoded_data[i] = (qint32)data.get24bAs32b() / 2147483648.0f;
+            {
+                const auto *p = src + 3 * i;
+                const quint32 v = bigEndian
+                    ? (static_cast<quint32>(p[0]) << 24) | (static_cast<quint32>(p[1]) << 16) | (static_cast<quint32>(p[2]) << 8)
+                    : (static_cast<quint32>(p[0]) << 8) | (static_cast<quint32>(p[1]) << 16) | (static_cast<quint32>(p[2]) << 24)
+                ;
+                decoded_data[i] = static_cast<qint32>(v) / 2147483648.0f;
+            }
             break;
         case PCM_S32:
             for (int i = 0; i < samples_with_channels; i++)
-                decoded_data[i] = (qint32)data.getDWORD() / 2147483648.0f;
+                decoded_data[i] = static_cast<qint32>(getU32(i)) / 2147483648.0f;
             break;
         case PCM_FLT:
             for (int i = 0; i < samples_with_channels; i++)
-                decoded_data[i] = data.getFloat();
+            {
+                union
+                {
+                    quint32 u32;
+                    float flt;
+                } v;
+                v.u32 = getU32(i);
+                decoded_data[i] = v.flt;
+            }
             break;
         default:
             break;
