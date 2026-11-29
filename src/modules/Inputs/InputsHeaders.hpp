@@ -19,6 +19,7 @@
 # include <QComboBox>
 # include <QGroupBox>
 # include <QLineEdit>
+# include <QtEndian>
 # include <QSpinBox>
 # include <QDialog>
 # include <QLabel>
