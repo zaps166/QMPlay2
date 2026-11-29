@@ -413,7 +413,6 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
         m_hideArtistMetadata->setChecked(QMPSettings.getBool("HideArtistMetadata"));
         m_displayOnlyFileName->setChecked(QMPSettings.getBool("DisplayOnlyFileName"));
         m_skipPlaylistsWithinFiles->setChecked(QMPSettings.getBool("SkipPlaylistsWithinFiles"));
-        m_restoreRepeatMode->setChecked(QMPSettings.getBool("RestoreRepeatMode"));
         m_stillImages->setChecked(QMPSettings.getBool("StillImages"));
 
         m_proxyB->setChecked(QMPSettings.getBool("Proxy/Use"));
@@ -595,6 +594,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
 
         m_showBufferedTimeOnSlider->setChecked(QMPSettings.getBool("ShowBufferedTimeOnSlider"));
         m_savePos->setChecked(QMPSettings.getBool("SavePos"));
+        m_restoreRepeatMode->setChecked(QMPSettings.getBool("RestoreRepeatMode"));
         m_keepSubtitlesDelay->setChecked(QMPSettings.getBool("KeepSubtitlesDelay"));
         m_keepSubtitlesScale->setChecked(QMPSettings.getBool("KeepSubtitlesScale"));
         m_keepVideoDelay->setChecked(QMPSettings.getBool("KeepVideoDelay"));
@@ -905,7 +905,6 @@ void SettingsWidget::setupGeneralUi(QWidget *GeneralSettings)
     m_hideArtistMetadata = new QCheckBox(generalScrollAreaWidgetContents);
     m_displayOnlyFileName = new QCheckBox(generalScrollAreaWidgetContents);
     m_skipPlaylistsWithinFiles = new QCheckBox(generalScrollAreaWidgetContents);
-    m_restoreRepeatMode = new QCheckBox(generalScrollAreaWidgetContents);
     m_stillImages = new QCheckBox(generalScrollAreaWidgetContents);
     m_trayNotifiesDefault = new QCheckBox(generalScrollAreaWidgetContents);
     m_autoDelNonGroupEntries = new QCheckBox(generalScrollAreaWidgetContents);
@@ -976,7 +975,7 @@ void SettingsWidget::setupGeneralUi(QWidget *GeneralSettings)
 
     generalGridLayout->addLayout(generalFormLayout, 0, 0, 1, 2);
     generalGridLayout->addWidget(m_showCoversGB, 1, 0, 1, 1);
-    generalGridLayout->addItem(generalHorizontalSpacer, 1, 1, 19, 1);
+    generalGridLayout->addItem(generalHorizontalSpacer, 1, 1, 18, 1);
     generalGridLayout->addWidget(m_autoUpdatesB, 2, 0, 1, 1);
     generalGridLayout->addWidget(m_autoOpenVideoWindowB, 3, 0, 1, 1);
     generalGridLayout->addWidget(m_autoRestoreMainWindowOnVideoB, 4, 0, 1, 1);
@@ -986,16 +985,15 @@ void SettingsWidget::setupGeneralUi(QWidget *GeneralSettings)
     generalGridLayout->addWidget(m_hideArtistMetadata, 8, 0, 1, 1);
     generalGridLayout->addWidget(m_displayOnlyFileName, 9, 0, 1, 1);
     generalGridLayout->addWidget(m_skipPlaylistsWithinFiles, 10, 0, 1, 1);
-    generalGridLayout->addWidget(m_restoreRepeatMode, 11, 0, 1, 1);
-    generalGridLayout->addWidget(m_stillImages, 12, 0, 1, 1);
-    generalGridLayout->addWidget(m_trayNotifiesDefault, 13, 0, 1, 1);
-    generalGridLayout->addWidget(m_autoDelNonGroupEntries, 14, 0, 1, 1);
-    generalGridLayout->addWidget(m_fullscreenPanelsRightSideB, 15, 0, 1, 1);
-    generalGridLayout->addWidget(m_hideLogoB, 16, 0, 1, 1);
-    generalGridLayout->addWidget(m_proxyB, 17, 0, 1, 1);
-    generalGridLayout->addLayout(generalHorizontalLayout3, 18, 0, 1, 1);
-    generalGridLayout->addWidget(m_ytDlGB, 19, 0, 1, 1);
-    generalGridLayout->addItem(generalVerticalSpacer, 20, 0, 1, 2);
+    generalGridLayout->addWidget(m_stillImages, 11, 0, 1, 1);
+    generalGridLayout->addWidget(m_trayNotifiesDefault, 12, 0, 1, 1);
+    generalGridLayout->addWidget(m_autoDelNonGroupEntries, 13, 0, 1, 1);
+    generalGridLayout->addWidget(m_fullscreenPanelsRightSideB, 14, 0, 1, 1);
+    generalGridLayout->addWidget(m_hideLogoB, 15, 0, 1, 1);
+    generalGridLayout->addWidget(m_proxyB, 16, 0, 1, 1);
+    generalGridLayout->addLayout(generalHorizontalLayout3, 17, 0, 1, 1);
+    generalGridLayout->addWidget(m_ytDlGB, 18, 0, 1, 1);
+    generalGridLayout->addItem(generalVerticalSpacer, 19, 0, 1, 2);
 
     generalScrollArea->setWidget(generalScrollAreaWidgetContents);
     generalLayout->addWidget(generalScrollArea);
@@ -1024,7 +1022,6 @@ void SettingsWidget::setupGeneralUi(QWidget *GeneralSettings)
     m_tabsNorths->setText(tr("Show tabs at the top of the main window"));
     m_allowOnlyOneInstance->setText(tr("Allow only one instance"));
     m_displayOnlyFileName->setText(tr("Always only display file names in playlist"));
-    m_restoreRepeatMode->setText(tr("Remember repeat mode"));
     m_proxyB->setTitle(tr("Use proxy server"));
     m_proxyLoginB->setTitle(tr("Proxy server needs login"));
     m_proxyUserE->setPlaceholderText(tr("User name"));
@@ -1250,6 +1247,7 @@ void SettingsWidget::setupPlaybackUi(QWidget *PlaybackSettings)
     m_keepARatio = new QCheckBox(playbackScrollAreaWidgetContents);
     m_showBufferedTimeOnSlider = new QCheckBox(playbackScrollAreaWidgetContents);
     m_savePos = new QCheckBox(playbackScrollAreaWidgetContents);
+    m_restoreRepeatMode = new QCheckBox(playbackScrollAreaWidgetContents);
     m_keepSubtitlesDelay = new QCheckBox(playbackScrollAreaWidgetContents);
     m_keepSubtitlesScale = new QCheckBox(playbackScrollAreaWidgetContents);
     m_keepSpeed = new QCheckBox(playbackScrollAreaWidgetContents);
@@ -1280,22 +1278,23 @@ void SettingsWidget::setupPlaybackUi(QWidget *PlaybackSettings)
     playbackGridLayout->addWidget(m_keepARatio, 5, 0, 1, 2);
     playbackGridLayout->addWidget(m_showBufferedTimeOnSlider, 7, 0, 1, 1);
     playbackGridLayout->addWidget(m_savePos, 8, 0, 1, 2);
-    playbackGridLayout->addWidget(m_keepSubtitlesDelay, 9, 0, 1, 2);
-    playbackGridLayout->addWidget(m_keepSubtitlesScale, 10, 0, 1, 2);
-    playbackGridLayout->addWidget(m_keepSpeed, 11, 0, 1, 2);
-    playbackGridLayout->addWidget(m_keepVideoDelay, 12, 0, 1, 2);
-    playbackGridLayout->addWidget(m_syncVtoA, 13, 0, 1, 2);
-    playbackGridLayout->addWidget(m_silence, 14, 0, 1, 2);
-    playbackGridLayout->addWidget(m_restoreVideoEq, 15, 0, 1, 2);
-    playbackGridLayout->addWidget(m_ignorePlaybackError, 17, 0, 1, 2);
-    playbackGridLayout->addWidget(m_leftMouseTogglePlay, 18, 0, 1, 1);
-    playbackGridLayout->addWidget(m_middleMouseToggleFullscreen, 19, 0, 1, 1);
-    playbackGridLayout->addWidget(m_accurateSeekB, 20, 0, 1, 1);
-    playbackGridLayout->addWidget(m_unpauseWhenSeekingB, 21, 0, 1, 1);
-    playbackGridLayout->addWidget(m_restoreAVSStateB, 22, 0, 1, 1);
-    playbackGridLayout->addWidget(m_disableSubtitlesAtStartup, 23, 0, 1, 1);
-    playbackGridLayout->addItem(playbackVerticalSpacer, 24, 1, 1, 1);
-    playbackGridLayout->addWidget(m_storeUrlPosB, 25, 0, 1, 1);
+    playbackGridLayout->addWidget(m_restoreRepeatMode, 9, 0, 1, 1);
+    playbackGridLayout->addWidget(m_keepSubtitlesDelay, 10, 0, 1, 2);
+    playbackGridLayout->addWidget(m_keepSubtitlesScale, 11, 0, 1, 2);
+    playbackGridLayout->addWidget(m_keepSpeed, 12, 0, 1, 2);
+    playbackGridLayout->addWidget(m_keepVideoDelay, 13, 0, 1, 2);
+    playbackGridLayout->addWidget(m_syncVtoA, 14, 0, 1, 2);
+    playbackGridLayout->addWidget(m_silence, 15, 0, 1, 2);
+    playbackGridLayout->addWidget(m_restoreVideoEq, 16, 0, 1, 2);
+    playbackGridLayout->addWidget(m_ignorePlaybackError, 18, 0, 1, 2);
+    playbackGridLayout->addWidget(m_leftMouseTogglePlay, 19, 0, 1, 1);
+    playbackGridLayout->addWidget(m_middleMouseToggleFullscreen, 20, 0, 1, 1);
+    playbackGridLayout->addWidget(m_accurateSeekB, 21, 0, 1, 1);
+    playbackGridLayout->addWidget(m_unpauseWhenSeekingB, 22, 0, 1, 1);
+    playbackGridLayout->addWidget(m_restoreAVSStateB, 23, 0, 1, 1);
+    playbackGridLayout->addWidget(m_disableSubtitlesAtStartup, 24, 0, 1, 1);
+    playbackGridLayout->addItem(playbackVerticalSpacer, 25, 1, 1, 1);
+    playbackGridLayout->addWidget(m_storeUrlPosB, 26, 0, 1, 1);
 
     playbackScrollArea->setWidget(playbackScrollAreaWidgetContents);
     playbackLayout->addWidget(playbackScrollArea);
@@ -1346,6 +1345,7 @@ void SettingsWidget::setupPlaybackUi(QWidget *PlaybackSettings)
     m_accurateSeekB->setText(tr("Accurate seeking"));
     m_ignorePlaybackError->setText(tr("Play next entry after playback error"));
     m_savePos->setText(tr("Continue last playback when program starts"));
+    m_restoreRepeatMode->setText(tr("Remember repeat mode"));
     m_wheelActionB->setTitle(tr("Mouse wheel action on video dock"));
     m_wheelSeekB->setText(tr("Mouse wheel scrolls music/movie"));
     m_wheelVolumeB->setText(tr("Mouse wheel changes the volume"));
@@ -1835,7 +1835,6 @@ void SettingsWidget::apply()
             QMPSettings.set("HideArtistMetadata", m_hideArtistMetadata->isChecked());
             QMPSettings.set("DisplayOnlyFileName", m_displayOnlyFileName->isChecked());
             QMPSettings.set("SkipPlaylistsWithinFiles", m_skipPlaylistsWithinFiles->isChecked());
-            QMPSettings.set("RestoreRepeatMode", m_restoreRepeatMode->isChecked());
             QMPSettings.set("StillImages", m_stillImages->isChecked());
             if (m_trayNotifiesDefault)
                 QMPSettings.set("TrayNotifiesDefault", m_trayNotifiesDefault->isChecked());
@@ -1930,6 +1929,7 @@ void SettingsWidget::apply()
             QMPSettings.set("WheelVolume", m_wheelVolumeB->isChecked());
             QMPSettings.set("ShowBufferedTimeOnSlider", m_showBufferedTimeOnSlider->isChecked());
             QMPSettings.set("SavePos", m_savePos->isChecked());
+            QMPSettings.set("RestoreRepeatMode", m_restoreRepeatMode->isChecked());
             QMPSettings.set("KeepZoom", m_keepZoom->isChecked());
             QMPSettings.set("KeepARatio", m_keepARatio->isChecked());
             QMPSettings.set("KeepSubtitlesDelay", m_keepSubtitlesDelay->isChecked());

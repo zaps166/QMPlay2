@@ -80,7 +80,6 @@ private:
     QCheckBox *m_tabsNorths;
     QCheckBox *m_allowOnlyOneInstance;
     QCheckBox *m_displayOnlyFileName;
-    QCheckBox *m_restoreRepeatMode;
     QGroupBox *m_proxyB;
     QGroupBox *m_proxyLoginB;
     QLineEdit *m_proxyUserE;
@@ -140,6 +139,7 @@ private:
     QCheckBox *m_accurateSeekB;
     QCheckBox *m_ignorePlaybackError;
     QCheckBox *m_savePos;
+    QCheckBox *m_restoreRepeatMode;
     QGroupBox *m_wheelActionB;
     QRadioButton *m_wheelSeekB;
     QRadioButton *m_wheelVolumeB;
