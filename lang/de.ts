@@ -2591,10 +2591,6 @@
         <translation>Zu alte QMPlay2 Bibliothek</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>Nicht übereinstimmende Modul-API-Version</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>Doppelter Modulname</translation>
     </message>
@@ -2865,14 +2861,6 @@ QMPlay2 wird die Symbole nicht vergrößern!</translation>
         <translation>Module</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Anwenden</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Schließen</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Beinhaltet</translation>
     </message>
@@ -2913,6 +2901,18 @@ QMPlay2 wird die Symbole nicht vergrößern!</translation>
         <translation>Verzeichnis wählen</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Löschen der Einstellungen bestätigen</translation>
     </message>
@@ -2923,10 +2923,6 @@ QMPlay2 wird die Symbole nicht vergrößern!</translation>
     <message>
         <source>New language</source>
         <translation>Neue Sprache</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Um die neue Sprache anzuwenden, startet das Programm jetzt neu!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2989,14 +2985,6 @@ Teilweise geprüft wirkt sich nicht auf den Schieberegler aus.</translation>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>OpenGL-Modus ändern</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Um einen neuen OpenGL-Modus einzurichten, wird das Programm erneut gestartet!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Um die Icons zu ändern, wird das Programm neu gestartet!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3409,10 +3397,6 @@ Teilweise geprüft wirkt sich nicht auf den Schieberegler aus.</translation>
     <message>
         <source>Changing renderer</source>
         <translation>Renderer ändern</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Um einen neuen Renderer einzurichten, wird das Programm erneut gestartet!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4019,6 +4003,10 @@ Bei teilweiser Aktivierung wird die Anzahl der Kanäle nicht reduziert.
     <message>
         <source>yes</source>
         <translation>ja</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

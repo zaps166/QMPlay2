@@ -2592,10 +2592,6 @@
         <translation>مكتبة QMPlay2 قديمة جدا</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>عدم تطابق إصدار واجهة برمجة التطبيقات للوحدة</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>اسم الوحدة مكرر</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 لن يقوم بتكبير الأيقونات!</translation>
         <translation>الوحدات</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>تطبيق</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>إغلاق</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>يحتوي</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 لن يقوم بتكبير الأيقونات!</translation>
         <translation>اختيار مجلد</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>تأكيد حذف الإعدادات</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 لن يقوم بتكبير الأيقونات!</translation>
     <message>
         <source>New language</source>
         <translation>لغة جديدة</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>البرنامج بحاجة إلى إعادة تشغيل لتعيين لغة جديدة!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2990,14 +2986,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>تغيير وضع OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>البرنامج بحاجة إلى إعادة التشغيل لتعيين وضع OpenGL الجديد!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>البرنامج بحاجة إلى إعادة التشغيل لتغيير الأيقونات!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>تغيير العارض</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>البرنامج بحاجة إلى إعادة التشغيل لتعيين العارض الجديد!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>نعم</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

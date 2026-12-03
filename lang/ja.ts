@@ -2593,10 +2593,6 @@
         <translation>古いQMPlay2のライブラリです</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>APIのバージョンが違います</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>モジュール名が重複しています</translation>
     </message>
@@ -2867,10 +2863,6 @@ QMPlay2はアイコンを拡大しません！</translation>
         <translation>カバー画像のキャッシュを削除しますか？</translation>
     </message>
     <message>
-        <source>Close</source>
-        <translation>閉じる</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>含まれる</translation>
     </message>
@@ -2919,10 +2911,6 @@ QMPlay2はアイコンを拡大しません！</translation>
         <translation>新しい言語</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>適用</translation>
-    </message>
-    <message>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
@@ -2951,10 +2939,6 @@ QMPlay2はアイコンを拡大しません！</translation>
         <translation>OSDが有効</translation>
     </message>
     <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>新しく言語を設定します。再起動が必要です！</translation>
-    </message>
-    <message>
         <source>Colors and borders</source>
         <translation>色とボーダー</translation>
     </message>
@@ -2969,6 +2953,18 @@ QMPlay2はアイコンを拡大しません！</translation>
     <message>
         <source>Automatically check for updates</source>
         <translation>アップデートをチェックする</translation>
+    </message>
+    <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Confirm &quot;youtube-dl&quot; deletion</source>
@@ -2991,14 +2987,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>OpenGLモードを変更</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>新しくOpenGLモードを設定する。再起動が必要です！</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>アイコンの変更を適用します。再起動が必要です！</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3411,10 +3399,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>レンダラーを変更する</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>新しくレンダラーを設定する。再起動が必要です！</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4022,6 +4006,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>はい</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

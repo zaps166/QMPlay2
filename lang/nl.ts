@@ -2580,10 +2580,6 @@
 <context>
     <name>QMPlay2CoreClass</name>
     <message>
-        <source>mismatch module API version</source>
-        <translation>De api-versie van de module komt niet overeen</translation>
-    </message>
-    <message>
         <source>mismatch module Qt version</source>
         <translation>De Qt-versie van de module komt niet overeen</translation>
     </message>
@@ -2856,14 +2852,6 @@ Pictogrammen worden niet vergroot.</translation>
     <message>
         <source>Settings</source>
         <translation>Instellingen</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>Toepassen</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Sluiten</translation>
     </message>
     <message>
         <source>General settings</source>
@@ -3364,10 +3352,6 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
         <translation>Andere renderer kiezen</translation>
     </message>
     <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Herstart QMPlay2 om de wijziging toe te passen.</translation>
-    </message>
-    <message>
         <source>Vertical synchronization (V-Sync)</source>
         <translation>Verticale synchronisatie (V-Sync)</translation>
     </message>
@@ -3398,10 +3382,6 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Andere OpenGL-modus kiezen</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Herstart QMPlay2 om de wijziging toe te passen.</translation>
     </message>
     <message>
         <source>Use GPU deinterlacing for CPU-decoded video</source>
@@ -3464,20 +3444,24 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
         <translation>Andere taal kiezen</translation>
     </message>
     <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Herstart QMPlay2 om de wijziging toe te passen.</translation>
-    </message>
-    <message>
         <source>Changing icons</source>
         <translation>Andere pictogrammen kiezen</translation>
     </message>
     <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Herstart QMPlay2 om de wijziging toe te passen.</translation>
-    </message>
-    <message>
         <source>Choose directory</source>
         <translation>Kies een map</translation>
+    </message>
+    <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Confirm clearing the cached covers</source>
@@ -4048,6 +4032,10 @@ Deels aankruisen = minder kanalen dan de opgegeven waarde
     <message>
         <source>Publish time</source>
         <translation>Publicatiedatum</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

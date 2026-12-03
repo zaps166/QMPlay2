@@ -2588,10 +2588,6 @@
 <context>
     <name>QMPlay2CoreClass</name>
     <message>
-        <source>mismatch module API version</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>mismatch module Qt version</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2863,14 +2859,6 @@ QMPlay2 will not scale up icons!</source>
     <message>
         <source>Settings</source>
         <translation>Configurações</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>Aplicar</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Fechar</translation>
     </message>
     <message>
         <source>General settings</source>
@@ -3370,10 +3358,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Alterando renderizador</translation>
     </message>
     <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Para configurar um novo renderizador, o programa irá iniciar novamente!</translation>
-    </message>
-    <message>
         <source>Vertical synchronization (V-Sync)</source>
         <translation>Sincronização vertical (V-Sync)</translation>
     </message>
@@ -3404,10 +3388,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Alterando modo OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Para configurar um novo modo OpenGL, o programa irá iniciar novamente!</translation>
     </message>
     <message>
         <source>Use GPU deinterlacing for CPU-decoded video</source>
@@ -3468,20 +3448,24 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Novo idioma</translation>
     </message>
     <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Para configurar um novo idioma, o programa irá iniciar novamente!</translation>
-    </message>
-    <message>
         <source>Changing icons</source>
         <translation>Alterando ícones</translation>
     </message>
     <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Para aplicar a alteração dos ícones, o programa irá iniciar novamente!</translation>
-    </message>
-    <message>
         <source>Choose directory</source>
         <translation>Escolher diretório</translation>
+    </message>
+    <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Confirm clearing the cached covers</source>
@@ -4050,6 +4034,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Publish time</source>
         <translation>Data de publicação</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

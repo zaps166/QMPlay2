@@ -2592,10 +2592,6 @@
         <translation>QMPlay2 函式庫太舊</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>模組應用程式介面版本錯誤搭配</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>重複的模組名稱</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 將不會放大圖示！</translation>
         <translation>模組</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>套用</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>關閉</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>包含</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 將不會放大圖示！</translation>
         <translation>選擇目錄</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>確認刪除設定</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 將不會放大圖示！</translation>
     <message>
         <source>New language</source>
         <translation>新語言</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>設定新語言後將重新啟動！</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2990,14 +2986,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>正在變更 OpenGL 模式</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>要設定新的 OpenGL 模式，將會重新啟動應用程式！</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>要套用圖示變更，將會重新啟動應用程式！</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>正在變更算繪器</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>要設定新的算繪器，將會重新啟動應用程式！</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>確認</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

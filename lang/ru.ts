@@ -2592,10 +2592,6 @@
         <translation>слишком старая библиотека QMPlay2</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>модуль не соответствует версии API</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>повторяющееся имя модуля</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 не будет отображать значки!</translation>
         <translation>Модули</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Применить</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Закрыть</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Содержит</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 не будет отображать значки!</translation>
         <translation>Выбрать каталог</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Подтвердить удаление параметров</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 не будет отображать значки!</translation>
     <message>
         <source>New language</source>
         <translation>Новый язык</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Чтобы установить новый язык, программа должна перезапуститься!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2990,14 +2986,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Смена режима OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Чтобы настроить новый режим OpenGL, программа запустится снова!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Чтобы применить изменение значков, программа запустится снова!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>Смена отрисовщика</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Чтобы настроить новый отрисовщик, программа запустится снова!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>да</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

@@ -2580,10 +2580,6 @@
 <context>
     <name>QMPlay2CoreClass</name>
     <message>
-        <source>mismatch module API version</source>
-        <translation>nem egyező modul API verzió</translation>
-    </message>
-    <message>
         <source>mismatch module Qt version</source>
         <translation>nem egyező modul Qt verzió</translation>
     </message>
@@ -2856,14 +2852,6 @@ A QMPlay2 nem fogja az ikonokat méretezni!</translation>
     <message>
         <source>Settings</source>
         <translation>Beállítások</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>Alkalmaz</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Bezárás</translation>
     </message>
     <message>
         <source>General settings</source>
@@ -3340,16 +3328,24 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
         <translation>Új nyelv</translation>
     </message>
     <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Az új nyelv beállításához a program újraindul!</translation>
-    </message>
-    <message>
         <source>Changing icons</source>
         <translation>Ikonok megváltoztatása</translation>
     </message>
     <message>
         <source>Choose directory</source>
         <translation>Könyvtár választása</translation>
+    </message>
+    <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Confirm clearing the cached covers</source>
@@ -3384,14 +3380,6 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
         <translation>OpenGL mód módosítása</translation>
     </message>
     <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Új OpenGL mód beállításakor a program újraindul!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Az ikonváltoztatás alkalmazásához a program újra fog indulni!</translation>
-    </message>
-    <message>
         <source>Legacy video output priority</source>
         <translation>Örökölt videokimenet prioritás</translation>
     </message>
@@ -3414,10 +3402,6 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
     <message>
         <source>Changing renderer</source>
         <translation>Renderelő módosítása</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Új renderelő beállításakor a program újraindul!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Csak részben ellenőrzött, ha a tartalom a megadott értéknél kevesebb csato
     <message>
         <source>yes</source>
         <translation>igen</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

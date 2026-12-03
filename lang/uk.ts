@@ -2592,10 +2592,6 @@
         <translation>застаріла бібліотека QMPlay2</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>несумісна версія модуля API</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>повторюване ім&apos;я модуля</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 не масштабуватиме іконки!</translation>
         <translation>Модулі</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Застосувати</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Закрити</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Зміст</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 не масштабуватиме іконки!</translation>
         <translation>Вибрати каталог</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Підтвердити видалення параметрів</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 не масштабуватиме іконки!</translation>
     <message>
         <source>New language</source>
         <translation>Нова мова</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Для застосування нової мови програма перезапуститься!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2990,14 +2986,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Змінити режим OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Для застосування нового режиму OpenGL програма перезапуститься!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Для застосування зміни іконок програма перезапуститься!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>Зміна рендера</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Для застосування нового рендера програма перезапуститься!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>так</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

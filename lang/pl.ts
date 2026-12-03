@@ -2592,10 +2592,6 @@
         <translation>przestarzała biblioteka QMPlay2</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>niepasująca wersja API dla modułu</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>zduplikowana nazwa modułu</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 nie będzie skalować ikon!</translation>
         <translation>Moduły</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Zastosuj</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Zamknij</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Zawiera</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 nie będzie skalować ikon!</translation>
         <translation>Wybierz katalog</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation>Zmiana profilu</translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation>Wymagany restart</translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation>Następujące zmiany wymagają restartu programu:</translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Potwierdź usunięcie ustawień</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 nie będzie skalować ikon!</translation>
     <message>
         <source>New language</source>
         <translation>Nowy język</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Aby zastosować nowy język program zostanie uruchomiony ponownie!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2990,14 +2986,6 @@ Częściowo zaznaczone nie wpływa na przeijanie na suwaku.</translation>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Zmiana trybu pracy OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Aby zastosować nowy tryb pracy OpenGL, program uruchomi się ponownie!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Aby zastosować zmianę ikon, program zostanie uruchomiony ponownie!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Częściowo zaznaczone nie wpływa na przeijanie na suwaku.</translation>
     <message>
         <source>Changing renderer</source>
         <translation>Zmiana renderera</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Aby zastosować nowo wybrany renderer, program zostanie uruchomiony ponownie!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Częściowo zaznaczone nie spowoduje zmniejszenia liczby kanałów
     <message>
         <source>yes</source>
         <translation>tak</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation>Oczekiwanie %1 s według wymagań strumienia</translation>
     </message>
     <message>
         <source>Relevance</source>

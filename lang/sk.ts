@@ -2592,10 +2592,6 @@
         <translation>príliš stará knižnica QMPlay2</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>nesedí verzia API v module</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>duplikované meno modulu</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 nebude zväčšovať ikony!</translation>
         <translation>Moduly</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Použiť</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Zavrieť</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Obsahuje</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 nebude zväčšovať ikony!</translation>
         <translation>Vyberte adresár</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Potvrdenie odstránenie nastavení</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 nebude zväčšovať ikony!</translation>
     <message>
         <source>New language</source>
         <translation>Nový jazyk</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Aby bolo možné nastaviť nový jazyk, program sa znova spustí!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2990,14 +2986,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Mením režim OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Aby bolo možné nastaviť nový režim OpenGL, program sa znova spustí!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Aby bolo možné registrovať zmenu konu, program sa znova spustí!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>Mením vykresľovač</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Aby bolo možné nastaviť nový vykresľovač, program sa znova spustí!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4018,6 +4002,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>áno</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

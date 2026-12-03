@@ -2592,10 +2592,6 @@
         <translation>biblioteca QMPlay2 muy antigua</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>la versión de la API del módulo no coincide</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>nombre duplicado de módulo</translation>
     </message>
@@ -2866,10 +2862,6 @@ QMPlay2 will not scale up icons!</source>
         <translation>¿Quieres eliminar todas las portadas en caché?</translation>
     </message>
     <message>
-        <source>Close</source>
-        <translation>Cerrar</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Contiene</translation>
     </message>
@@ -2918,10 +2910,6 @@ QMPlay2 will not scale up icons!</source>
         <translation>Nuevo idioma</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Aplicar</translation>
-    </message>
-    <message>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
@@ -2950,10 +2938,6 @@ QMPlay2 will not scale up icons!</source>
         <translation>OSD habilitado</translation>
     </message>
     <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>¡Para configurar el nuevo idioma, el programa se reiniciará!</translation>
-    </message>
-    <message>
         <source>Colors and borders</source>
         <translation>Colores y bordes</translation>
     </message>
@@ -2968,6 +2952,18 @@ QMPlay2 will not scale up icons!</source>
     <message>
         <source>Automatically check for updates</source>
         <translation>Buscar actualizaciones automáticamente</translation>
+    </message>
+    <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Confirm &quot;youtube-dl&quot; deletion</source>
@@ -2990,14 +2986,6 @@ Parcialmente marcado no afecta a la búsqueda con la barra de progreso.</transla
     <message>
         <source>Changing OpenGL mode</source>
         <translation>Cambiando modo OpenGL</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>¡Para configurar el nuevo modo OpenGL, el programa se reiniciará!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>¡Para aplicar los cambios en los iconos, el programa se reiniciará!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3410,10 +3398,6 @@ Parcialmente marcado no afecta a la búsqueda con la barra de progreso.</transla
     <message>
         <source>Changing renderer</source>
         <translation>Cambiando el renderizador</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>¡Para configurar el nuevo renderizador, el programa se reiniciará!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Parcialmente marcado sólo si el contenido tiene menos canales que el valor espe
     <message>
         <source>yes</source>
         <translation>sí</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

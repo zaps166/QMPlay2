@@ -2602,10 +2602,6 @@
         <translation>QMPlay2 kitaplığı pek eski</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>Modül API sürümü uyuşmuyor</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>Yinelenen modül adı</translation>
     </message>
@@ -2877,14 +2873,6 @@ QMPlay2 simgeleri büyütmeyecek!</translation>
         <translation>Моdüller</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Uygula</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Kapat</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translatorcomment>Modüller listesinde soldaki simgelerin üstünde durunca görünen ipucu ekranında kullanılıyor</translatorcomment>
         <translation>İçerik</translation>
@@ -2928,6 +2916,18 @@ QMPlay2 simgeleri büyütmeyecek!</translation>
         <translation>Dizin seç</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translatorcomment>Onay kutusu başlığı</translatorcomment>
         <translation>Ayarların silinmesini onayla</translation>
@@ -2939,10 +2939,6 @@ QMPlay2 simgeleri büyütmeyecek!</translation>
     <message>
         <source>New language</source>
         <translation>Yeni dil</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Yeni dili ayarlamak için program yeniden başlatılacaktır!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -3007,14 +3003,6 @@ Kısmen işaretli, sürgüde aramayı etkilemez.</translation>
     <message>
         <source>Changing OpenGL mode</source>
         <translation>OpenGL kipini değiştirme</translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>OpenGL kipini ayarlamak için program yeniden başlatılacaktır!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Simge değişikliğini uygulamak için program yeniden başlatılacaktır!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3427,10 +3415,6 @@ Kısmen işaretli, sürgüde aramayı etkilemez.</translation>
     <message>
         <source>Changing renderer</source>
         <translation>İşleyiciyi değiştirme</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Yeni işleyiciyi ayarlamak için program yeniden başlatılacaktır!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4040,6 +4024,10 @@ Yalnızca içeriğin belirtilen değerden daha az kanalı varsa kısmen işaretl
     <message>
         <source>yes</source>
         <translation>evet</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

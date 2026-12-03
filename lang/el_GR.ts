@@ -2592,10 +2592,6 @@
         <translation>Πολύ παλιά βιβλιοθήκη QMPlay2</translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation>Μη συμβατή έκδοση API του module</translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation>Επαναλαμβανόμενο όνομα module</translation>
     </message>
@@ -2866,14 +2862,6 @@ QMPlay2 will not scale up icons!</source>
         <translation>Μονάδες</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Εφαρμογή</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Κλείσιμο</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Περιέχει</translation>
     </message>
@@ -2914,6 +2902,18 @@ QMPlay2 will not scale up icons!</source>
         <translation>Επιλογή φακέλου</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Επιβεβαίωση διαγραφής ρυθμίσεων</translation>
     </message>
@@ -2924,10 +2924,6 @@ QMPlay2 will not scale up icons!</source>
     <message>
         <source>New language</source>
         <translation>Νέα γλώσσα</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Για να ρυθμίσεις νέα γλώσσα, η εφαρμογή θα ξεκινήσει ξανά!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2992,14 +2988,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Αλλαγή λειτουργίας OpenGL</translation>
     </message>
     <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation>Για να ρυθμίσετε νέο τρόπο λειτουργίας OpenGL, η εφαρμογή θα ξεκινήσει ξανά!</translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Για να εφαρμοστεί η αλλαγή των εικονιδίων, η εφαρμογή θα ξεκινήσει ξανά!</translation>
-    </message>
-    <message>
         <source>Legacy video output priority</source>
         <translation>Προτεραιότητα εξόδου βίντεο παλαιού τύπου</translation>
     </message>
@@ -3022,10 +3010,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing renderer</source>
         <translation>Αλλαγή renderer</translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
-        <translation>Για να ρυθμίσετε νέο renderer, η εφαρμογή θα ξεκινήσει ξανά!</translation>
     </message>
     <message>
         <source>Vertical synchronization (V-Sync)</source>
@@ -4020,6 +4004,10 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>yes</source>
         <translation>ναι</translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Relevance</source>

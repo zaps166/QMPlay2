@@ -2589,10 +2589,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>mismatch module API version</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>duplicated module name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2862,14 +2858,6 @@ QMPlay2 will not scale up icons!</source>
         <translation>Modules</translation>
     </message>
     <message>
-        <source>Apply</source>
-        <translation>Appliquer</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Fermer</translation>
-    </message>
-    <message>
         <source>Contains</source>
         <translation>Contient</translation>
     </message>
@@ -2910,6 +2898,18 @@ QMPlay2 will not scale up icons!</source>
         <translation>Choisir le dossier</translation>
     </message>
     <message>
+        <source>Changing profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The following changes require restarting the program:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Confirm settings deletion</source>
         <translation>Suppression des réglages</translation>
     </message>
@@ -2920,10 +2920,6 @@ QMPlay2 will not scale up icons!</source>
     <message>
         <source>New language</source>
         <translation>Nouvelle langue</translation>
-    </message>
-    <message>
-        <source>To set up a new language, the program will start again!</source>
-        <translation>Afin d&apos;appliquer une autre langue, le logiciel va redémarrer!</translation>
     </message>
     <message>
         <source>Video filters</source>
@@ -2985,14 +2981,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Changing OpenGL mode</source>
         <translation></translation>
-    </message>
-    <message>
-        <source>To set up a new OpenGL mode, the program will start again!</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>To apply the icons change, the program will start again!</source>
-        <translation>Appliquer les icônes va redémarrer le programme!</translation>
     </message>
     <message>
         <source>Legacy video output priority</source>
@@ -3404,10 +3392,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Changing renderer</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>To set up a new renderer, the program will start again!</source>
         <translation></translation>
     </message>
     <message>
@@ -4010,6 +3994,10 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Waiting %1 s as required by the stream</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
