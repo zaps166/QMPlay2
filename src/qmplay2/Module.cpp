@@ -14,8 +14,10 @@ Module::SettingsWidget *Module::getSettingsWidget()
     return nullptr;
 }
 
-void Module::videoDeintSave()
-{}
+bool Module::videoDeintSave()
+{
+    return false;
+}
 
 void Module::setInstances(bool &restartPlaying)
 {

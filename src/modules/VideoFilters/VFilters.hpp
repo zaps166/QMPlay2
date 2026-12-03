@@ -32,7 +32,7 @@ public:
     ModuleSettingsWidget(Module &module);
 
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
 private:
     QDoubleSpinBox *const m_minFpsSpinBox;

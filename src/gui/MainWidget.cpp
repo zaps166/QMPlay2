@@ -1420,13 +1420,11 @@ void MainWidget::showSettings(const QString &moduleName)
         if (windowFlags() & Qt::WindowStaysOnTopHint)
             settingsW->setWindowFlag(Qt::WindowStaysOnTopHint);
         settingsW->show();
-        connect(settingsW, &SettingsWidget::settingsChanged, this, [this](int page, bool forceRestart, bool initFilters) {
-            Q_UNUSED(forceRestart);
-            Q_UNUSED(initFilters);
-            if (page == 2)
+        connect(settingsW, &SettingsWidget::settingsChanged, this, [this](SettingsChangeFlags flags) {
+            if (flags.testFlag(SettingsChangeFlag::PlaybackUI))
                 setContinuePlaybackVisibility();
         });
-        connect(settingsW, SIGNAL(settingsChanged(int, bool, bool)), &playC, SLOT(settingsChanged(int, bool, bool)));
+        connect(settingsW, SIGNAL(settingsChanged(SettingsChangeFlags)), &playC, SLOT(settingsChanged(SettingsChangeFlags)));
         connect(settingsW, SIGNAL(setWheelStep(int)), seekS, SLOT(setWheelStep(int)));
         connect(settingsW, SIGNAL(setVolMax(int)), volW, SLOT(setMaximumVolume(int)));
         connect(settingsW, &SettingsWidget::keepDocksSizeChanged, this, [this](bool keepDocksSize) {

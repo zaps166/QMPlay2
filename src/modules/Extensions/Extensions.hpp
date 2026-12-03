@@ -47,7 +47,7 @@ private slots:
     void passwordEdited();
 #endif
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
 #ifdef USE_MPRIS2
     QCheckBox *MPRIS2B;

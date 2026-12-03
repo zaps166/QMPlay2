@@ -19,7 +19,7 @@ public:
 
     void addWidget(QWidget *w);
 
-    void writeSettings();
+    bool writeSettings();
 
 private:
     void setupUi(QWidget *w);

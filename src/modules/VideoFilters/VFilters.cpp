@@ -111,14 +111,16 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module)
     layout->addWidget(fpsDoublerGroup);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
+    bool changed = false;
     double min = m_minFpsSpinBox->value();
     double max = m_maxFpsSpinBox->value();
     if (min < max)
     {
-        sets().set("FPSDoubler/MinFPS", min);
-        sets().set("FPSDoubler/MaxFPS", max);
+        changed |= sets().maybeSet("FPSDoubler/MinFPS", min);
+        changed |= sets().maybeSet("FPSDoubler/MaxFPS", max);
     }
-    sets().set("FPSDoubler/OnlyFullScreen", m_onlyFullScreenCheckBox->isChecked());
+    changed |= sets().maybeSet("FPSDoubler/OnlyFullScreen", m_onlyFullScreenCheckBox->isChecked());
+    return changed;
 }

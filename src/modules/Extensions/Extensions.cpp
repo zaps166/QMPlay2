@@ -248,28 +248,30 @@ void ModuleSettingsWidget::passwordEdited()
 }
 #endif
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
+    bool changed = false;
 #ifdef USE_MPRIS2
-    sets().set("MPRIS2/Enabled", MPRIS2B->isChecked());
+    changed |= sets().maybeSet("MPRIS2/Enabled", MPRIS2B->isChecked());
 #endif
 
 #ifdef USE_YOUTUBE
-    sets().set("YouTube/ShowUserName", userNameB->isChecked());
-    sets().set("YouTube/Subtitles", subtitlesB->isChecked());
-    sets().set("YouTube/QualityPreset", qualityPreset->currentText());
-    sets().set("YouTube/PreferredCodec", m_preferredCodec->currentText());
-    sets().set("YouTube/AllowVp9HDR", m_allowVp9Hdr->isChecked());
+    changed |= sets().maybeSet("YouTube/ShowUserName", userNameB->isChecked());
+    changed |= sets().maybeSet("YouTube/Subtitles", subtitlesB->isChecked());
+    changed |= sets().maybeSet("YouTube/QualityPreset", qualityPreset->currentText());
+    changed |= sets().maybeSet("YouTube/PreferredCodec", m_preferredCodec->currentText());
+    changed |= sets().maybeSet("YouTube/AllowVp9HDR", m_allowVp9Hdr->isChecked());
 #endif
 
 #ifdef USE_LASTFM
-    sets().set("LastFM/DownloadCovers", downloadCoversGB->isChecked());
-    sets().set("LastFM/AllowBigCovers", allowBigCovers->isChecked());
-    sets().set("LastFM/UpdateNowPlayingAndScrobble", updateNowPlayingAndScrobbleB->isChecked() && !loginE->text().isEmpty());
-    sets().set("LastFM/Login", loginE->text());
+    changed |= sets().maybeSet("LastFM/DownloadCovers", downloadCoversGB->isChecked());
+    changed |= sets().maybeSet("LastFM/AllowBigCovers", allowBigCovers->isChecked());
+    changed |= sets().maybeSet("LastFM/UpdateNowPlayingAndScrobble", updateNowPlayingAndScrobbleB->isChecked() && !loginE->text().isEmpty());
+    changed |= sets().maybeSet("LastFM/Login", loginE->text());
     if (loginE->text().isEmpty())
-        sets().set("LastFM/Password", QString());
+        changed |= sets().maybeSet("LastFM/Password", QString());
     else if (!passwordE->text().isEmpty() && passwordE->property("edited").toBool())
-        sets().set("LastFM/Password", QString(QCryptographicHash::hash(passwordE->text().toUtf8(), QCryptographicHash::Md5).toHex()));
+        changed |= sets().maybeSet("LastFM/Password", QString(QCryptographicHash::hash(passwordE->text().toUtf8(), QCryptographicHash::Md5).toHex()));
 #endif
+    return changed;
 }

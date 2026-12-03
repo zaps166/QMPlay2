@@ -128,8 +128,10 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(audioCDB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("AudioCD/CDDB", useCDDB->isChecked());
-    sets().set("AudioCD/CDTEXT", useCDTEXT->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("AudioCD/CDDB", useCDDB->isChecked());
+    changed |= sets().maybeSet("AudioCD/CDTEXT", useCDTEXT->isChecked());
+    return changed;
 }

@@ -165,8 +165,8 @@ AddD::AddD(Settings &sets, QWidget *parent, QObject *moduleSetsW) :
 
 void AddD::save()
 {
-    sets.set("ToneGenerator/srate", getSampleRate());
-    sets.set("ToneGenerator/freqs", getFreqs());
+    sets.maybeSet("ToneGenerator/srate", getSampleRate());
+    sets.maybeSet("ToneGenerator/freqs", getFreqs());
 }
 
 QString AddD::execAndGet()
@@ -270,21 +270,23 @@ void ModuleSettingsWidget::applyFreqs()
     SetInstance<ToneGenerator>();
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
+    bool changed = false;
     toneGenerator->save();
     if (pcmExtsE->text().isEmpty())
         pcmExtsE->setText(g_standartExts);
-    sets().set("PCM", pcmB->isChecked());
-    sets().set("PCM/extensions", pcmExtsE->text().split(';', Qt::SkipEmptyParts));
+    changed |= sets().maybeSet("PCM", pcmB->isChecked());
+    changed |= sets().maybeSet("PCM/extensions", pcmExtsE->text().split(';', Qt::SkipEmptyParts));
     for (int i = 0; i < formatB.size(); ++i)
         if (formatB[i]->isChecked())
         {
-            sets().set("PCM/format", i);
+            changed |= sets().maybeSet("PCM/format", i);
             break;
         }
-    sets().set("PCM/chn", chnB->value());
-    sets().set("PCM/srate", srateB->value());
-    sets().set("PCM/offset", offsetB->value());
-    sets().set("PCM/BE", (bool)endianB->currentIndex());
+    changed |= sets().maybeSet("PCM/chn", chnB->value());
+    changed |= sets().maybeSet("PCM/srate", srateB->value());
+    changed |= sets().maybeSet("PCM/offset", offsetB->value());
+    changed |= sets().maybeSet("PCM/BE", (bool)endianB->currentIndex());
+    return changed;
 }

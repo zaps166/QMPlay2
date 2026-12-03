@@ -45,7 +45,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(ddrawB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("DirectDrawEnabled", ddrawB->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("DirectDrawEnabled", ddrawB->isChecked());
+    return changed;
 }

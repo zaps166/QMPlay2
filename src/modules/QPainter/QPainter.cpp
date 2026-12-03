@@ -45,7 +45,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(enabledB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("Enabled", enabledB->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("Enabled", enabledB->isChecked());
+    return changed;
 }

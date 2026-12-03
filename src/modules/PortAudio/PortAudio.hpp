@@ -30,7 +30,7 @@ public:
     ModuleSettingsWidget(Module &);
 
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     QCheckBox *enabledB;
     QComboBox *devicesB;

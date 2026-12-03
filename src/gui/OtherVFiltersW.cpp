@@ -67,13 +67,14 @@ OtherVFiltersW::OtherVFiltersW(bool hw) :
     }
 }
 
-void OtherVFiltersW::writeSettings()
+bool OtherVFiltersW::writeSettings()
 {
     if (!hw)
     {
         QStringList filters;
         for (int i = 0; i < count(); ++i)
             filters += (item(i)->checkState() == Qt::Checked ? '1' : '0') + item(i)->text();
-        QMPlay2Core.getSettings().set("VideoFilters", filters);
+        return QMPlay2Core.getSettings().maybeSet("VideoFilters", filters);
     }
+    return false;
 }

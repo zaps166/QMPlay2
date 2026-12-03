@@ -195,15 +195,17 @@ FFmpeg::SettingsWidget *FFmpeg::getSettingsWidget()
     return new ModuleSettingsWidget(*this, vkVideoSupported, dxva2Supported, d3d11vaSupported);
 }
 
-void FFmpeg::videoDeintSave()
+bool FFmpeg::videoDeintSave()
 {
+    bool changed = false;
 #if defined(QMPlay2_VAAPI)
     if (m_vaapiDeintMethodB)
     {
-        set("VAAPIDeintMethod", m_vaapiDeintMethodB->currentIndex());
+        changed |= maybeSet("VAAPIDeintMethod", m_vaapiDeintMethodB->currentIndex());
         setInstance<FFDecVAAPI>();
     }
 #endif
+    return changed;
 }
 
 QMPLAY2_EXPORT_MODULE(FFmpeg)
@@ -370,43 +372,45 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module, bool vkVideo, bool dx
     layout->addWidget(decoderB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("DemuxerEnabled", demuxerB->isChecked());
-    sets().set("ReconnectNetwork", reconnectNetworkB->isChecked());
-    sets().set("AllowExperimental", allowExperimentalB->isChecked());
-    sets().set("DecoderEnabled", decoderB->isChecked());
-    sets().set("HurryUP", hurryUpB ->isChecked());
-    sets().set("SkipFrames", skipFramesB->isChecked());
-    sets().set("ForceSkipFrames", forceSkipFramesB->isChecked());
-    sets().set("Threads", threadsB->value());
-    sets().set("LowresValue", lowresB->currentIndex());
-    sets().set("ThreadTypeSlice", thrTypeB->currentIndex());
+    bool changed = false;
+    changed |= sets().maybeSet("DemuxerEnabled", demuxerB->isChecked());
+    changed |= sets().maybeSet("ReconnectNetwork", reconnectNetworkB->isChecked());
+    changed |= sets().maybeSet("AllowExperimental", allowExperimentalB->isChecked());
+    changed |= sets().maybeSet("DecoderEnabled", decoderB->isChecked());
+    changed |= sets().maybeSet("HurryUP", hurryUpB ->isChecked());
+    changed |= sets().maybeSet("SkipFrames", skipFramesB->isChecked());
+    changed |= sets().maybeSet("ForceSkipFrames", forceSkipFramesB->isChecked());
+    changed |= sets().maybeSet("Threads", threadsB->value());
+    changed |= sets().maybeSet("LowresValue", lowresB->currentIndex());
+    changed |= sets().maybeSet("ThreadTypeSlice", thrTypeB->currentIndex());
     if (m_teletextPageB)
-        sets().set("TeletextPage", (m_teletextPageB->value() == m_teletextPageB->minimum()) ? 0 : m_teletextPageB->value());
+        changed |= sets().maybeSet("TeletextPage", (m_teletextPageB->value() == m_teletextPageB->minimum()) ? 0 : m_teletextPageB->value());
     if (m_teletextTransparentB)
-        sets().set("TeletextTransparent", m_teletextTransparentB->isChecked());
+        changed |= sets().maybeSet("TeletextTransparent", m_teletextTransparentB->isChecked());
 #ifdef QMPlay2_VKVIDEO
     if (decoderVKVIDEO)
-        sets().set("DecoderVkVideoEnabled", decoderVKVIDEO->isChecked());
+        changed |= sets().maybeSet("DecoderVkVideoEnabled", decoderVKVIDEO->isChecked());
 #endif
 #ifdef QMPlay2_VAAPI
-    sets().set("DecoderVAAPIEnabled", decoderVAAPIEB->isChecked());
+    changed |= sets().maybeSet("DecoderVAAPIEnabled", decoderVAAPIEB->isChecked());
 #endif
 #ifdef QMPlay2_DXVA2
     if (decoderDXVA2EB)
     {
-        sets().set("DecoderDXVA2Enabled", decoderDXVA2EB->isChecked());
+        changed |= sets().maybeSet("DecoderDXVA2Enabled", decoderDXVA2EB->isChecked());
     }
 #endif
 #ifdef QMPlay2_D3D11VA
     if (decoderD3D11VA)
     {
-        sets().set("DecoderD3D11VAEnabled", decoderD3D11VA->isChecked());
-        sets().set("DecoderD3D11VAZeroCopy", d3d11vaZeroCopy->isChecked());
+        changed |= sets().maybeSet("DecoderD3D11VAEnabled", decoderD3D11VA->isChecked());
+        changed |= sets().maybeSet("DecoderD3D11VAZeroCopy", d3d11vaZeroCopy->isChecked());
     }
 #endif
 #ifdef QMPlay2_VTB
-    sets().set("DecoderVTBEnabled", decoderVTBEB->isChecked());
+    changed |= sets().maybeSet("DecoderVTBEnabled", decoderVTBEB->isChecked());
 #endif
+    return changed;
 }

@@ -88,15 +88,17 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 #endif
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("WriterEnabled", enabledB->isChecked());
-    sets().set("OutputDevice", devicesB->currentIndex() == 0 ? QString() : devicesB->currentText());
-    sets().set("Delay", delayB->value());
+    bool changed = false;
+    changed |= sets().maybeSet("WriterEnabled", enabledB->isChecked());
+    changed |= sets().maybeSet("OutputDevice", devicesB->currentIndex() == 0 ? QString() : devicesB->currentText());
+    changed |= sets().maybeSet("Delay", delayB->value());
 #ifdef Q_OS_WIN
-    sets().set("Exclusive", m_exclusive->isChecked());
+    changed |= sets().maybeSet("Exclusive", m_exclusive->isChecked());
 #endif
 #ifdef Q_OS_MACOS
-    sets().set("BitPerfect", bitPerfect->isChecked());
+    changed |= sets().maybeSet("BitPerfect", bitPerfect->isChecked());
 #endif
+    return changed;
 }

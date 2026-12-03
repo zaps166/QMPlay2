@@ -79,7 +79,7 @@ public:
 private slots:
     void applyFreqs();
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     AddD *toneGenerator;
     QGroupBox *pcmB;

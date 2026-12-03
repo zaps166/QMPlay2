@@ -76,13 +76,15 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addRow(autoMultichnB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("WriterEnabled", enabledB->isChecked());
-    sets().set("AutoFindMultichnDev", autoMultichnB->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("WriterEnabled", enabledB->isChecked());
+    changed |= sets().maybeSet("AutoFindMultichnDev", autoMultichnB->isChecked());
     if (devicesB->currentIndex() > -1)
-        sets().set("OutputDevice", devicesB->itemData(devicesB->currentIndex()).toString());
+        changed |= sets().maybeSet("OutputDevice", devicesB->itemData(devicesB->currentIndex()).toString());
     else
-        sets().set("OutputDevice", "default");
-    sets().set("Delay", delayB->value());
+        changed |= sets().maybeSet("OutputDevice", "default");
+    changed |= sets().maybeSet("Delay", delayB->value());
+    return changed;
 }

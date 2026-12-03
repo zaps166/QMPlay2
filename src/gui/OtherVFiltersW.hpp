@@ -11,7 +11,7 @@ public:
     OtherVFiltersW(bool hw);
     ~OtherVFiltersW() = default;
 
-    void writeSettings();
+    bool writeSettings();
 private:
     bool hw;
 };

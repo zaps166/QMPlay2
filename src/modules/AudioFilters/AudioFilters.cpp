@@ -483,10 +483,12 @@ void ModuleSettingsWidget::defaultSettings()
     compressor();
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("Equalizer/nbits", eqQualityB->currentIndex() + 8);
-    sets().set("Equalizer/count", eqSlidersB->value());
-    sets().set("Equalizer/minFreq", eqMinFreqB->value());
-    sets().set("Equalizer/maxFreq", eqMaxFreqB->value());
+    bool changed = false;
+    changed |= sets().maybeSet("Equalizer/nbits", eqQualityB->currentIndex() + 8);
+    changed |= sets().maybeSet("Equalizer/count", eqSlidersB->value());
+    changed |= sets().maybeSet("Equalizer/minFreq", eqMinFreqB->value());
+    changed |= sets().maybeSet("Equalizer/maxFreq", eqMaxFreqB->value());
+    return changed;
 }

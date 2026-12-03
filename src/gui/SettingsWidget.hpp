@@ -5,10 +5,26 @@
 
 #include <GUIHeaders.hpp>
 
+class Module;
 class Page3;
 class Page4;
 class Page5;
 class Page6;
+
+enum class SettingsChangeFlag
+{
+    RestartPlayback = 1 << 0,
+    InitFilters     = 1 << 1,
+    Renderer        = 1 << 2,
+    Covers          = 1 << 3,
+    Subtitles       = 1 << 4,
+    OSD             = 1 << 5,
+    PlaybackUI      = 1 << 6,
+    InDockW         = 1 << 7,
+};
+Q_DECLARE_FLAGS(SettingsChangeFlags, SettingsChangeFlag)
+Q_DECLARE_OPERATORS_FOR_FLAGS(SettingsChangeFlags)
+Q_DECLARE_METATYPE(SettingsChangeFlags)
 
 struct UiModulesList
 {
@@ -39,6 +55,18 @@ private:
     void setupPlaybackUi(QWidget *w);
     void setupGeneralUi(QWidget *w);
     void setupModulesListUi(QGroupBox *groupB, UiModulesList &ml);
+
+    void ensureUiState();
+    void fillModulesLists();
+
+    void applyGeneral(bool languageChanged);
+    void applyRenderer();
+    void applyPlayback();
+    void applyModules();
+    void applySubtitles();
+    void applyOSD();
+    void applyVideoFilters();
+    void noteRestart(const QString &reason);
 
     void restoreVideoEq();
 
@@ -164,11 +192,20 @@ private:
 
     QWidget *videoEq, *videoEqOriginalParent;
 
+    QStackedWidget *m_moduleWidgetStack = nullptr;
+    QWidget *m_emptyModuleWidget = nullptr;
+    QHash<Module *, QWidget *> m_moduleSettingsWidgets;
+
     bool wasShow;
     int moduleIndex;
 
     std::function<void()> m_setRenderersCurrentIndexFn;
-    std::vector<std::function<void(bool &initFilters)>> m_rendererApplyFunctions;
+    std::vector<std::function<bool()>> m_rendererApplyFunctions;
+
+    QStringList m_restartReasons;
+    QString m_newProfile;
+    SettingsChangeFlags m_changeFlags;
+    int m_activeTab = 0;
 private slots:
     void chStyle();
     void apply();
@@ -192,7 +229,7 @@ private slots:
     void profileListIndexChanged(int index);
     void removeProfile();
 signals:
-    void settingsChanged(int, bool, bool initFilters);
+    void settingsChanged(SettingsChangeFlags flags);
     void setWheelStep(int);
     void setVolMax(int);
     void keepDocksSizeChanged(bool keepDocksSize);

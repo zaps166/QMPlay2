@@ -52,10 +52,12 @@ Module::SettingsWidget *Cuvid::getSettingsWidget()
     return new ModuleSettingsWidget(*this);
 }
 
-void Cuvid::videoDeintSave()
+bool Cuvid::videoDeintSave()
 {
-    set("DeintMethod", m_deintMethodB->currentIndex() + 1);
+    bool changed = false;
+    changed |= maybeSet("DeintMethod", m_deintMethodB->currentIndex() + 1);
     setInstance<CuvidDec>();
+    return changed;
 }
 
 QMPLAY2_EXPORT_MODULE(Cuvid)
@@ -85,11 +87,13 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 #endif
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("Enabled", m_enabledB->isChecked());
-    sets().set("DecodeMPEG4", m_decodeMPEG4->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("Enabled", m_enabledB->isChecked());
+    changed |= sets().maybeSet("DecodeMPEG4", m_decodeMPEG4->isChecked());
 #ifdef Q_OS_WIN
-    sets().set("CheckFirstGPU", m_checkFirstGPU->isChecked());
+    changed |= sets().maybeSet("CheckFirstGPU", m_checkFirstGPU->isChecked());
 #endif
+    return changed;
 }

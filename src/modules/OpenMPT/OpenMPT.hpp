@@ -31,7 +31,7 @@ public:
     ModuleSettingsWidget(Module &);
 
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
 private:
     QCheckBox *m_enabled{nullptr};

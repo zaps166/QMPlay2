@@ -19,7 +19,7 @@ private:
 
     SettingsWidget *getSettingsWidget() override;
 
-    void videoDeintSave() override;
+    bool videoDeintSave() override;
 
     /**/
 
@@ -56,7 +56,7 @@ class ModuleSettingsWidget final : public Module::SettingsWidget
 public:
     ModuleSettingsWidget(Module &module, bool vkVideo, bool dxva2, bool d3d11va);
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     QGroupBox *demuxerB;
     QCheckBox *reconnectNetworkB;

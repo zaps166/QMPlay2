@@ -6,6 +6,7 @@
 #include <GUIHeaders.hpp>
 
 #include <PacketBuffer.hpp>
+#include <SettingsWidget.hpp>
 
 class StreamInfo;
 class QMPlay2OSD;
@@ -167,7 +168,7 @@ private slots:
     void repeatEntry(bool b);
 
     void saveCover();
-    void settingsChanged(int page, bool forceRestart, bool initFilters);
+    void settingsChanged(SettingsChangeFlags flags);
 public:
     void videoResized(const QSize &size);
 

@@ -29,7 +29,7 @@ public:
     ModuleSettingsWidget(Module &module);
 
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     QGroupBox *m_notify;
     QDoubleSpinBox *m_timeoutSB;

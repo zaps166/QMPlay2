@@ -57,9 +57,11 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addRow(tr("XVideo outputs") + ": ", adaptorsB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("Enabled", enabledB->isChecked());
-    sets().set("UseSHM", useSHMB->isChecked());
-    sets().set("Adaptor", adaptorsB->currentIndex() > 0 ? adaptorsB->currentText() : QString());
+    bool changed = false;
+    changed |= sets().maybeSet("Enabled", enabledB->isChecked());
+    changed |= sets().maybeSet("UseSHM", useSHMB->isChecked());
+    changed |= sets().maybeSet("Adaptor", adaptorsB->currentIndex() > 0 ? adaptorsB->currentText() : QString());
+    return changed;
 }

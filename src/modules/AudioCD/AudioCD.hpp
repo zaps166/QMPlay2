@@ -39,7 +39,7 @@ class ModuleSettingsWidget final : public Module::SettingsWidget
 public:
     ModuleSettingsWidget(Module &);
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     QGroupBox *audioCDB;
     QCheckBox *useCDDB, *useCDTEXT;

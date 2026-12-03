@@ -21,7 +21,7 @@ private:
 
     SettingsWidget *getSettingsWidget() override;
 
-    void videoDeintSave() override;
+    bool videoDeintSave() override;
 
     /**/
 
@@ -38,7 +38,7 @@ public:
     ModuleSettingsWidget(Module &module);
 
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     QCheckBox *m_enabledB, *m_decodeMPEG4;
 #ifdef Q_OS_WIN

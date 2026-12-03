@@ -59,8 +59,10 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(xspfEnabledB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("M3U_enabled", m3uEnabledB->isChecked());
-    sets().set("XSPF_enabled", xspfEnabledB->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("M3U_enabled", m3uEnabledB->isChecked());
+    changed |= sets().maybeSet("XSPF_enabled", xspfEnabledB->isChecked());
+    return changed;
 }

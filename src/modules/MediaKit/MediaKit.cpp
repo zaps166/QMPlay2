@@ -56,8 +56,10 @@ ModuleSettingsWidget::ModuleSettingsWidget( Module &module ) :
     layout->addWidget( delayB, 1, 1, 1, 1 );
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set( "WriterEnabled", enabledB->isChecked() );
-    sets().set( "Delay", delayB->value() );
+    bool changed = false;
+    changed |= sets().maybeSet( "WriterEnabled", enabledB->isChecked() );
+    changed |= sets().maybeSet( "Delay", delayB->value() );
+    return changed;
 }

@@ -73,10 +73,12 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(maxLenB, 3, 1, 1, 1);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("SRT_enabled", srtEB->isChecked());
-    sets().set("Classic_enabled", classicEB->isChecked());
-    sets().set("Use_mDVD_FPS", mEB->isChecked());
-    sets().set("Sub_max_s", maxLenB->value());
+    bool changed = false;
+    changed |= sets().maybeSet("SRT_enabled", srtEB->isChecked());
+    changed |= sets().maybeSet("Classic_enabled", classicEB->isChecked());
+    changed |= sets().maybeSet("Use_mDVD_FPS", mEB->isChecked());
+    changed |= sets().maybeSet("Sub_max_s", maxLenB->value());
+    return changed;
 }

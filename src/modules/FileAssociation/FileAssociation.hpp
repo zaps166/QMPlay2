@@ -32,13 +32,14 @@ class ModuleSettingsWidget final : public Module::SettingsWidget
 public:
     ModuleSettingsWidget(Module &);
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
     void addExtension(const QString &, const bool, const bool isPlaylist = false);
 private slots:
     void selectAll();
     void checkSelected();
 private:
     bool ignoreCheck;
+    bool m_registryDirty = false;
 
     QGroupBox *associateB;
     QPushButton *selectAllB;

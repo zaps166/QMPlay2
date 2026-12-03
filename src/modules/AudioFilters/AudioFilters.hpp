@@ -36,7 +36,7 @@ private slots:
     void compressor();
     void defaultSettings();
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     bool restoringDefault;
 

@@ -771,62 +771,44 @@ void PlayClass::saveCover()
     if (demuxThr)
         QMPlay2GUI.saveCover(demuxThr->getCoverFromStream());
 }
-void PlayClass::settingsChanged(int page, bool forceRestart, bool initFilters)
+void PlayClass::settingsChanged(SettingsChangeFlags flags)
 {
     bool restarted = false;
-    switch (page)
+    if (flags.testFlag(SettingsChangeFlag::Covers))
     {
-        case 0: // General settings
-            if (demuxThr)
-            {
-                if (!QMPlay2Core.getSettings().getBool("ShowCovers"))
-                    emit updateImage();
-                else
-                    demuxThr->loadImage();
-            }
-            QMPlay2GUI.updateInDockW();
-            break;
-        case 1: // Renderer settings
-            if (vThr && !vThr->videoWriterSet())
-            {
-                restart();
-                restarted = true;
-            }
-            break;
-        case 2: // Playback settings
-            restart();
-            restarted = true;
-            break;
-        case 3: // Modules
-            if (forceRestart)
-            {
-                restart();
-                restarted = true;
-            }
-            break;
-        case 4: // Subtitles
-            if (ass && subtitlesStream != -1)
-            {
-                ass->setASSStyle();
-                if (vThr)
-                {
-                    vThr->updateSubs();
-                    vThr->processParams();
-                }
-            }
-            break;
-        case 5: // OSD
-            if (ass)
-            {
-                ass->setOSDStyle();
-                osdMutex.lock();
-                if (osd)
-                    ass->getOSD(osd, osd->text(), osd->leftDuration());
-                osdMutex.unlock();
-            }
-            break;
+        if (demuxThr)
+        {
+            if (!QMPlay2Core.getSettings().getBool("ShowCovers"))
+                emit updateImage();
+            else
+                demuxThr->loadImage();
+        }
     }
-    if (initFilters && vThr && !restarted)
+    if (flags.testFlag(SettingsChangeFlag::InDockW))
+        QMPlay2GUI.updateInDockW();
+    if ((flags.testFlag(SettingsChangeFlag::Renderer) && vThr && !vThr->videoWriterSet()) || flags.testFlag(SettingsChangeFlag::RestartPlayback))
+    {
+        restart();
+        restarted = true;
+    }
+    if (flags.testFlag(SettingsChangeFlag::Subtitles) && ass && subtitlesStream != -1)
+    {
+        ass->setASSStyle();
+        if (vThr)
+        {
+            vThr->updateSubs();
+            vThr->processParams();
+        }
+    }
+    if (flags.testFlag(SettingsChangeFlag::OSD) && ass)
+    {
+        ass->setOSDStyle();
+        osdMutex.lock();
+        if (osd)
+            ass->getOSD(osd, osd->text(), osd->leftDuration());
+        osdMutex.unlock();
+    }
+    if (flags.testFlag(SettingsChangeFlag::InitFilters) && vThr && !restarted)
         vThr->initFilters();
 }
 void PlayClass::videoResized(const QSize &size)

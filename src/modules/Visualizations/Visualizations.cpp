@@ -111,12 +111,14 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
         connect(refTimeB, SIGNAL(valueChanged(int)), sndLenB, SLOT(setValue(int)));
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
+    bool changed = false;
     if (refTimeB)
-        sets().set("RefreshTime", refTimeB->value());
-    sets().set("SimpleVis/SoundLength", sndLenB->value());
-    sets().set("FFTSpectrum/Size", fftSizeB->value());
-    sets().set("FFTSpectrum/LinearScale", m_fftLinearScaleB->isChecked());
-    sets().set("FFTSpectrum/LimitFreq", m_fftLimitFreqB->currentData().toInt());
+        changed |= sets().maybeSet("RefreshTime", refTimeB->value());
+    changed |= sets().maybeSet("SimpleVis/SoundLength", sndLenB->value());
+    changed |= sets().maybeSet("FFTSpectrum/Size", fftSizeB->value());
+    changed |= sets().maybeSet("FFTSpectrum/LinearScale", m_fftLinearScaleB->isChecked());
+    changed |= sets().maybeSet("FFTSpectrum/LimitFreq", m_fftLimitFreqB->currentData().toInt());
+    return changed;
 }

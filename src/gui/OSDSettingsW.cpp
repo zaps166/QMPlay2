@@ -192,28 +192,30 @@ void OSDSettingsW::addWidget(QWidget *w)
     m_layout->addWidget(w);
 }
 
-void OSDSettingsW::writeSettings()
+bool OSDSettingsW::writeSettings()
 {
     Settings &QMPSettings = QMPlay2Core.getSettings();
-    QMPSettings.set(prefix + "/FontName", m_fontCB->currentText());
-    QMPSettings.set(prefix + "/FontSize", m_fontSizeB->value());
-    QMPSettings.set(prefix + "/Spacing", m_spacingB->value());
-    QMPSettings.set(prefix + "/Bold", m_boldCB->isChecked());
-    QMPSettings.set(prefix + "/LeftMargin", m_leftMarginB->value());
-    QMPSettings.set(prefix + "/RightMargin", m_rightMarginB->value());
-    QMPSettings.set(prefix + "/VMargin", m_vMarginB->value());
+    bool changed = false;
+    changed |= QMPSettings.maybeSet(prefix + "/FontName", m_fontCB->currentText());
+    changed |= QMPSettings.maybeSet(prefix + "/FontSize", m_fontSizeB->value());
+    changed |= QMPSettings.maybeSet(prefix + "/Spacing", m_spacingB->value());
+    changed |= QMPSettings.maybeSet(prefix + "/Bold", m_boldCB->isChecked());
+    changed |= QMPSettings.maybeSet(prefix + "/LeftMargin", m_leftMarginB->value());
+    changed |= QMPSettings.maybeSet(prefix + "/RightMargin", m_rightMarginB->value());
+    changed |= QMPSettings.maybeSet(prefix + "/VMargin", m_vMarginB->value());
     for (int align = 0; align < 9; ++align)
         if (alignB[align]->isChecked())
         {
-            QMPSettings.set(prefix + "/Alignment", align);
+            changed |= QMPSettings.maybeSet(prefix + "/Alignment", align);
             break;
         }
-    QMPSettings.set(prefix + "/Outline", m_outlineB->value());
-    QMPSettings.set(prefix + "/Shadow", m_shadowB->value());
-    QMPSettings.set(prefix + "/Background", m_backgroundCB->isChecked());
-    QMPSettings.set(prefix + "/TextColor", m_textColorB->getColor());
-    QMPSettings.set(prefix + "/OutlineColor", m_outlineColorB->getColor());
-    QMPSettings.set(prefix + (m_backgroundCB->isChecked() ? "/BackgroundColor" : "/ShadowColor"), m_shadowColorB->getColor());
+    changed |= QMPSettings.maybeSet(prefix + "/Outline", m_outlineB->value());
+    changed |= QMPSettings.maybeSet(prefix + "/Shadow", m_shadowB->value());
+    changed |= QMPSettings.maybeSet(prefix + "/Background", m_backgroundCB->isChecked());
+    changed |= QMPSettings.maybeSet(prefix + "/TextColor", m_textColorB->getColor());
+    changed |= QMPSettings.maybeSet(prefix + "/OutlineColor", m_outlineColorB->getColor());
+    changed |= QMPSettings.maybeSet(prefix + (m_backgroundCB->isChecked() ? "/BackgroundColor" : "/ShadowColor"), m_shadowColorB->getColor());
+    return changed;
 }
 
 void OSDSettingsW::readSettings()

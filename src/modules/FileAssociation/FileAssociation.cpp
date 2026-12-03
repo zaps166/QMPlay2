@@ -187,33 +187,48 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(associateB);
     layout->setContentsMargins(2, 2, 2, 2);
+
+    const auto markRegistryDirty = [this] {
+        m_registryDirty = true;
+    };
+    connect(associateB, &QGroupBox::toggled, this, markRegistryDirty);
+    connect(addDirB, &QCheckBox::toggled, this, markRegistryDirty);
+    connect(addDrvB, &QCheckBox::toggled, this, markRegistryDirty);
+    connect(audioCDB, &QCheckBox::toggled, this, markRegistryDirty);
+    connect(extensionLW, &QListWidget::itemChanged, this, markRegistryDirty);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    RemoveQMPlay2Keys();
-    if (associateB->isChecked())
+    bool changed = false;
+    if (m_registryDirty)
     {
-        const QString QMPlay2Path = QCoreApplication::applicationFilePath().replace('/', '\\');
-        CreateQMPlay2Key("QMPlay2", QMPlay2Path, 1, tr("Enqueue in QMPlay2"));
-        CreateQMPlay2Key("QMPlay2Playlist", QMPlay2Path, 2, tr("Enqueue in QMPlay2"));
-        if (addDirB->isChecked())
-            CreateShellContextMenu(DIRECTORY, QMPlay2Path, tr("Play in QMPlay2"));
-        if (addDrvB->isChecked())
-            CreateShellContextMenu(DRIVE, QMPlay2Path, tr("Play in QMPlay2"));
-        if (audioCDB->isChecked())
-            AddStringToReg("AudioCD\\shell\\play\\command", "\"" + QMPlay2Path + "\"" + " AudioCD://%L");
-        for (int i = 0; i < extensionLW->count(); ++i)
+        RemoveQMPlay2Keys();
+        if (associateB->isChecked())
         {
-            QListWidgetItem *lWI = extensionLW->item(i);
-            if (lWI->checkState() == Qt::Checked)
-                AddStringToReg("." + lWI->text(), lWI->data(Qt::UserRole).toBool() ? "QMPlay2Playlist" : "QMPlay2");
+            const QString QMPlay2Path = QCoreApplication::applicationFilePath().replace('/', '\\');
+            CreateQMPlay2Key("QMPlay2", QMPlay2Path, 1, tr("Enqueue in QMPlay2"));
+            CreateQMPlay2Key("QMPlay2Playlist", QMPlay2Path, 2, tr("Enqueue in QMPlay2"));
+            if (addDirB->isChecked())
+                CreateShellContextMenu(DIRECTORY, QMPlay2Path, tr("Play in QMPlay2"));
+            if (addDrvB->isChecked())
+                CreateShellContextMenu(DRIVE, QMPlay2Path, tr("Play in QMPlay2"));
+            if (audioCDB->isChecked())
+                AddStringToReg("AudioCD\\shell\\play\\command", "\"" + QMPlay2Path + "\"" + " AudioCD://%L");
+            for (int i = 0; i < extensionLW->count(); ++i)
+            {
+                QListWidgetItem *lWI = extensionLW->item(i);
+                if (lWI->checkState() == Qt::Checked)
+                    AddStringToReg("." + lWI->text(), lWI->data(Qt::UserRole).toBool() ? "QMPlay2Playlist" : "QMPlay2");
+            }
         }
+        m_registryDirty = false;
     }
-    sets().set("Associate", associateB->isChecked());
-    sets().set("Dirs", addDirB->isChecked());
-    sets().set("Drvs", addDrvB->isChecked());
-    sets().set("AudioCD", audioCDB->isChecked());
+    changed |= sets().maybeSet("Associate", associateB->isChecked());
+    changed |= sets().maybeSet("Dirs", addDirB->isChecked());
+    changed |= sets().maybeSet("Drvs", addDrvB->isChecked());
+    changed |= sets().maybeSet("AudioCD", audioCDB->isChecked());
+    return changed;
 }
 void ModuleSettingsWidget::addExtension(const QString &extension, const bool isChecked, const bool isPlaylist)
 {

@@ -87,7 +87,7 @@ void SettingsWidget::InitSettings()
     };
 
     QTextCodec *codec = QTextCodec::codecForLocale();
-    QMPSettings.init("FallbackSubtitlesEncoding", codec ? codec->name().constData() : "System");
+    QMPSettings.init("FallbackSubtitlesEncoding", codec ? QByteArray(codec->name()) : QByteArray("System"));
 
     QMPSettings.init("AudioEnabled", true);
     QMPSettings.init("VideoEnabled", true);
@@ -132,12 +132,25 @@ void SettingsWidget::InitSettings()
     QMPSettings.init("AutoDelNonGroupEntries", false);
     QMPSettings.init("SkipYtDlpUpdate", false);
     QMPSettings.init("NoCoversCache", false);
+    // Module lists and filters have no defaults of their own: initialize them
+    // with the effective values so a no-op Apply doesn't report a change.
+    QMPSettings.init("videoWriters", QMPlay2Core.getModules("videoWriters", 5));
+    QMPSettings.init("audioWriters", QMPlay2Core.getModules("audioWriters", 5));
+    QMPSettings.init("decoders", QMPlay2Core.getModules("decoders", 7));
+    QMPSettings.init("VideoFilters", [] {
+        QStringList filters;
+        for (Module *module : QMPlay2Core.getPluginsInstance())
+            for (const Module::Info &moduleInfo : module->getModulesInfo())
+                if ((moduleInfo.type & 0xF) == Module::VIDEOFILTER && !(moduleInfo.type & Module::DEINTERLACE))
+                    filters << ("0" + moduleInfo.name);
+        return filters;
+    });
     QMPSettings.init("Proxy/Use", false);
     QMPSettings.init("Proxy/Host", QString());
     QMPSettings.init("Proxy/Port", 80);
     QMPSettings.init("Proxy/Login", false);
     QMPSettings.init("Proxy/User", QString());
-    QMPSettings.init("Proxy/Password", QString());
+    QMPSettings.init("Proxy/Password", QByteArray());
 
 #ifdef USE_YOUTUBEDL
     QMPSettings.init("YtDl/CookiesFromBrowserEnabled", false);
@@ -161,7 +174,7 @@ void SettingsWidget::InitSettings()
     QMPSettings.init("OpenGL/VSync", true);
     QMPSettings.init("OpenGL/BypassCompositor", false);
 
-    QMPSettings.init("Vulkan/Device", QByteArray());
+    QMPSettings.init("Vulkan/Device", QString());
 #ifdef Q_OS_WIN
     // Use V-Sync by default, because Mailbox present mode behaves weirdly on NVIDIA on Windows
     QMPSettings.init("Vulkan/VSync", Qt::Checked);
@@ -176,9 +189,11 @@ void SettingsWidget::InitSettings()
     QMPSettings.init("Vulkan/BypassCompositor", true);
     QMPSettings.init("Vulkan/HDR", QGuiApplication::platformName().contains(QStringLiteral("wayland")));
     QMPSettings.init("Vulkan/BT2020", QGuiApplication::platformName().contains(QStringLiteral("wayland")));
+    QMPSettings.init("Vulkan/NearestScaling", false);
 
     QMPSettings.init("ShortSeek", 5);
     QMPSettings.init("LongSeek", 30);
+    QMPSettings.init("DesiredVideoHeight", static_cast<int>(0));
     QMPSettings.init("AVBufferLocal", 100);
     QMPSettings.init("AVBufferTimeNetwork", 500.0);
     QMPSettings.init("BackwardBuffer", 1);
@@ -196,9 +211,11 @@ void SettingsWidget::InitSettings()
     QMPSettings.init("ReplayGain/Album", false);
     QMPSettings.init("ReplayGain/PreventClipping", true);
     QMPSettings.init("ReplayGain/Preamp", 0.0);
+    QMPSettings.init("ReplayGain/PreampNoMetadata", 0.0);
     QMPSettings.init("ShowBufferedTimeOnSlider", true);
     QMPSettings.init("WheelAction", true);
     QMPSettings.init("WheelSeek", true);
+    QMPSettings.init("WheelVolume", false);
     QMPSettings.init("LeftMouseTogglePlay", static_cast<int>(0));
     QMPSettings.init("MiddleMouseToggleFullscreen", false);
     QMPSettings.init("AccurateSeek", Qt::Checked);
@@ -263,19 +280,21 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
 
     tabW = new QTabWidget;
 
-    QPushButton *applyB = new QPushButton;
-    applyB->setText(tr("Apply"));
-    connect(applyB, SIGNAL(clicked()), this, SLOT(apply()));
-
-    QPushButton *closeB = new QPushButton;
-    closeB->setText(tr("Close"));
-    closeB->setShortcut(QKeySequence("Escape"));
-    connect(closeB, SIGNAL(clicked()), this, SLOT(close()));
+    QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply, this);
+    buttonBox->button(QDialogButtonBox::Cancel)->setShortcut(QKeySequence("Escape"));
+    connect(buttonBox, &QDialogButtonBox::accepted, this, [this]() {
+        apply();
+        close();
+    });
+    connect(buttonBox, &QDialogButtonBox::rejected, this, &QWidget::close);
+    connect(buttonBox, &QDialogButtonBox::clicked, this, [this, buttonBox](QAbstractButton *button) {
+        if (buttonBox->buttonRole(button) == QDialogButtonBox::ApplyRole)
+            apply();
+    });
 
     QGridLayout *layout = new QGridLayout(this);
     layout->addWidget(tabW, 0, 0, 1, 3);
-    layout->addWidget(applyB, 1, 1, 1, 1);
-    layout->addWidget(closeB, 1, 2, 1, 1);
+    layout->addWidget(buttonBox, 1, 0, 1, 3, Qt::AlignRight);
     layout->setContentsMargins(2, 2, 2, 2);
 
     {
@@ -662,6 +681,11 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
         page3->scrollA = new QScrollArea;
         page3->scrollA->setWidgetResizable(true);
         page3->scrollA->setFrameShape(QFrame::NoFrame);
+
+        m_moduleWidgetStack = new QStackedWidget;
+        m_emptyModuleWidget = new QWidget;
+        m_moduleWidgetStack->addWidget(m_emptyModuleWidget);
+        page3->scrollA->setWidget(m_moduleWidgetStack);
 
         QHBoxLayout *layout = new QHBoxLayout(page3);
         layout->setContentsMargins(0, 0, 0, 0);
@@ -1363,6 +1387,7 @@ void SettingsWidget::createRendererSettings()
 {
     const auto currentRendererName = QMPlay2Core.rendererName();
     auto settings = &QMPlay2Core.getSettings();
+    const auto chosenRenderer = settings->getString("Renderer");
 
     auto renderers = new QComboBox;
     renderers->setSizePolicy(QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred));
@@ -1374,7 +1399,6 @@ void SettingsWidget::createRendererSettings()
     renderers->addItem(tr("Vulkan"), "vulkan");
 #endif
 
-    const auto chosenRenderer = settings->getString("Renderer");
     int activeRenderer = -1;
 
     for (int i = renderers->count() - 1; i >= 0; --i)
@@ -1389,15 +1413,12 @@ void SettingsWidget::createRendererSettings()
 
     auto canRestart = std::make_shared<bool>(false);
 
-    m_rendererApplyFunctions.push_back([=](bool &initFilters) {
-        Q_UNUSED(initFilters)
+    m_rendererApplyFunctions.push_back([=]() -> bool {
         const auto rendererName = renderers->currentData().toString();
-        settings->set("Renderer", rendererName);
+        const bool changed = settings->maybeSet("Renderer", rendererName);
         if (currentRendererName != rendererName && (*canRestart || chosenRenderer != rendererName))
-        {
-            QMessageBox::information(this, tr("Changing renderer"), tr("To set up a new renderer, the program will start again!"));
-            restartApp();
-        }
+            noteRestart(tr("Changing renderer"));
+        return changed;
     });
 
 #if defined(USE_OPENGL) || defined(USE_VULKAN)
@@ -1471,22 +1492,19 @@ void SettingsWidget::createRendererSettings()
             vsync->hide();
         }
 
-        m_rendererApplyFunctions.push_back([=](bool &initFilters) {
-            Q_UNUSED(initFilters)
+        m_rendererApplyFunctions.push_back([=]() -> bool {
             auto &settings = QMPlay2Core.getSettings();
-            if (!glOnWindow->isHidden() && settings.getBool("OpenGL/OnWindow") != glOnWindow->isChecked())
+            bool changed = false;
+            if (!glOnWindow->isHidden() && settings.maybeSet("OpenGL/OnWindow", glOnWindow->isChecked()))
             {
-                settings.set("OpenGL/OnWindow", glOnWindow->isChecked());
-                if (!QMPlay2GUI.restartApp)
-                {
-                    QMessageBox::information(this, tr("Changing OpenGL mode"), tr("To set up a new OpenGL mode, the program will start again!"));
-                    restartApp();
-                }
+                changed = true;
+                noteRestart(tr("Changing OpenGL mode"));
             }
-            if (!vsync->isHidden())
-                settings.set("OpenGL/VSync", vsync->isChecked());
-            if (!bypassCompositor->isHidden())
-                settings.set("OpenGL/BypassCompositor", bypassCompositor->isChecked());
+            if (!vsync->isHidden() && settings.maybeSet("OpenGL/VSync", vsync->isChecked()))
+                changed = true;
+            if (!bypassCompositor->isHidden() && settings.maybeSet("OpenGL/BypassCompositor", bypassCompositor->isChecked()))
+                changed = true;
+            return changed;
         });
 
         rendererStacked->addWidget(openglSettings);
@@ -1627,36 +1645,34 @@ void SettingsWidget::createRendererSettings()
         layout->addRow(hdr);
         layout->addRow(bt2020);
 
-        m_rendererApplyFunctions.push_back([=](bool &initFilters) {
+        m_rendererApplyFunctions.push_back([=]() -> bool {
             const bool filtersEnabled = gpuDeint->isEnabled();
             const bool alwaysGPUDeint = gpuDeint->isChecked();
+            bool changed = false;
 
             if (QMPlay2Core.isVulkanRenderer() && (*selectedDeviceFiltersEnabled == true && settings->getBool("Vulkan/AlwaysGPUDeint")) != (alwaysGPUDeint && filtersEnabled))
-                initFilters = true;
+                m_changeFlags |= SettingsChangeFlag::InitFilters;
 
-            if (devices->isEnabled() && devices->count() > 0)
+            if (devices->isEnabled() && devices->count() > 0 && settings->maybeSet("Vulkan/Device", devices->currentData().toString()))
             {
-                const auto vulkanDeviceID = devices->currentData().toByteArray();
-                if (vulkanDeviceID != settings->getByteArray("Vulkan/Device"))
-                {
-                    settings->set("Vulkan/Device", vulkanDeviceID.constData());
-                    if (QMPlay2Core.isVulkanRenderer())
-                        std::static_pointer_cast<QmVk::Instance>(QMPlay2Core.gpuInstance())->obtainPhysicalDevice();
-                }
+                changed = true;
+                if (QMPlay2Core.isVulkanRenderer())
+                    std::static_pointer_cast<QmVk::Instance>(QMPlay2Core.gpuInstance())->obtainPhysicalDevice();
             }
-            settings->set("Vulkan/VSync", vsync->checkState());
-            settings->set("Vulkan/AlwaysGPUDeint", alwaysGPUDeint);
-            settings->set("Vulkan/ForceVulkanYadif", forceYadif->isChecked());
-            settings->set("Vulkan/NearestScaling", nearestScaling->isChecked());
-            settings->set("Vulkan/HQScaleDown", hqDownscale->isChecked());
-            settings->set("Vulkan/HQScaleUp", hqUpscale->isChecked());
-            settings->set("Vulkan/BypassCompositor", bypassCompositor->isChecked());
-            settings->set("Vulkan/HDR", hdr->isChecked());
-            settings->set("Vulkan/BT2020", bt2020->isChecked());
+            changed |= settings->maybeSet("Vulkan/VSync", vsync->checkState());
+            changed |= settings->maybeSet("Vulkan/AlwaysGPUDeint", alwaysGPUDeint);
+            changed |= settings->maybeSet("Vulkan/ForceVulkanYadif", forceYadif->isChecked());
+            changed |= settings->maybeSet("Vulkan/NearestScaling", nearestScaling->isChecked());
+            changed |= settings->maybeSet("Vulkan/HQScaleDown", hqDownscale->isChecked());
+            changed |= settings->maybeSet("Vulkan/HQScaleUp", hqUpscale->isChecked());
+            changed |= settings->maybeSet("Vulkan/BypassCompositor", bypassCompositor->isChecked());
+            changed |= settings->maybeSet("Vulkan/HDR", hdr->isChecked());
+            changed |= settings->maybeSet("Vulkan/BT2020", bt2020->isChecked());
             if (renderers->currentData().toString() == "vulkan")
-                settings->set("Vulkan/UserApplied", true);
+                changed |= settings->maybeSet("Vulkan/UserApplied", true);
 
             *selectedDeviceFiltersEnabled = filtersEnabled;
+            return changed;
         });
 
         rendererStacked->addWidget(vulkanSetttings);
@@ -1752,7 +1768,6 @@ void SettingsWidget::showEvent(QShowEvent *)
     if (!wasShow)
     {
         QMPlay2GUI.restoreGeometry("SettingsWidget/Geometry", this, 65);
-        page3->listW->setCurrentRow(moduleIndex);
         wasShow = true;
     }
 }
@@ -1772,240 +1787,361 @@ void SettingsWidget::chStyle()
     }
 }
 
+void SettingsWidget::noteRestart(const QString &reason)
+{
+    if (!m_restartReasons.contains(reason))
+        m_restartReasons << reason;
+}
+
+void SettingsWidget::fillModulesLists()
+{
+    const QStringList writers[3] = {QMPlay2Core.getModules("videoWriters", 5), QMPlay2Core.getModules("audioWriters", 5), QMPlay2Core.getModules("decoders", 7)};
+    QVector<QPair<Module *, Module::Info>> pluginsInstances[3];
+    for (int m = 0; m < 3; ++m)
+        pluginsInstances[m].fill(QPair<Module *, Module::Info >(), writers[m].size());
+    for (Module *module : QMPlay2Core.getPluginsInstance())
+        for (const Module::Info &moduleInfo : module->getModulesInfo())
+            for (int m = 0; m < 3; ++m)
+            {
+                const int mIdx = writers[m].indexOf(moduleInfo.name);
+                if (mIdx > -1)
+                    pluginsInstances[m][mIdx] = {module, moduleInfo};
+            }
+    for (int m = 0; m < 3; ++m)
+    {
+        for (int i = 0; i < pluginsInstances[m].size(); i++)
+        {
+            QListWidgetItem *wI = new QListWidgetItem(writers[m][i]);
+            wI->setData(Qt::UserRole, pluginsInstances[m][i].first->name());
+            wI->setIcon(QMPlay2GUI.getIcon(pluginsInstances[m][i].second.icon.isNull() ? pluginsInstances[m][i].first->icon() : pluginsInstances[m][i].second.icon));
+            modulesList[m].list->addItem(wI);
+            if (writers[m][i] == lastM[m])
+                modulesList[m].list->setCurrentItem(wI);
+        }
+        if (modulesList[m].list->currentRow() < 0)
+            modulesList[m].list->setCurrentRow(0);
+    }
+}
+
+void SettingsWidget::ensureUiState()
+{
+    if (m_setRenderersCurrentIndexFn)
+        m_setRenderersCurrentIndexFn();
+    if (!modulesList[0].list->count() && !modulesList[1].list->count() && !modulesList[2].list->count())
+        fillModulesLists();
+}
+
+void SettingsWidget::applyGeneral(bool languageChanged)
+{
+    Settings &QMPSettings = QMPlay2Core.getSettings();
+
+    if (languageChanged)
+        noteRestart(tr("New language"));
+#ifdef ICONS_FROM_THEME
+    if (QMPSettings.maybeSet("IconsFromTheme", m_iconsFromTheme->isChecked()))
+        noteRestart(tr("Changing icons"));
+#endif
+    QMPSettings.maybeSet("FallbackSubtitlesEncoding", m_encodingB->currentText().toUtf8());
+    QMPSettings.maybeSet("AudioLanguage", m_audioLangB->currentIndex() > 0 ? m_audioLangB->currentText() : QString());
+    QMPSettings.maybeSet("SubtitlesLanguage", m_subsLangB->currentIndex() > 0 ? m_subsLangB->currentText() : QString());
+    QMPSettings.maybeSet("screenshotPth", m_screenshotE->text());
+    QMPSettings.maybeSet("screenshotFormat", m_screenshotFormatB->currentText());
+    QMPSettings.maybeSet("OutputFilePath", m_outputFileE->text());
+
+    bool coversChanged = false;
+    coversChanged |= QMPSettings.maybeSet("ShowCovers", m_showCoversGB->isChecked());
+    coversChanged |= QMPSettings.maybeSet("BlurCovers", m_blurCoversB->isChecked());
+    coversChanged |= QMPSettings.maybeSet("ShowDirCovers", m_showDirCoversB->isChecked());
+    coversChanged |= QMPSettings.maybeSet("EnlargeCovers", m_enlargeSmallCoversB->isChecked());
+    if (coversChanged)
+        m_changeFlags |= SettingsChangeFlag::Covers;
+
+    QMPSettings.maybeSet("AutoOpenVideoWindow", m_autoOpenVideoWindowB->isChecked());
+    QMPSettings.maybeSet("AutoRestoreMainWindowOnVideo", m_autoRestoreMainWindowOnVideoB->isChecked());
+#ifdef UPDATES
+    QMPSettings.maybeSet("AutoUpdates", m_autoUpdatesB->isChecked());
+#endif
+    if (auto checked = m_keepDocksSizeB->isChecked(); QMPSettings.maybeSet("MainWidget/KeepDocksSize", checked))
+        emit keepDocksSizeChanged(checked);
+    if (QMPSettings.maybeSet("HideLogo", m_hideLogoB->isChecked()))
+        m_changeFlags |= SettingsChangeFlag::InDockW;
+    if (auto checked = m_fullscreenPanelsRightSideB->isChecked(); QMPSettings.maybeSet("FullscreenPanelsRightSide", checked))
+    {
+        QMPSettings.remove("MainWidget/FullScreenDockWidgetState");
+        QMPSettings.remove("MainWidget/CompactViewDockWidgetState");
+        emit fullscreenPanelsRightSideChanged(checked);
+    }
+    if (QMPSettings.maybeSet("MainWidget/TabPositionNorth", m_tabsNorths->isChecked()))
+        qobject_cast<QMainWindow *>(QMPlay2GUI.mainW)->setTabPosition(Qt::AllDockWidgetAreas, m_tabsNorths->isChecked() ? QTabWidget::North : QTabWidget::South);
+#ifdef QMPLAY2_ALLOW_ONLY_ONE_INSTANCE
+    QMPSettings.maybeSet("AllowOnlyOneInstance", m_allowOnlyOneInstance->isChecked());
+#endif
+    QMPSettings.maybeSet("HideArtistMetadata", m_hideArtistMetadata->isChecked());
+    QMPSettings.maybeSet("DisplayOnlyFileName", m_displayOnlyFileName->isChecked());
+    QMPSettings.maybeSet("SkipPlaylistsWithinFiles", m_skipPlaylistsWithinFiles->isChecked());
+    QMPSettings.maybeSet("StillImages", m_stillImages->isChecked());
+    if (m_trayNotifiesDefault)
+    {
+        if (QMPSettings.maybeSet("TrayNotifiesDefault", m_trayNotifiesDefault->isChecked()))
+            Notifies::setNativeFirst(!m_trayNotifiesDefault->isChecked());
+    }
+    QMPSettings.maybeSet("AutoDelNonGroupEntries", m_autoDelNonGroupEntries->isChecked());
+
+    bool proxyChanged = false;
+    proxyChanged |= QMPSettings.maybeSet("Proxy/Use", m_proxyB->isChecked() && !m_proxyHostE->text().isEmpty());
+    proxyChanged |= QMPSettings.maybeSet("Proxy/Host", m_proxyHostE->text());
+    proxyChanged |= QMPSettings.maybeSet("Proxy/Port", m_proxyPortB->value());
+    proxyChanged |= QMPSettings.maybeSet("Proxy/Login", m_proxyLoginB->isChecked() && !m_proxyUserE->text().isEmpty());
+    proxyChanged |= QMPSettings.maybeSet("Proxy/User", m_proxyUserE->text());
+    proxyChanged |= QMPSettings.maybeSet("Proxy/Password", m_proxyPasswordE->text().toUtf8().toBase64());
+    m_proxyB->setChecked(QMPSettings.getBool("Proxy/Use"));
+    m_proxyLoginB->setChecked(QMPSettings.getBool("Proxy/Login"));
+    if (proxyChanged)
+        applyProxy();
+
+#ifdef USE_YOUTUBEDL
+    QMPSettings.maybeSet("YtDl/CookiesFromBrowserEnabled", m_cookiesFromBrowserCB->isChecked() && !m_cookiesFromBrowserE->text().simplified().isEmpty());
+    QMPSettings.maybeSet("YtDl/CookiesFromBrowser", m_cookiesFromBrowserE->text());
+    QMPSettings.maybeSet("YtDl/CustomPathEnabled", m_customYtDlCB->isChecked() && !m_customYtDlE->text().trimmed().isEmpty());
+    QMPSettings.maybeSet("YtDl/CustomPath", m_customYtDlE->text());
+    QMPSettings.maybeSet("YtDl/DefaultQualityEnabled", m_dfltYtDlQualCB->isChecked() && !m_dfltYtDlQualE->text().simplified().isEmpty());
+    QMPSettings.maybeSet("YtDl/DefaultQuality", m_dfltYtDlQualE->text());
+    QMPSettings.maybeSet("YtDl/AdditionalParamsEnabled", m_additionalYtDlParamsCB->isChecked() && !m_additionalYtDlParamsE->text().simplified().isEmpty());
+    QMPSettings.maybeSet("YtDl/AdditionalParams", m_additionalYtDlParamsE->text());
+    QMPSettings.maybeSet("YtDl/DontAutoUpdate", m_dontUpdateYtDlCB->isChecked());
+#endif
+
+    // Profile.ini is written in apply(), after the current profile is flushed.
+    m_newProfile = getSelectedProfile();
+    if (m_newProfile == QSettings(QMPlay2Core.getSettingsDir() + "Profile.ini", QSettings::IniFormat).value("Profile", "/").toString())
+        m_newProfile.clear();
+    if (!m_newProfile.isEmpty())
+        noteRestart(tr("Changing profile"));
+}
+
+void SettingsWidget::applyRenderer()
+{
+    Settings &QMPSettings = QMPlay2Core.getSettings();
+    bool rendererChanged = false;
+    for (auto &&fn : m_rendererApplyFunctions)
+        rendererChanged |= fn();
+
+    QStringList videoWriters;
+    for (QListWidgetItem *wI : modulesList[0].list->findItems(QString(), Qt::MatchContains))
+        videoWriters += wI->text();
+    if (m_activeTab == 1 && QMPSettings.maybeSet("videoWriters", videoWriters))
+        rendererChanged = true;
+
+    if (rendererChanged)
+        m_changeFlags |= SettingsChangeFlag::Renderer;
+
+    page6->deintSettingsW->setDeintEnabledDisabled();
+}
+
+void SettingsWidget::applyPlayback()
+{
+    Settings &QMPSettings = QMPlay2Core.getSettings();
+    auto set = [&](const QString &key, const QVariant &val, bool needsRestart = false) -> bool {
+        if (!QMPSettings.maybeSet(key, val))
+            return false;
+        if (needsRestart)
+            m_changeFlags |= SettingsChangeFlag::RestartPlayback;
+        return true;
+    };
+
+    auto getDesiredVideoHeight = [this] {
+        switch (m_desiredVideoHeightB->currentIndex())
+        {
+            case 1:
+                return 480;
+            case 2:
+                return 720;
+            case 3:
+                return 1080;
+            case 4:
+                return 2160;
+            default:
+                return 0;
+        }
+    };
+
+    if (set("ShortSeek", m_shortSeekB->value()))
+        emit setWheelStep(m_shortSeekB->value());
+    set("LongSeek", m_longSeekB->value());
+    set("AVBufferLocal", m_bufferLocalB->value(), true);
+    set("AVBufferTimeNetwork", m_bufferNetworkB->value(), true);
+    set("BackwardBuffer", m_backwardBufferNetworkB->currentIndex(), true);
+    set("AVBufferTimeNetworkLive", m_bufferLiveB->value(), true);
+    set("PlayIfBuffered", m_playIfBufferedB->value(), true);
+    set("DesiredVideoHeight", getDesiredVideoHeight(), true);
+    set("ForceSamplerate", m_forceSamplerate->isChecked(), true);
+    set("Samplerate", m_samplerateB->value(), true);
+    if (set("MaxVol", m_maxVolB->value()))
+        emit setVolMax(m_maxVolB->value());
+
+    bool audioChannelsChanged = false;
+    audioChannelsChanged |= set("ForceChannels", m_forceChannels->checkState(), true);
+    audioChannelsChanged |= set("Channels", m_channelsB->value(), true);
+    set("ResamplerFirst", m_resamplerFirst->isChecked(), true);
+    if (audioChannelsChanged)
+        SetAudioChannelsMenu();
+
+    set("ReplayGain/Enabled", m_replayGain->isChecked(), true);
+    set("ReplayGain/Album", m_replayGainAlbum->isChecked(), true);
+    set("ReplayGain/PreventClipping", m_replayGainPreventClipping->isChecked(), true);
+    set("ReplayGain/Preamp", m_replayGainPreamp->value(), true);
+    set("ReplayGain/PreampNoMetadata", m_replayGainPreampNoMetadata->value(), true);
+
+    set("WheelAction", m_wheelActionB->isChecked());
+    set("WheelSeek", m_wheelSeekB->isChecked());
+    set("WheelVolume", m_wheelVolumeB->isChecked());
+    set("ShowBufferedTimeOnSlider", m_showBufferedTimeOnSlider->isChecked(), true);
+    set("SavePos", m_savePos->isChecked());
+    set("RestoreRepeatMode", m_restoreRepeatMode->isChecked());
+    set("KeepZoom", m_keepZoom->isChecked());
+    set("KeepARatio", m_keepARatio->isChecked());
+    set("KeepSubtitlesDelay", m_keepSubtitlesDelay->isChecked());
+    set("KeepSubtitlesScale", m_keepSubtitlesScale->isChecked());
+    set("KeepVideoDelay", m_keepVideoDelay->isChecked());
+    set("KeepSpeed", m_keepSpeed->isChecked());
+    set("SyncVtoA", m_syncVtoA->isChecked(), true);
+    set("Silence", m_silence->isChecked());
+    set("RestoreVideoEqualizer", m_restoreVideoEq->isChecked());
+    set("IgnorePlaybackError", m_ignorePlaybackError->isChecked(), true);
+    set("LeftMouseTogglePlay", m_leftMouseTogglePlay->checkState());
+    set("MiddleMouseToggleFullscreen", m_middleMouseToggleFullscreen->isChecked());
+    set("AccurateSeek", m_accurateSeekB->checkState());
+    set("UnpauseWhenSeeking", m_unpauseWhenSeekingB->isChecked());
+    set("RestoreAVSState", m_restoreAVSStateB->isChecked());
+    set("DisableSubtitlesAtStartup", m_disableSubtitlesAtStartup->isChecked());
+    if (set("StoreUrlPos", m_storeUrlPosB->isChecked()))
+        m_changeFlags |= SettingsChangeFlag::PlaybackUI;
+    set("StoreARatioAndZoom", m_storeARatioAndZoomB->isChecked());
+
+    QStringList audioWriters, decoders;
+    for (QListWidgetItem *wI : modulesList[1].list->findItems(QString(), Qt::MatchContains))
+        audioWriters += wI->text();
+    for (QListWidgetItem *wI : modulesList[2].list->findItems(QString(), Qt::MatchContains))
+        decoders += wI->text();
+    if (m_activeTab == 2)
+    {
+        set("audioWriters", audioWriters, true);
+        set("decoders", decoders, true);
+    }
+}
+
+void SettingsWidget::applyModules()
+{
+    for (auto it = m_moduleSettingsWidgets.constBegin(), end = m_moduleSettingsWidgets.constEnd(); it != end; ++it)
+    {
+        if (!it.value())
+            continue;
+        auto *settingsWidget = static_cast<Module::SettingsWidget *>(it.value());
+        if (settingsWidget->saveSettings())
+        {
+            bool forceRestartPlayback = false;
+            it.key()->setInstances(forceRestartPlayback);
+            if (forceRestartPlayback)
+                m_changeFlags |= SettingsChangeFlag::RestartPlayback;
+        }
+        settingsWidget->flushSettings();
+    }
+}
+
+void SettingsWidget::applySubtitles()
+{
+    Settings &QMPSettings = QMPlay2Core.getSettings();
+    bool changed = page4->writeSettings();
+    changed |= QMPSettings.maybeSet("ApplyToASS/ColorsAndBorders", page4->colorsAndBordersB->isChecked());
+    changed |= QMPSettings.maybeSet("ApplyToASS/MarginsAndAlignment", page4->marginsAndAlignmentB->isChecked());
+    changed |= QMPSettings.maybeSet("ApplyToASS/FontsAndSpacing", page4->fontsB->isChecked());
+    changed |= QMPSettings.maybeSet("ApplyToASS/ApplyToASS", page4->toAssGB->isChecked());
+    if (changed)
+        m_changeFlags |= SettingsChangeFlag::Subtitles;
+}
+
+void SettingsWidget::applyOSD()
+{
+    Settings &QMPSettings = QMPlay2Core.getSettings();
+    bool changed = QMPSettings.maybeSet("OSD/Enabled", page5->enabledB->isChecked());
+    changed |= page5->writeSettings();
+    if (changed)
+        m_changeFlags |= SettingsChangeFlag::OSD;
+}
+
+void SettingsWidget::applyVideoFilters()
+{
+    bool changed = page6->deintSettingsW->writeSettings();
+    if (m_activeTab == 6 && page6->otherVFiltersW)
+        changed |= page6->otherVFiltersW->writeSettings();
+    if (changed)
+        m_changeFlags |= SettingsChangeFlag::InitFilters;
+}
+
 void SettingsWidget::apply()
 {
     Settings &QMPSettings = QMPlay2Core.getSettings();
-    const int page = tabW->currentIndex();
-    bool forceRestartPlayback = false;
-    bool initFilters = false;
-    switch (page)
+    m_restartReasons.clear();
+    m_changeFlags = SettingsChangeFlags();
+    m_newProfile.clear();
+    m_activeTab = tabW->currentIndex();
+
+    // Switch translations before any tr() in the apply flow is evaluated, so
+    // the combined restart message is entirely in the newly selected language.
+    const QString language = m_langBox->itemData(m_langBox->currentIndex()).toString();
+    const bool languageChanged = (QMPlay2Core.getLanguage() != language);
+    if (languageChanged)
     {
-        case 0:
-        {
-            if (QMPlay2Core.getLanguage() != m_langBox->itemData(m_langBox->currentIndex()).toString())
-            {
-                QMPSettings.set("Language", m_langBox->itemData(m_langBox->currentIndex()).toString());
-                QMPlay2Core.setLanguage();
-                QMessageBox::information(this, tr("New language"), tr("To set up a new language, the program will start again!"));
-                restartApp();
-            }
-#ifdef ICONS_FROM_THEME
-            if (m_iconsFromTheme->isChecked() != QMPSettings.getBool("IconsFromTheme"))
-            {
-                QMPSettings.set("IconsFromTheme", m_iconsFromTheme->isChecked());
-                if (!QMPlay2GUI.restartApp)
-                {
-                    QMessageBox::information(this, tr("Changing icons"), tr("To apply the icons change, the program will start again!"));
-                    restartApp();
-                }
-            }
-#endif
-            QMPSettings.set("FallbackSubtitlesEncoding", m_encodingB->currentText().toUtf8());
-            QMPSettings.set("AudioLanguage", m_audioLangB->currentIndex() > 0 ? m_audioLangB->currentText() : QString());
-            QMPSettings.set("SubtitlesLanguage", m_subsLangB->currentIndex() > 0 ? m_subsLangB->currentText() : QString());
-            QMPSettings.set("screenshotPth", m_screenshotE->text());
-            QMPSettings.set("screenshotFormat", m_screenshotFormatB->currentText());
-            QMPSettings.set("OutputFilePath", m_outputFileE->text());
-            QMPSettings.set("ShowCovers", m_showCoversGB->isChecked());
-            QMPSettings.set("BlurCovers", m_blurCoversB->isChecked());
-            QMPSettings.set("ShowDirCovers", m_showDirCoversB->isChecked());
-            QMPSettings.set("EnlargeCovers", m_enlargeSmallCoversB->isChecked());
-            QMPSettings.set("AutoOpenVideoWindow", m_autoOpenVideoWindowB->isChecked());
-            QMPSettings.set("AutoRestoreMainWindowOnVideo", m_autoRestoreMainWindowOnVideoB->isChecked());
-#ifdef UPDATES
-            QMPSettings.set("AutoUpdates", m_autoUpdatesB->isChecked());
-#endif
-            if (auto checked = m_keepDocksSizeB->isChecked(); checked != QMPSettings.getBool("MainWidget/KeepDocksSize"))
-            {
-                QMPSettings.set("MainWidget/KeepDocksSize", checked);
-                emit keepDocksSizeChanged(checked);
-            }
-            QMPSettings.set("HideLogo", m_hideLogoB->isChecked());
-            if (auto checked = m_fullscreenPanelsRightSideB->isChecked(); checked != QMPSettings.getBool("FullscreenPanelsRightSide"))
-            {
-                QMPSettings.set("FullscreenPanelsRightSide", checked);
-                QMPSettings.remove("MainWidget/FullScreenDockWidgetState");
-                QMPSettings.remove("MainWidget/CompactViewDockWidgetState");
-                emit fullscreenPanelsRightSideChanged(checked);
-            }
-            QMPSettings.set("MainWidget/TabPositionNorth", m_tabsNorths->isChecked());
-#ifdef QMPLAY2_ALLOW_ONLY_ONE_INSTANCE
-            QMPSettings.set("AllowOnlyOneInstance", m_allowOnlyOneInstance->isChecked());
-#endif
-            QMPSettings.set("HideArtistMetadata", m_hideArtistMetadata->isChecked());
-            QMPSettings.set("DisplayOnlyFileName", m_displayOnlyFileName->isChecked());
-            QMPSettings.set("SkipPlaylistsWithinFiles", m_skipPlaylistsWithinFiles->isChecked());
-            QMPSettings.set("StillImages", m_stillImages->isChecked());
-            if (m_trayNotifiesDefault)
-                QMPSettings.set("TrayNotifiesDefault", m_trayNotifiesDefault->isChecked());
-            QMPSettings.set("AutoDelNonGroupEntries", m_autoDelNonGroupEntries->isChecked());
-            QMPSettings.set("Proxy/Use", m_proxyB->isChecked() && !m_proxyHostE->text().isEmpty());
-            QMPSettings.set("Proxy/Host", m_proxyHostE->text());
-            QMPSettings.set("Proxy/Port", m_proxyPortB->value());
-            QMPSettings.set("Proxy/Login", m_proxyLoginB->isChecked() && !m_proxyUserE->text().isEmpty());
-            QMPSettings.set("Proxy/User", m_proxyUserE->text());
-            QMPSettings.set("Proxy/Password", m_proxyPasswordE->text().toUtf8().toBase64());
-            m_proxyB->setChecked(QMPSettings.getBool("Proxy/Use"));
-            m_proxyLoginB->setChecked(QMPSettings.getBool("Proxy/Login"));
-            qobject_cast<QMainWindow *>(QMPlay2GUI.mainW)->setTabPosition(Qt::AllDockWidgetAreas, m_tabsNorths->isChecked() ? QTabWidget::North : QTabWidget::South);
-            applyProxy();
-
-#ifdef USE_YOUTUBEDL
-            QMPSettings.set("YtDl/CookiesFromBrowserEnabled", m_cookiesFromBrowserCB->isChecked() && !m_cookiesFromBrowserE->text().simplified().isEmpty());
-            QMPSettings.set("YtDl/CookiesFromBrowser", m_cookiesFromBrowserE->text());
-            QMPSettings.set("YtDl/CustomPathEnabled", m_customYtDlCB->isChecked() && !m_customYtDlE->text().trimmed().isEmpty());
-            QMPSettings.set("YtDl/CustomPath", m_customYtDlE->text());
-            QMPSettings.set("YtDl/DefaultQualityEnabled", m_dfltYtDlQualCB->isChecked() && !m_dfltYtDlQualE->text().simplified().isEmpty());
-            QMPSettings.set("YtDl/DefaultQuality", m_dfltYtDlQualE->text());
-            QMPSettings.set("YtDl/AdditionalParamsEnabled", m_additionalYtDlParamsCB->isChecked() && !m_additionalYtDlParamsE->text().simplified().isEmpty());
-            QMPSettings.set("YtDl/AdditionalParams", m_additionalYtDlParamsE->text());
-            QMPSettings.set("YtDl/DontAutoUpdate", m_dontUpdateYtDlCB->isChecked());
-#endif
-
-            if (m_trayNotifiesDefault)
-                Notifies::setNativeFirst(!m_trayNotifiesDefault->isChecked());
-
-            QSettings profileSettings(QMPlay2Core.getSettingsDir() + "Profile.ini", QSettings::IniFormat);
-            const QString selectedProfile = getSelectedProfile();
-            if (selectedProfile != profileSettings.value("Profile", "/").toString())
-            {
-                profileSettings.setValue("Profile", selectedProfile);
-                restartApp();
-            }
-        } break;
-        case 1:
-        {
-            for (auto &&fn : m_rendererApplyFunctions)
-                fn(initFilters);
-
-            QStringList videoWriters;
-            for (QListWidgetItem *wI : modulesList[0].list->findItems(QString(), Qt::MatchContains))
-                videoWriters += wI->text();
-            QMPSettings.set("videoWriters", videoWriters);
-
-            page6->deintSettingsW->setDeintEnabledDisabled();
-
-            break;
-        }
-        case 2:
-        {
-            auto getDesiredVideoHeight = [this] {
-                switch (m_desiredVideoHeightB->currentIndex())
-                {
-                    case 1:
-                        return 480;
-                    case 2:
-                        return 720;
-                    case 3:
-                        return 1080;
-                    case 4:
-                        return 2160;
-                    default:
-                        return 0;
-                }
-            };
-
-            QMPSettings.set("ShortSeek", m_shortSeekB->value());
-            QMPSettings.set("LongSeek", m_longSeekB->value());
-            QMPSettings.set("AVBufferLocal", m_bufferLocalB->value());
-            QMPSettings.set("AVBufferTimeNetwork", m_bufferNetworkB->value());
-            QMPSettings.set("BackwardBuffer", m_backwardBufferNetworkB->currentIndex());
-            QMPSettings.set("AVBufferTimeNetworkLive", m_bufferLiveB->value());
-            QMPSettings.set("PlayIfBuffered", m_playIfBufferedB->value());
-            QMPSettings.set("DesiredVideoHeight", getDesiredVideoHeight());
-            QMPSettings.set("ForceSamplerate", m_forceSamplerate->isChecked());
-            QMPSettings.set("Samplerate", m_samplerateB->value());
-            QMPSettings.set("MaxVol", m_maxVolB->value());
-            QMPSettings.set("ForceChannels", m_forceChannels->checkState());
-            QMPSettings.set("Channels", m_channelsB->value());
-            QMPSettings.set("ResamplerFirst", m_resamplerFirst->isChecked());
-            QMPSettings.set("ReplayGain/Enabled", m_replayGain->isChecked());
-            QMPSettings.set("ReplayGain/Album", m_replayGainAlbum->isChecked());
-            QMPSettings.set("ReplayGain/PreventClipping", m_replayGainPreventClipping->isChecked());
-            QMPSettings.set("ReplayGain/Preamp", m_replayGainPreamp->value());
-            QMPSettings.set("ReplayGain/PreampNoMetadata", m_replayGainPreampNoMetadata->value());
-            QMPSettings.set("WheelAction", m_wheelActionB->isChecked());
-            QMPSettings.set("WheelSeek", m_wheelSeekB->isChecked());
-            QMPSettings.set("WheelVolume", m_wheelVolumeB->isChecked());
-            QMPSettings.set("ShowBufferedTimeOnSlider", m_showBufferedTimeOnSlider->isChecked());
-            QMPSettings.set("SavePos", m_savePos->isChecked());
-            QMPSettings.set("RestoreRepeatMode", m_restoreRepeatMode->isChecked());
-            QMPSettings.set("KeepZoom", m_keepZoom->isChecked());
-            QMPSettings.set("KeepARatio", m_keepARatio->isChecked());
-            QMPSettings.set("KeepSubtitlesDelay", m_keepSubtitlesDelay->isChecked());
-            QMPSettings.set("KeepSubtitlesScale", m_keepSubtitlesScale->isChecked());
-            QMPSettings.set("KeepVideoDelay", m_keepVideoDelay->isChecked());
-            QMPSettings.set("KeepSpeed", m_keepSpeed->isChecked());
-            QMPSettings.set("SyncVtoA", m_syncVtoA->isChecked());
-            QMPSettings.set("Silence", m_silence->isChecked());
-            QMPSettings.set("RestoreVideoEqualizer", m_restoreVideoEq->isChecked());
-            QMPSettings.set("IgnorePlaybackError", m_ignorePlaybackError->isChecked());
-            QMPSettings.set("LeftMouseTogglePlay", m_leftMouseTogglePlay->checkState());
-            QMPSettings.set("MiddleMouseToggleFullscreen", m_middleMouseToggleFullscreen->isChecked());
-            QMPSettings.set("AccurateSeek", m_accurateSeekB->checkState());
-            QMPSettings.set("UnpauseWhenSeeking", m_unpauseWhenSeekingB->isChecked());
-            QMPSettings.set("RestoreAVSState", m_restoreAVSStateB->isChecked());
-            QMPSettings.set("DisableSubtitlesAtStartup", m_disableSubtitlesAtStartup->isChecked());
-            QMPSettings.set("StoreUrlPos", m_storeUrlPosB->isChecked());
-            QMPSettings.set("StoreARatioAndZoom", m_storeARatioAndZoomB->isChecked());
-
-            QStringList audioWriters, decoders;
-            for (QListWidgetItem *wI : modulesList[1].list->findItems(QString(), Qt::MatchContains))
-                audioWriters += wI->text();
-            for (QListWidgetItem *wI : modulesList[2].list->findItems(QString(), Qt::MatchContains))
-                decoders += wI->text();
-            QMPSettings.set("audioWriters", audioWriters);
-            QMPSettings.set("decoders", decoders);
-
-            emit setWheelStep(m_shortSeekB->value());
-            emit setVolMax(m_maxVolB->value());
-
-            SetAudioChannelsMenu();
-        } break;
-        case 3:
-            if (page3->module && page3->scrollA->widget())
-            {
-                Module::SettingsWidget *settingsWidget = (Module::SettingsWidget *)page3->scrollA->widget();
-                settingsWidget->saveSettings();
-                settingsWidget->flushSettings();
-                page3->module->setInstances(forceRestartPlayback);
-                const int scroll = page3->scrollA->verticalScrollBar()->value();
-                chModule(page3->listW->currentItem());
-                page3->scrollA->verticalScrollBar()->setValue(scroll);
-            }
-            break;
-        case 4:
-            page4->writeSettings();
-            QMPSettings.set("ApplyToASS/ColorsAndBorders", page4->colorsAndBordersB->isChecked());
-            QMPSettings.set("ApplyToASS/MarginsAndAlignment", page4->marginsAndAlignmentB->isChecked());
-            QMPSettings.set("ApplyToASS/FontsAndSpacing", page4->fontsB->isChecked());
-            QMPSettings.set("ApplyToASS/ApplyToASS", page4->toAssGB->isChecked());
-            break;
-        case 5:
-            QMPSettings.set("OSD/Enabled", page5->enabledB->isChecked());
-            page5->writeSettings();
-            break;
-        case 6:
-            page6->deintSettingsW->writeSettings();
-            if (page6->otherVFiltersW)
-                page6->otherVFiltersW->writeSettings();
-            initFilters = true;
-            break;
+        QMPSettings.maybeSet("Language", language);
+        QMPlay2Core.setLanguage();
     }
-    if (page != 3)
-        QMPSettings.flush();
-    if (!QMPlay2GUI.restartApp)
-        emit settingsChanged(page, forceRestartPlayback, initFilters);
-}
-void SettingsWidget::chModule(QListWidgetItem *w)
-{
-    if (w)
+
+    ensureUiState();
+    applyGeneral(languageChanged);
+    applyRenderer();
+    applyPlayback();
+    applyModules();
+    applySubtitles();
+    applyOSD();
+    applyVideoFilters();
+
+    QMPSettings.flush();
+
+    if (!m_newProfile.isEmpty())
     {
-        page3->module = (Module *)w->data(Qt::UserRole).value<void *>();
-        QWidget *w = page3->module->getSettingsWidget();
-        if (w)
+        QSettings profileSettings(QMPlay2Core.getSettingsDir() + "Profile.ini", QSettings::IniFormat);
+        profileSettings.setValue("Profile", m_newProfile);
+        profileSettings.sync();
+    }
+
+    if (!m_restartReasons.isEmpty())
+    {
+        QMessageBox::information(this, tr("Restart required"), tr("The following changes require restarting the program:") + "\n• " + m_restartReasons.join("\n• "));
+        restartApp();
+        return;
+    }
+
+    emit settingsChanged(m_changeFlags);
+}
+void SettingsWidget::chModule(QListWidgetItem *item)
+{
+    if (!item)
+        return;
+
+    page3->module = (Module *)item->data(Qt::UserRole).value<void *>();
+    auto it = m_moduleSettingsWidgets.constFind(page3->module);
+    QWidget *widget = nullptr;
+    if (it != m_moduleSettingsWidgets.constEnd())
+    {
+        widget = it.value();
+    }
+    else
+    {
+        widget = page3->module->getSettingsWidget();
+        m_moduleSettingsWidgets.insert(page3->module, widget);
+        if (widget)
         {
-            QLayout *layout = w->layout();
+            QLayout *layout = widget->layout();
             layout->setContentsMargins(2, 2, 2, 2);
             if (QFormLayout *fLayout = qobject_cast<QFormLayout *>(layout))
                 fLayout->setFieldGrowthPolicy(QFormLayout::ExpandingFieldsGrow);
@@ -2017,12 +2153,11 @@ void SettingsWidget::chModule(QListWidgetItem *w)
                     gLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum), 0, gLayout->columnCount()); //hSpacer
                 }
             }
-            page3->scrollA->setWidget(w);
-            w->setAutoFillBackground(false);
+            widget->setAutoFillBackground(false);
+            m_moduleWidgetStack->addWidget(widget);
         }
-        else if (page3->scrollA->widget())
-            page3->scrollA->widget()->close(); //ustawi się na nullptr po usunięciu (WA_DeleteOnClose)
     }
+    m_moduleWidgetStack->setCurrentWidget(widget ? widget : m_emptyModuleWidget);
 }
 void SettingsWidget::tabCh(int idx)
 {
@@ -2031,35 +2166,12 @@ void SettingsWidget::tabCh(int idx)
 
     if ((idx == 1 || idx == 2) && !modulesList[0].list->count() && !modulesList[1].list->count() && !modulesList[2].list->count())
     {
-        const QStringList writers[3] = {QMPlay2Core.getModules("videoWriters", 5), QMPlay2Core.getModules("audioWriters", 5), QMPlay2Core.getModules("decoders", 7)};
-        QVector<QPair<Module *, Module::Info>> pluginsInstances[3];
-        for (int m = 0; m < 3; ++m)
-            pluginsInstances[m].fill(QPair<Module *, Module::Info >(), writers[m].size());
-        for (Module *module : QMPlay2Core.getPluginsInstance())
-            for (const Module::Info &moduleInfo : module->getModulesInfo())
-                for (int m = 0; m < 3; ++m)
-                {
-                    const int mIdx = writers[m].indexOf(moduleInfo.name);
-                    if (mIdx > -1)
-                        pluginsInstances[m][mIdx] = {module, moduleInfo};
-                }
-        for (int m = 0; m < 3; ++m)
-        {
-            for (int i = 0; i < pluginsInstances[m].size(); i++)
-            {
-                QListWidgetItem *wI = new QListWidgetItem(writers[m][i]);
-                wI->setData(Qt::UserRole, pluginsInstances[m][i].first->name());
-                wI->setIcon(QMPlay2GUI.getIcon(pluginsInstances[m][i].second.icon.isNull() ? pluginsInstances[m][i].first->icon() : pluginsInstances[m][i].second.icon));
-                modulesList[m].list->addItem(wI);
-                if (writers[m][i] == lastM[m])
-                    modulesList[m].list->setCurrentItem(wI);
-            }
-            if (modulesList[m].list->currentRow() < 0)
-                modulesList[m].list->setCurrentRow(0);
-        }
+        fillModulesLists();
     }
     else if (idx == 3)
     {
+        if (page3->listW->currentRow() < 0)
+            page3->listW->setCurrentRow(moduleIndex);
         for (int m = 0; m < 3; ++m)
         {
             QListWidgetItem *currI = modulesList[m].list->currentItem();

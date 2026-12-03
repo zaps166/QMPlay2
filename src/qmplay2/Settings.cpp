@@ -55,6 +55,21 @@ void Settings::set(const QString &key, const QVariant &val)
     toRemove.remove(key);
     cache[key] = val;
 }
+bool Settings::maybeSet(const QString &key, const QVariant &val)
+{
+    QMutexLocker mL(&mutex);
+    QVariant current;
+    const auto it = cache.constFind(key);
+    if (it != cache.constEnd())
+        current = it.value();
+    else if (!toRemove.contains(key))
+        current = QSettings::value(key);
+    if (current == val)
+        return false;
+    toRemove.remove(key);
+    cache[key] = val;
+    return true;
+}
 void Settings::remove(const QString &key)
 {
     QMutexLocker mL(&mutex);

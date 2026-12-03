@@ -56,7 +56,7 @@ public:
     class SettingsWidget : public QWidget
     {
     public:
-        virtual void saveSettings() = 0;
+        virtual bool saveSettings() = 0;
         inline void flushSettings()
         {
             sets().flush();
@@ -83,7 +83,7 @@ public:
     };
     virtual SettingsWidget *getSettingsWidget();
 
-    virtual void videoDeintSave();
+    virtual bool videoDeintSave();
 
     inline QIcon icon() const
     {

@@ -53,7 +53,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 ModuleSettingsWidget::~ModuleSettingsWidget()
 {}
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("WriterEnabled", m_enabledCheckBox->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("WriterEnabled", m_enabledCheckBox->isChecked());
+    return changed;
 }

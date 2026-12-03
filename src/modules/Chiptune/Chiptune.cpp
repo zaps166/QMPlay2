@@ -88,13 +88,15 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(lengthB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
+    bool changed = false;
 #ifdef USE_GME
-    sets().set("GME", gmeB->isChecked());
+    changed |= sets().maybeSet("GME", gmeB->isChecked());
 #endif
 #ifdef USE_SIDPLAY
-    sets().set("SIDPlay", sidB->isChecked());
+    changed |= sets().maybeSet("SIDPlay", sidB->isChecked());
 #endif
-    sets().set("DefaultLength", lengthB->value());
+    changed |= sets().maybeSet("DefaultLength", lengthB->value());
+    return changed;
 }

@@ -104,16 +104,18 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     mainLayout->addWidget(m_notify);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("Enabled", m_notify->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("Enabled", m_notify->isChecked());
 
-    sets().set("Timeout", (int)(m_timeoutSB->value() * 1000));
-    sets().set("ShowVolume", m_notifyVolumeB->isChecked());
-    sets().set("ShowTitle", m_notifyTitleB->isChecked());
-    sets().set("ShowPlayState", m_notifyPlayStateB->isChecked());
+    changed |= sets().maybeSet("Timeout", (int)(m_timeoutSB->value() * 1000));
+    changed |= sets().maybeSet("ShowVolume", m_notifyVolumeB->isChecked());
+    changed |= sets().maybeSet("ShowTitle", m_notifyTitleB->isChecked());
+    changed |= sets().maybeSet("ShowPlayState", m_notifyPlayStateB->isChecked());
 
-    sets().set("CustomMsg", m_customMsgG->isChecked());
-    sets().set("CustomSummary", m_customSummary->text());
-    sets().set("CustomBody", m_customBody->text());
+    changed |= sets().maybeSet("CustomMsg", m_customMsgG->isChecked());
+    changed |= sets().maybeSet("CustomSummary", m_customSummary->text());
+    changed |= sets().maybeSet("CustomBody", m_customBody->text());
+    return changed;
 }

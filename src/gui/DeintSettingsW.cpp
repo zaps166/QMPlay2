@@ -102,24 +102,27 @@ void DeintSettingsW::setDeintEnabledDisabled()
 #endif
 }
 
-void DeintSettingsW::writeSettings()
+bool DeintSettingsW::writeSettings()
 {
     Settings &QMPSettings = QMPlay2Core.getSettings();
-    QMPSettings.set("Deinterlace/ON", isChecked());
-    QMPSettings.set("Deinterlace/Auto", autoDeintB->isChecked());
-    QMPSettings.set("Deinterlace/Doubler", doublerB->isChecked());
-    QMPSettings.set("Deinterlace/AutoParity", autoParityB->isChecked());
+    bool changed = false;
+    changed |= QMPSettings.maybeSet("Deinterlace/ON", isChecked());
+    changed |= QMPSettings.maybeSet("Deinterlace/Auto", autoDeintB->isChecked());
+    changed |= QMPSettings.maybeSet("Deinterlace/Doubler", doublerB->isChecked());
+    changed |= QMPSettings.maybeSet("Deinterlace/AutoParity", autoParityB->isChecked());
     if (m_vkYadifSpatialCheck)
-        QMPSettings.set("Vulkan/YadifSpatialCheck", m_vkYadifSpatialCheck->isChecked());
-    QMPSettings.set("Deinterlace/SoftwareMethod", softwareMethodsCB->currentText());
-    QMPSettings.set("Deinterlace/TFF", (bool)parityCB->currentIndex());
+        changed |= QMPSettings.maybeSet("Vulkan/YadifSpatialCheck", m_vkYadifSpatialCheck->isChecked());
+    if (!softwareMethodsCB->currentText().isEmpty())
+        changed |= QMPSettings.maybeSet("Deinterlace/SoftwareMethod", softwareMethodsCB->currentText());
+    changed |= QMPSettings.maybeSet("Deinterlace/TFF", (bool)parityCB->currentIndex());
 
     QSet<Module *> videoDeintModules;
     for (QObject *obj : children())
         if (obj->isWidgetType() && !obj->property("module").isNull())
             videoDeintModules.insert((Module *)obj->property("module").value<void *>());
     for (Module *module : std::as_const(videoDeintModules))
-        module->videoDeintSave();
+        changed |= module->videoDeintSave();
+    return changed;
 }
 
 void DeintSettingsW::softwareMethods(bool doubler)

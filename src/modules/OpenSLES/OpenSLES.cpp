@@ -45,7 +45,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addWidget(openslesB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("WriterEnabled", openslesB->isChecked());
+    bool changed = false;
+    changed |= sets().maybeSet("WriterEnabled", openslesB->isChecked());
+    return changed;
 }

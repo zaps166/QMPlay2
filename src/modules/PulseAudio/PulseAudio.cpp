@@ -53,8 +53,10 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addRow(tr("Maximum latency") + ": ", delayB);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("WriterEnabled", enabledB->isChecked());
-    sets().set("Delay", delayB->value());
+    bool changed = false;
+    changed |= sets().maybeSet("WriterEnabled", enabledB->isChecked());
+    changed |= sets().maybeSet("Delay", delayB->value());
+    return changed;
 }

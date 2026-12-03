@@ -114,13 +114,15 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module)
     layout->addRow(m_visSettingsWidget);
 }
 
-void ModuleSettingsWidget::saveSettings()
+bool ModuleSettingsWidget::saveSettings()
 {
-    sets().set("Enabled", m_enabled->isChecked());
-    sets().set("SubsongMode", m_subsongMode->currentIndex());
-    sets().set("StereoSeparation", m_stereoSeparation->value());
-    sets().set("InterpolationFilter", m_interpolationFilter->currentData().toInt());
-    sets().set("VisMode", m_visMode->currentIndex());
-    sets().set("VisChannels", m_visChannels->value());
-    sets().set("VisRows", m_visRows->value());
+    bool changed = false;
+    changed |= sets().maybeSet("Enabled", m_enabled->isChecked());
+    changed |= sets().maybeSet("SubsongMode", m_subsongMode->currentIndex());
+    changed |= sets().maybeSet("StereoSeparation", m_stereoSeparation->value());
+    changed |= sets().maybeSet("InterpolationFilter", m_interpolationFilter->currentData().toInt());
+    changed |= sets().maybeSet("VisMode", m_visMode->currentIndex());
+    changed |= sets().maybeSet("VisChannels", m_visChannels->value());
+    changed |= sets().maybeSet("VisRows", m_visRows->value());
+    return changed;
 }

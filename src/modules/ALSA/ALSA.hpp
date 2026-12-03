@@ -26,7 +26,7 @@ class ModuleSettingsWidget final : public Module::SettingsWidget
 public:
     ModuleSettingsWidget(Module &);
 private:
-    void saveSettings() override;
+    bool saveSettings() override;
 
     QCheckBox *enabledB, *autoMultichnB;
     QDoubleSpinBox *delayB;
