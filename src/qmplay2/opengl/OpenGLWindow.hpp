@@ -23,8 +23,9 @@ public:
     void initializeGL() override;
     void paintGL() override;
 
-private slots:
+private:
     void doUpdateGL(bool queued = false);
+private slots:
     void aboutToBeDestroyed();
     void videoVisible(bool v);
 private:

@@ -93,8 +93,9 @@ private:
     double playIfBuffered, time, updateBufferedTime;
     std::unique_ptr<StreamMuxer> m_recMuxer;
     bool m_recording = false;
-private slots:
+private:
     void stopVADec();
+private slots:
     void updateCover(const QString &title, const QString &artist, const QString &album, const QByteArray &cover);
 signals:
     void load(Demuxer *);

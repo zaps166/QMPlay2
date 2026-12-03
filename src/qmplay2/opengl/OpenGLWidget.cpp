@@ -39,7 +39,9 @@ void OpenGLWidget::setVSync(bool enable)
 void OpenGLWidget::updateGL(bool requestDelayed)
 {
     if (requestDelayed)
-        QMetaObject::invokeMethod(this, "update", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(this, [this] {
+            update();
+        }, Qt::QueuedConnection);
     else
         update();
 }

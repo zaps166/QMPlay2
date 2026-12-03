@@ -4,6 +4,7 @@
 #include <PlaylistWidget.hpp>
 
 #include <QMPlay2Extensions.hpp>
+#include <MainWidget.hpp>
 #include <Functions.hpp>
 #include <MenuBar.hpp>
 #include <Demuxer.hpp>
@@ -167,7 +168,9 @@ void UpdateEntryThr::run()
         }
 
         pendingUpdates.ref();
-        QMetaObject::invokeMethod(this, "updateItem", Q_ARG(ItemUpdated, iu));
+        QMetaObject::invokeMethod(this, [this, iu] {
+            updateItem(iu);
+        });
     }
 }
 void UpdateEntryThr::stop()
@@ -194,7 +197,11 @@ void UpdateEntryThr::updateItem(ItemUpdated iu)
         iu.item->setData(2, Qt::UserRole, iu.length);
     }
     if (iu.item == pLW.currentPlaying)
-        QMetaObject::invokeMethod(QMPlay2GUI.mainW, "updateWindowTitle", Q_ARG(QString, iu.item->text(0)));
+    {
+        QMetaObject::invokeMethod(QMPlay2GUI.mainW, [mainW = qobject_cast<MainWidget *>(QMPlay2GUI.mainW), name = iu.item->text(0)] {
+            mainW->updateWindowTitle(name);
+        });
+    }
     pendingUpdates.deref();
 }
 void UpdateEntryThr::finished()
@@ -392,7 +399,9 @@ bool AddThr::add(const QStringList &urls, QTreeWidgetItem *parent, const Functio
                 else
                 {
                     //Reuse current playlist group
-                    QMetaObject::invokeMethod(this, "changeItemText0", Q_ARG(QTreeWidgetItem *, currentItem), Q_ARG(QString, groupName));
+                    QMetaObject::invokeMethod(this, [this, item = currentItem, name = groupName] {
+                        changeItemText0(item, name);
+                    });
                     sync = NO_SYNC;
                 }
             }
@@ -428,7 +437,9 @@ bool AddThr::add(const QStringList &urls, QTreeWidgetItem *parent, const Functio
                     {
                         if (existingEntries)
                             existingEntries->removeOne(p->text(0));
-                        QMetaObject::invokeMethod(this, "deleteTreeWidgetItem", Q_ARG(QTreeWidgetItem *, p));
+                        QMetaObject::invokeMethod(this, [this, item = p] {
+                            deleteTreeWidgetItem(item);
+                        });
                     }
                 }
             }
@@ -484,7 +495,9 @@ bool AddThr::add(const QStringList &urls, QTreeWidgetItem *parent, const Functio
                     QString groupName = url;
                     if (groupName.startsWith("file://"))
                         groupName.remove("file://");
-                    QMetaObject::invokeMethod(this, "changeItemText0", Q_ARG(QTreeWidgetItem *, currentItem), Q_ARG(QString, groupName));
+                    QMetaObject::invokeMethod(this, [this, item = currentItem, name = groupName] {
+                        changeItemText0(item, name);
+                    });
                 }
 
                 if (hasOneEntry)
@@ -547,7 +560,9 @@ QTreeWidgetItem *AddThr::insertPlaylistEntries(const Playlist::Entries &entries,
             else
             {
                  //Reuse current file group
-                QMetaObject::invokeMethod(this, "changeItemText0", Q_ARG(QTreeWidgetItem *, tmpParent), Q_ARG(QString, entry.name));
+                QMetaObject::invokeMethod(this, [this, item = tmpParent, name = entry.name] {
+                    changeItemText0(item, name);
+                });
                 groupList += tmpParent;
             }
         }
@@ -568,7 +583,9 @@ QTreeWidgetItem *AddThr::insertPlaylistEntries(const Playlist::Entries &entries,
         {
             const int entryAdditionalFlags = (entry.flags &~ Playlist::Entry::Selected);
             if (entryAdditionalFlags)
-                QMetaObject::invokeMethod(this, "modifyItemFlags", Q_ARG(QTreeWidgetItem *, createdItem), Q_ARG(int, entryAdditionalFlags));
+                QMetaObject::invokeMethod(this, [this, item = createdItem, flags = entryAdditionalFlags] {
+                    modifyItemFlags(item, flags);
+                });
         }
 
         if (entry.flags & Playlist::Entry::Selected)

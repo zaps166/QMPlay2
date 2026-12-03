@@ -19,7 +19,7 @@ private:
     SettingsWidget *getSettingsWidget() override;
 
     bool reallyFirsttime;
-private slots:
+private:
     void firsttime();
 };
 

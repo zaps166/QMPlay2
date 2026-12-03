@@ -14,7 +14,9 @@ OpenGLWindow::OpenGLWindow()
 #endif
           m_platformName != QStringLiteral("xcb") && m_platformName != QStringLiteral("android"))
 {
-    connect(&updateTimer, SIGNAL(timeout()), this, SLOT(doUpdateGL()));
+    connect(&updateTimer, &QTimer::timeout, this, [this] {
+        doUpdateGL();
+    });
 
     if (!m_passEventsToParent)
         setFlags(Qt::WindowTransparentForInput);
@@ -72,7 +74,9 @@ void OpenGLWindow::setVSync(bool enable)
 void OpenGLWindow::updateGL(bool requestDelayed)
 {
     if (m_visible && isExposed())
-        QMetaObject::invokeMethod(this, "doUpdateGL", Qt::QueuedConnection, Q_ARG(bool, requestDelayed));
+        QMetaObject::invokeMethod(this, [this, requestDelayed] {
+            doUpdateGL(requestDelayed);
+        }, Qt::QueuedConnection);
 }
 
 void OpenGLWindow::initializeGL()

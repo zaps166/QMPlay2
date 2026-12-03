@@ -37,7 +37,9 @@ private slots:
 
     void audioChannelsChanged();
 
+public:
     void updateWindowTitle(const QString &t = QString());
+private slots:
     void videoStarted(bool noVideo);
 
     void togglePlay();

@@ -289,7 +289,7 @@ void DemuxerThr::end()
     {
         endMutex.lock(); //Zablokuje główny wątek do czasu zniszczenia demuxer'a
         endMutexLocked = true;
-        QMetaObject::invokeMethod(this, "stopVADec"); //to wykonuje się w głównym wątku (Qt::QueuedConnection)
+        QMetaObject::invokeMethod(this, &DemuxerThr::stopVADec); //to wykonuje się w głównym wątku (Qt::QueuedConnection)
         stopVAMutex.lock(); //i czeka na koniec wykonywania
         stopVAMutex.unlock();
     }

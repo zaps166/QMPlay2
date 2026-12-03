@@ -341,7 +341,7 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
     connect(&playC, SIGNAL(updateBitrateAndFPS(int, int, double, double, bool)), infoDock, SLOT(updateBitrateAndFPS(int, int, double, double, bool)));
     connect(&playC, SIGNAL(updateBuffered(qint64, qint64, double, double)), infoDock, SLOT(updateBuffered(qint64, qint64, double, double)));
     connect(&playC, SIGNAL(updateBufferedRange(int, int)), seekS, SLOT(drawRange(int, int)));
-    connect(&playC, SIGNAL(updateWindowTitle(const QString &)), this, SLOT(updateWindowTitle(const QString &)));
+    connect(&playC, &PlayClass::updateWindowTitle, this, &MainWidget::updateWindowTitle);
     connect(&playC, SIGNAL(updateImage(const QImage &)), videoDock, SLOT(updateImage(const QImage &)));
     connect(&playC, &PlayClass::videoStarted, this, &MainWidget::videoStarted);
     connect(&playC, &PlayClass::videoNotStarted, this, [this] {
@@ -625,7 +625,7 @@ void MainWidget::processParam(const QString &param, const QString &data)
     else if (param == "prev")
         playlistDock->prev();
     else if (param == "quit")
-        QMetaObject::invokeMethod(this, "close", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(this, &QWidget::close, Qt::QueuedConnection);
     else if (param == "volume")
     {
         const int vol = data.toInt();

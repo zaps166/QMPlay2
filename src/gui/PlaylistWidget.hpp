@@ -57,8 +57,9 @@ private:
         bool updateLength, updateIcon;
         double length;
     };
-private slots:
+private:
     void updateItem(ItemUpdated iu);
+private slots:
     void finished();
 };
 
@@ -74,7 +75,7 @@ public:
     void setDataForSync(const QString &, QTreeWidgetItem *, bool);
 
     void stop();
-private slots:
+private:
     void changeItemText0(QTreeWidgetItem *tWI, QString name);
     void modifyItemFlags(QTreeWidgetItem *tWI, int flags);
     void deleteTreeWidgetItem(QTreeWidgetItem *tWI);

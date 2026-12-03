@@ -20,7 +20,7 @@ FileAssociation::FileAssociation() :
     {
         reallyFirsttime = contains("Ver");
         set("Ver", VER);
-        QMetaObject::invokeMethod(this, "firsttime", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(this, &FileAssociation::firsttime, Qt::QueuedConnection);
     }
 }
 
