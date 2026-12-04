@@ -2903,15 +2903,15 @@ QMPlay2 將不會放大圖示！</translation>
     </message>
     <message>
         <source>Changing profile</source>
-        <translation type="unfinished"></translation>
+        <translation>正在變更設定檔</translation>
     </message>
     <message>
         <source>Restart required</source>
-        <translation type="unfinished"></translation>
+        <translation>需要重啟</translation>
     </message>
     <message>
         <source>The following changes require restarting the program:</source>
-        <translation type="unfinished"></translation>
+        <translation>以下變更需要重啟程式: </translation>
     </message>
     <message>
         <source>Confirm settings deletion</source>
@@ -3333,7 +3333,7 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Continue last playback when program starts</source>
-        <translation>應用程式啟動時繼續从最後位置播放</translation>
+        <translation>程式啟動時繼續从最後位置播放</translation>
     </message>
     <message>
         <source>Mouse wheel action on video dock</source>
@@ -4007,7 +4007,7 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>Waiting %1 s as required by the stream</source>
-        <translation type="unfinished"></translation>
+        <translation>串流需要等待 %1 秒</translation>
     </message>
     <message>
         <source>Relevance</source>
