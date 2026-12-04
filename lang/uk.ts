@@ -2903,7 +2903,7 @@ QMPlay2 не масштабуватиме іконки!</translation>
     </message>
     <message>
         <source>Changing profile</source>
-        <translation>Змінити профіль</translation>
+        <translation>Зміна профілю</translation>
     </message>
     <message>
         <source>Restart required</source>
