@@ -23,7 +23,7 @@ OpenThr::OpenThr(const QByteArray &url, AVDictionary *options, std::shared_ptr<A
     m_abortCtx(abortCtx),
     m_finished(false)
 {
-    connect(this, SIGNAL(finished()), this, SLOT(deleteLater()));
+    connect(this, &QThread::finished, this, &QObject::deleteLater);
 }
 
 bool OpenThr::waitForOpened() const

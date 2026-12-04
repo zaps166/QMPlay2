@@ -329,7 +329,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
         idx = m_styleBox->findText(currStyle, Qt::MatchFixedString);
         if (idx > -1 && idx < m_styleBox->count())
             m_styleBox->setCurrentIndex(idx);
-        connect(m_styleBox, SIGNAL(currentIndexChanged(int)), this, SLOT(chStyle()));
+        connect(m_styleBox, qOverload<int>(&QComboBox::currentIndexChanged), this, &SettingsWidget::chStyle);
 
         QStringList encodings;
         for (const QByteArray &item : QTextCodec::availableCodecs())
@@ -362,24 +362,24 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
                 if (profile == currentProfile)
                     m_profileB->setCurrentIndex(m_profileB->count() - 1);
             }
-            connect(m_profileB, SIGNAL(currentIndexChanged(int)), this, SLOT(profileListIndexChanged(int)));
+            connect(m_profileB, qOverload<int>(&QComboBox::currentIndexChanged), this, &SettingsWidget::profileListIndexChanged);
 
             m_profileRemoveB->setIcon(QMPlay2Core.getIconFromTheme("list-remove"));
             m_profileRemoveB->setEnabled(m_profileB->currentIndex() != 0);
-            connect(m_profileRemoveB, SIGNAL(clicked()), this, SLOT(removeProfile()));
+            connect(m_profileRemoveB, &QAbstractButton::clicked, this, &SettingsWidget::removeProfile);
         }
 
         m_screenshotE->setText(QMPSettings.getString("screenshotPth"));
         m_screenshotFormatB->setCurrentIndex(m_screenshotFormatB->findText(QMPSettings.getString("screenshotFormat")));
         m_screenshotB->setIcon(QMPlay2Core.getIconFromTheme("folder-open"));
-        connect(m_screenshotB, SIGNAL(clicked()), this, SLOT(chooseScreenshotDir()));
+        connect(m_screenshotB, &QAbstractButton::clicked, this, &SettingsWidget::chooseScreenshotDir);
 
         m_outputFileE->setText(QMPSettings.getString("OutputFilePath"));
         m_outputFileB->setIcon(QMPlay2Core.getIconFromTheme("folder-open"));
         connect(m_outputFileB, &QAbstractButton::clicked, this, &SettingsWidget::chooseOutputFileDir);
 
-        connect(m_setAppearanceB, SIGNAL(clicked()), this, SLOT(setAppearance()));
-        connect(m_setKeyBindingsB, SIGNAL(clicked()), this, SLOT(setKeyBindings()));
+        connect(m_setAppearanceB, &QAbstractButton::clicked, this, &SettingsWidget::setAppearance);
+        connect(m_setKeyBindingsB, &QAbstractButton::clicked, this, &SettingsWidget::setKeyBindings);
 
 #ifdef ICONS_FROM_THEME
         m_iconsFromTheme->setChecked(QMPSettings.getBool("IconsFromTheme"));
@@ -443,10 +443,10 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
 
         const QIcon viewRefresh = QMPlay2Core.getIconFromTheme("view-refresh");
         m_clearCoversCache->setIcon(viewRefresh);
-        connect(m_clearCoversCache, SIGNAL(clicked()), this, SLOT(clearCoversCache()));
+        connect(m_clearCoversCache, &QAbstractButton::clicked, this, &SettingsWidget::clearCoversCache);
 
         m_resetSettingsB->setIcon(viewRefresh);
-        connect(m_resetSettingsB, SIGNAL(clicked()), this, SLOT(resetSettings()));
+        connect(m_resetSettingsB, &QAbstractButton::clicked, this, &SettingsWidget::resetSettings);
 
 #ifdef USE_YOUTUBEDL
         m_cookiesFromBrowserCB->setChecked(QMPSettings.getBool("YtDl/CookiesFromBrowserEnabled"));
@@ -514,9 +514,9 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
 
             setupModulesListUi(groupB, modulesList[m]);
 
-            connect(modulesList[m].list, SIGNAL(itemDoubleClicked (QListWidgetItem *)), this, SLOT(openModuleSettings(QListWidgetItem *)));
-            connect(modulesList[m].moveUp, SIGNAL(clicked()), this, SLOT(moveModule()));
-            connect(modulesList[m].moveDown, SIGNAL(clicked()), this, SLOT(moveModule()));
+            connect(modulesList[m].list, &QListWidget::itemDoubleClicked, this, &SettingsWidget::openModuleSettings);
+            connect(modulesList[m].moveUp, &QAbstractButton::clicked, this, &SettingsWidget::moveModule);
+            connect(modulesList[m].moveDown, &QAbstractButton::clicked, this, &SettingsWidget::moveModule);
             modulesList[m].moveUp->setProperty("idx", m);
             modulesList[m].moveDown->setProperty("idx", m);
         }
@@ -563,7 +563,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
 
         m_forceSamplerate->setChecked(QMPSettings.getBool("ForceSamplerate"));
         m_samplerateB->setValue(QMPSettings.getInt("Samplerate"));
-        connect(m_forceSamplerate, SIGNAL(toggled(bool)), m_samplerateB, SLOT(setEnabled(bool)));
+        connect(m_forceSamplerate, &QAbstractButton::toggled, m_samplerateB, &QWidget::setEnabled);
         m_samplerateB->setEnabled(m_forceSamplerate->isChecked());
 
         m_forceChannels->setCheckState(QMPSettings.getWithBounds("ForceChannels", Qt::Unchecked, Qt::Checked));
@@ -571,7 +571,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
             "Partially checked only if the content has less channels than the specified value\n"
             "\t(e.g. upgrade mono to stereo but do not degrade quadrophonic to stereo)"));
         m_channelsB->setValue(QMPSettings.getInt("Channels"));
-        connect(m_forceChannels, SIGNAL(toggled(bool)), m_channelsB, SLOT(setEnabled(bool)));
+        connect(m_forceChannels, &QAbstractButton::toggled, m_channelsB, &QWidget::setEnabled);
         m_channelsB->setEnabled(m_forceChannels->checkState());
 
         m_resamplerFirst->setChecked(QMPSettings.getBool("ResamplerFirst"));
@@ -692,7 +692,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
         layout->setSpacing(1);
         layout->addWidget(page3->listW);
         layout->addWidget(page3->scrollA);
-        connect(page3->listW, SIGNAL(currentItemChanged(QListWidgetItem *, QListWidgetItem *)), this, SLOT(chModule(QListWidgetItem *)));
+        connect(page3->listW, &QListWidget::currentItemChanged, this, &SettingsWidget::chModule);
     }
 
     {
@@ -755,7 +755,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
             QGroupBox *otherVFiltersContainer = new QGroupBox(tr("Software video filters"));
             QGridLayout *otherVFiltersLayout = new QGridLayout(otherVFiltersContainer);
             otherVFiltersLayout->addWidget(page6->otherVFiltersW);
-            connect(page6->otherVFiltersW, SIGNAL(itemDoubleClicked(QListWidgetItem *)), this, SLOT(openModuleSettings(QListWidgetItem *)));
+            connect(page6->otherVFiltersW, &QListWidget::itemDoubleClicked, this, &SettingsWidget::openModuleSettings);
             layout->addWidget(otherVFiltersContainer, 1, 1, 1, 1);
         }
 
@@ -767,14 +767,14 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
             QGroupBox *otherHWVFiltersContainer = new QGroupBox(tr("Hardware-accelerated video filters"));
             QGridLayout *otherHWVFiltersLayout = new QGridLayout(otherHWVFiltersContainer);
             otherHWVFiltersLayout->addWidget(otherHWVFiltersW);
-            connect(otherHWVFiltersW, SIGNAL(itemDoubleClicked(QListWidgetItem *)), this, SLOT(openModuleSettings(QListWidgetItem *)));
+            connect(otherHWVFiltersW, &QListWidget::itemDoubleClicked, this, &SettingsWidget::openModuleSettings);
             layout->addWidget(otherHWVFiltersContainer, 2, 1, 1, 1);
         }
 
         page6->setWidget(widget);
     }
 
-    connect(tabW, SIGNAL(currentChanged(int)), this, SLOT(tabCh(int)));
+    connect(tabW, &QTabWidget::currentChanged, this, &SettingsWidget::tabCh);
     tabW->setCurrentIndex(page);
 }
 SettingsWidget::~SettingsWidget()

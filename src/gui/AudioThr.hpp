@@ -54,7 +54,7 @@ private:
 
     QVector<QMPlay2Extensions *> visualizations;
     QVector<AudioFilter *> filters;
-private slots:
+private:
     void pauseVis(bool);
 signals:
     void pauseVisSig(bool);

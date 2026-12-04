@@ -286,7 +286,7 @@ NetworkReply::~NetworkReply()
         delete m_priv;
     else
     {
-        connect(m_priv, SIGNAL(finished()), m_priv, SLOT(deleteLater()));
+        connect(m_priv, &QThread::finished, m_priv, &QObject::deleteLater);
         m_priv->m_networkReplyMutex.lock();
         m_priv->m_networkReply = nullptr;
         m_priv->m_networkReplyMutex.unlock();
@@ -333,7 +333,7 @@ NetworkReply *NetworkAccess::start(const QString &url, const QByteArray &postDat
 {
     const QByteArray rawHeadersData = (rawHeaders.isEmpty() || rawHeaders.endsWith("\r\n")) ? rawHeaders : rawHeaders + "\r\n";
     NetworkReply *reply = new NetworkReply(url, postData, rawHeadersData, *m_params);
-    connect(reply, SIGNAL(finished()), this, SLOT(networkFinished()));
+    connect(reply, &NetworkReply::finished, this, &NetworkAccess::networkFinished);
     // Don't set parent to "m_priv" - this prevents waiting for thread at QMPlay2 exit
     reply->setParent(this);
     reply->m_priv->start();

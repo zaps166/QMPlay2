@@ -68,9 +68,9 @@ Drawable::Drawable(DirectDrawWriter &writer) :
 
                             setAutoFillBackground(true);
                             setPalette(QColor(ColorKEY));
-                            connect(&QMPlay2Core, SIGNAL(videoDockMoved()), this, SLOT(updateOverlay()));
-                            connect(&QMPlay2Core, SIGNAL(videoDockVisible(bool)), this, SLOT(overlayVisible(bool)));
-                            connect(&visibleTim, SIGNAL(timeout()), this, SLOT(doOverlayVisible()));
+                            connect(&QMPlay2Core, &QMPlay2CoreClass::videoDockMoved, this, &DirectDraw::updateOverlay);
+                            connect(&QMPlay2Core, &QMPlay2CoreClass::videoDockVisible, this, &DirectDraw::overlayVisible);
+                            connect(&visibleTim, &QTimer::timeout, this, &DirectDraw::doOverlayVisible);
                             visibleTim.setSingleShot(true);
 
                             isOK = isOverlay = true;

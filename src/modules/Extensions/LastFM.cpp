@@ -21,8 +21,8 @@ LastFM::LastFM(Module &module) :
     SetModule(module);
     updateTim.setSingleShot(true);
     loginTimer.setSingleShot(true);
-    connect(&updateTim, SIGNAL(timeout()), this, SLOT(processScrobbleQueue()));
-    connect(&loginTimer, SIGNAL(timeout()), this, SLOT(login()));
+    connect(&updateTim, &QTimer::timeout, this, &LastFM::processScrobbleQueue);
+    connect(&loginTimer, &QTimer::timeout, this, &LastFM::login);
     connect(&QMPlay2Core, &QMPlay2CoreClass::updatePlaying, this, &LastFM::updatePlaying);
 }
 
@@ -80,7 +80,7 @@ void LastFM::getAlbumCover(const QString &title, const QString &artist, const QS
 
         if (coverReply)
         {
-            disconnect(coverReply, SIGNAL(finished()), this, SLOT(albumFinished()));
+            disconnect(coverReply, &NetworkReply::finished, this, &LastFM::albumFinished);
             coverReply->deleteLater();
         }
         coverReply = net.start(url);
@@ -91,7 +91,7 @@ void LastFM::getAlbumCover(const QString &title, const QString &artist, const QS
         });
         coverReply->setProperty("titleAsAlbum", titleAsAlbum);
         coverReply->setProperty("origTitle", origTitle);
-        connect(coverReply, SIGNAL(finished()), this, SLOT(albumFinished()));
+        connect(coverReply, &NetworkReply::finished, this, &LastFM::albumFinished);
     }
 }
 
@@ -103,7 +103,7 @@ void LastFM::login()
         const QString auth_token = QCryptographicHash::hash(QByteArray(user.toUtf8() + md5pass.toUtf8()), QCryptographicHash::Md5).toHex();
         const QString api_sig = QCryptographicHash::hash(QString("api_key%1authToken%2methodauth.getmobilesessionusername%3%4").arg(api_key, auth_token, user, secret).toUtf8(), QCryptographicHash::Md5).toHex();
         loginReply = net.start(getSessionURL.arg(user, auth_token, api_key, api_sig));
-        connect(loginReply, SIGNAL(finished()), this, SLOT(loginFinished()));
+        connect(loginReply, &NetworkReply::finished, this, &LastFM::loginFinished);
     }
 }
 void LastFM::logout(bool canClear)
@@ -285,7 +285,7 @@ void LastFM::albumFinished()
                         coverReply = net.start(imgUrl);
                         coverReply->setProperty("taa", taa);
                         coverReply->setProperty("origTitle", origTitle);
-                        connect(coverReply, SIGNAL(finished()), this, SLOT(albumFinished()));
+                        connect(coverReply, &NetworkReply::finished, this, &LastFM::albumFinished);
                         return;
                     }
                 }

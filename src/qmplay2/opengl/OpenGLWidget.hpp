@@ -20,8 +20,9 @@ public:
 
     void initializeGL() override;
     void paintGL() override;
-private slots:
-    void aboutToBeDestroyed();
+
 private:
+    void aboutToBeDestroyed();
+
     bool event(QEvent *e) override;
 };

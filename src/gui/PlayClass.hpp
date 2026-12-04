@@ -163,7 +163,7 @@ private:
     bool m_integerScaling = false;
     bool m_preciseZoom = false;
 
-private slots:
+public:
     void suspendWhenFinished(bool b);
     void repeatEntry(bool b);
 
@@ -172,7 +172,7 @@ private slots:
 public:
     void videoResized(const QSize &size);
 
-private slots:
+public:
     void videoAdjustmentChanged(const QString &osdText);
 
     void setAB();
@@ -183,12 +183,12 @@ private slots:
     void zoomOut();
 public:
     void setZoom();
-private slots:
+public:
     void zoomReset();
     void otherReset();
 public:
     void aRatio();
-private slots:
+public:
     void volume(int, int);
     void toggleMute();
     void slowDownVideo();

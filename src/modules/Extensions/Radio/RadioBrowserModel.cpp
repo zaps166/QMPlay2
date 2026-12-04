@@ -29,7 +29,7 @@ RadioBrowserModel::RadioBrowserModel(QWidget *widget) :
     m_sortOrder(Qt::AscendingOrder)
 {
     m_net->setRetries(g_nRetries, g_retryInterval);
-    connect(m_net, SIGNAL(finished(NetworkReply *)), this, SLOT(replyFinished(NetworkReply *)));
+    connect(m_net, &NetworkAccess::finished, this, &RadioBrowserModel::replyFinished);
 }
 RadioBrowserModel::~RadioBrowserModel()
 {

@@ -24,10 +24,11 @@ public:
 
     void setVolume(int volL, int volR, bool first = false);
     void changeVolume(int deltaVol);
-private slots:
+public:
+    void setMaximumVolume(int max);
+private:
     void customContextMenuRequested(const QPoint &pos);
     void splitTriggered(bool splitted);
-    void setMaximumVolume(int max);
 
     void sliderValueChanged(int v);
 signals:

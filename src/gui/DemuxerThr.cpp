@@ -463,7 +463,7 @@ void DemuxerThr::run()
     demuxerReady = true;
 
     updateCoverAndPlaying(false);
-    connect(&QMPlay2Core, SIGNAL(updateCover(QString, QString, QString, QByteArray)), this, SLOT(updateCover(QString, QString, QString, QByteArray)));
+    connect(&QMPlay2Core, &QMPlay2CoreClass::updateCover, this, &DemuxerThr::updateCover);
 
     QObject o;
     connect(&QMPlay2Core, &QMPlay2CoreClass::updateInformationPanel,
@@ -1497,7 +1497,7 @@ void DemuxerThr::updateCover(const QString &title, const QString &artist, const 
 DemuxerTimer::DemuxerTimer(DemuxerThr &demuxerThr) :
     demuxerThr(demuxerThr)
 {
-    connect(&t, SIGNAL(timeout()), this, SLOT(timeout()));
+    connect(&t, &QTimer::timeout, this, &DemuxerTimer::timeout);
 }
 
 inline void DemuxerTimer::start()

@@ -16,8 +16,9 @@ public:
     static void applyPalette(const QPalette &pal, const QPalette &sliderButton_pal, const QPalette &mainW_pal);
 
     Appearance(QWidget *p);
-private slots:
+private:
     void schemesIndexChanged(int idx);
+private:
     void newScheme();
     void saveScheme();
     void deleteScheme();

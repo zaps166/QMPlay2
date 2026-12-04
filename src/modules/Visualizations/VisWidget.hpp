@@ -46,7 +46,7 @@ private:
     bool dockWidgetVisible = false;
 
     QPixmap m_wallpaper;
-private slots:
+private:
     void wallpaperChanged(const QPixmap &wallpaper);
     void contextMenu(const QPoint &point);
     void visibilityChanged(bool v);

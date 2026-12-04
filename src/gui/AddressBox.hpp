@@ -31,7 +31,7 @@ public:
     QString cleanUrl() const;
 signals:
     void directAddressChanged();
-private slots:
+private:
     void pBIdxChanged();
 private:
     QComboBox pB;

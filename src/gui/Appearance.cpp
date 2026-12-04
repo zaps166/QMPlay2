@@ -278,13 +278,13 @@ Appearance::Appearance(QWidget *p) :
     reloadSchemes();
 
     newB = new QPushButton(tr("New"));
-    connect(newB, SIGNAL(clicked()), this, SLOT(newScheme()));
+    connect(newB, &QAbstractButton::clicked, this, &Appearance::newScheme);
 
     saveB = new QPushButton(tr("Save"));
-    connect(saveB, SIGNAL(clicked()), this, SLOT(saveScheme()));
+    connect(saveB, &QAbstractButton::clicked, this, qOverload<>(&Appearance::saveScheme));
 
     deleteB = new QPushButton(tr("Remove"));
-    connect(deleteB, SIGNAL(clicked()), this, SLOT(deleteScheme()));
+    connect(deleteB, &QAbstractButton::clicked, this, &Appearance::deleteScheme);
 
     QGridLayout *layout = new QGridLayout(colorSchemesB);
     layout->addWidget(schemesB, 0, 0, 1, 3);
@@ -340,7 +340,7 @@ Appearance::Appearance(QWidget *p) :
     alphaB->setDecimals(1);
 
     wallpaperB = new QPushButton(tr("Select wallpaper"));
-    connect(wallpaperB, SIGNAL(clicked()), this, SLOT(chooseWallpaper()));
+    connect(wallpaperB, &QAbstractButton::clicked, this, &Appearance::chooseWallpaper);
 
     layout = new QGridLayout(useWallpaperB);
     layout->addWidget(wallpaperW);
@@ -350,7 +350,7 @@ Appearance::Appearance(QWidget *p) :
 
 
     buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply);
-    connect(buttonBox, SIGNAL(clicked(QAbstractButton *)), this, SLOT(buttonBoxClicked(QAbstractButton *)));
+    connect(buttonBox, &QDialogButtonBox::clicked, this, &Appearance::buttonBoxClicked);
 
 
     layout = new QGridLayout(this);
@@ -562,7 +562,7 @@ void Appearance::saveScheme(QSettings &colorScheme)
 }
 void Appearance::reloadSchemes()
 {
-    disconnect(schemesB, SIGNAL(currentIndexChanged(int)), this, SLOT(schemesIndexChanged(int)));
+    disconnect(schemesB, qOverload<int>(&QComboBox::currentIndexChanged), this, &Appearance::schemesIndexChanged);
     schemesB->clear();
     schemesB->addItems({tr("Current color scheme"), tr("Default color scheme")});
     rwSchemesIdx = 2;
@@ -573,7 +573,7 @@ void Appearance::reloadSchemes()
     }
     for (const QString &fName : QDir(colorsDir).entryList({"*" + QMPlay2ColorExtension}, QDir::Files, QDir::Name))
         schemesB->addItem(fName.left(fName.length() - QMPlay2ColorExtension.length()));
-    connect(schemesB, SIGNAL(currentIndexChanged(int)), this, SLOT(schemesIndexChanged(int)));
+    connect(schemesB, qOverload<int>(&QComboBox::currentIndexChanged), this, &Appearance::schemesIndexChanged);
     warned = false;
 }
 void Appearance::loadCurrentPalette()

@@ -21,7 +21,7 @@ private:
     SettingsWidget *getSettingsWidget() override;
 
     QIcon toneIcon, pcmIcon;
-private slots:
+private:
     void add();
 };
 
@@ -33,20 +33,20 @@ public:
     HzW(int, const QStringList &);
 
     QString getFreqs() const;
-    inline void connectFreqs(const QObject *receiver, const char *method)
-    {
-        for (int i = 0; i < hzB.count(); ++i)
-            hzB[i]->connect(hzB[i], SIGNAL(valueChanged(int)), receiver, method);
-    }
+
+    template<typename F>
+    void connectFreqs(const QObject *context, const F &f);
 private:
     QList<QSpinBox *> hzB;
 };
+
+class ModuleSettingsWidget;
 
 class AddD final : public QDialog
 {
     Q_OBJECT
 public:
-    AddD(Settings &, QWidget *parent = nullptr, QObject *moduleSetsW = nullptr);
+    AddD(Settings &, QWidget *parent = nullptr, ModuleSettingsWidget *moduleSetsW = nullptr);
 
     inline int getSampleRate() const
     {
@@ -60,11 +60,11 @@ public:
     void save();
 
     QString execAndGet();
-private slots:
+private:
     void channelsChanged(int);
     void add();
 private:
-    QObject *moduleSetsW;
+    ModuleSettingsWidget *moduleSetsW;
     QGridLayout *layout;
     QSpinBox *srateB;
     Settings &sets;
@@ -76,7 +76,7 @@ class ModuleSettingsWidget final : public Module::SettingsWidget
     Q_OBJECT
 public:
     ModuleSettingsWidget(Module &);
-private slots:
+public:
     void applyFreqs();
 private:
     bool saveSettings() override;

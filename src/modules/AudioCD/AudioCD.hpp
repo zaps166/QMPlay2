@@ -26,7 +26,7 @@ private:
     QIcon CD;
 
     CDIODestroyTimer *cdioDestroyTimer;
-private slots:
+private:
     void add();
     void browseCDImage();
 };

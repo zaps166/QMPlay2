@@ -96,7 +96,7 @@ public:
 signals:
     void finished(NetworkReply *reply);
 
-private slots:
+private:
     void networkFinished();
 
 private:

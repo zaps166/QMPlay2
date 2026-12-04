@@ -42,7 +42,7 @@ QList<QAction *> AudioCD::getAddActions()
     QAction *actCD = new QAction(nullptr);
     actCD->setIcon(CD);
     actCD->setText(tr("AudioCD"));
-    actCD->connect(actCD, SIGNAL(triggered()), this, SLOT(add()));
+    actCD->connect(actCD, &QAction::triggered, this, [this] { add(); });
     return QList<QAction *>() << actCD;
 }
 
@@ -64,14 +64,14 @@ void AudioCD::add()
         drvL.setSizePolicy(QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred));
         QComboBox drvB;
         QLineEdit drvE;
-        connect(&drvB, SIGNAL(currentIndexChanged(const QString &)), &drvE, SLOT(setText(const QString &)));
+        connect(&drvB, &QComboBox::currentTextChanged, &drvE, &QLineEdit::setText);
         drvB.addItems(drives);
         QToolButton browseB;
-        connect(&browseB, SIGNAL(clicked()), this, SLOT(browseCDImage()));
+        connect(&browseB, &QAbstractButton::clicked, this, [this] { browseCDImage(); });
         browseB.setIcon(QMPlay2Core.getIconFromTheme("folder-open"));
         QDialogButtonBox bb(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal);
-        connect(&bb, SIGNAL(accepted()), &chooseCD, SLOT(accept()));
-        connect(&bb, SIGNAL(rejected()), &chooseCD, SLOT(reject()));
+        connect(&bb, &QDialogButtonBox::accepted, &chooseCD, &QDialog::accept);
+        connect(&bb, &QDialogButtonBox::rejected, &chooseCD, &QDialog::reject);
         QGridLayout layout(&chooseCD);
         layout.addWidget(&drvB, 0, 0, 1, 3);
         layout.addWidget(&drvL, 1, 0, 1, 1);

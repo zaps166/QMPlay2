@@ -345,7 +345,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module, bool vkVideo, bool dx
         decoderLayout->addRow(m_teletextTransparentB);
     decoderLayout->addRow(hurryUpB);
 
-    connect(skipFramesB, SIGNAL(clicked(bool)), forceSkipFramesB, SLOT(setEnabled(bool)));
+    connect(skipFramesB, &QAbstractButton::clicked, forceSkipFramesB, &QWidget::setEnabled);
     if (hurryUpB->isChecked() || !skipFramesB->isChecked())
         forceSkipFramesB->setEnabled(skipFramesB->isChecked());
 

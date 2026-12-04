@@ -167,12 +167,12 @@ public:
     Playback *playback;
     Options *options;
     Help *help;
-public slots:
+public:
     void changeProfile();
     void addProfile();
     void copyProfile();
     void removeProfileMenuRequest(const QPoint &p);
     void removeProfile();
-private slots:
+private:
     void widgetsMenuShow();
 };

@@ -27,7 +27,9 @@ OpenGLWindow::OpenGLWindow()
     m_widget->installEventFilter(this);
     m_widget->setAcceptDrops(false);
 
-    connect(&QMPlay2Core, SIGNAL(videoDockVisible(bool)), this, SLOT(videoVisible(bool)));
+    connect(&QMPlay2Core, &QMPlay2CoreClass::videoDockVisible, this, [this](bool v) {
+        videoVisible(v);
+    });
 }
 OpenGLWindow::~OpenGLWindow()
 {
@@ -81,7 +83,9 @@ void OpenGLWindow::updateGL(bool requestDelayed)
 
 void OpenGLWindow::initializeGL()
 {
-    connect(context(), SIGNAL(aboutToBeDestroyed()), this, SLOT(aboutToBeDestroyed()), Qt::DirectConnection);
+    connect(context(), &QOpenGLContext::aboutToBeDestroyed, this, [this] {
+        aboutToBeDestroyed();
+    }, Qt::DirectConnection);
     OpenGLCommon::initializeGL();
 }
 void OpenGLWindow::paintGL()

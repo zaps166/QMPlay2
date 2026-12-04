@@ -15,10 +15,8 @@ public:
     CDIODestroyTimer();
     ~CDIODestroyTimer();
 
-    Q_SIGNAL void setInstance(CdIo_t *_cdio, const QString &_device, unsigned _discID);
     CdIo_t *getInstance(const QString &_device, unsigned &_discID);
-private slots:
-    void setInstanceSlot(CdIo_t *_cdio, const QString &_device, unsigned _discID);
+    void setInstance(CdIo_t *_cdio, const QString &_device, unsigned _discID);
 private:
     void timerEvent(QTimerEvent *e) override;
 

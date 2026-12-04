@@ -28,7 +28,7 @@ private:
     AddressBox *addrB;
     QString origDirPth;
     bool &sync;
-private slots:
+private:
     void setDirPthEEnabled(int);
 #ifdef QMPlay2_TagEditor
     void directAddressChanged();

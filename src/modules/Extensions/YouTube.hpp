@@ -35,7 +35,7 @@ signals:
 private:
     void playOrEnqueue(const QString &param, QTreeWidgetItem *tWI, const QString &addrParam = QString());
 
-private slots:
+private:
     void playEntry(QTreeWidgetItem *tWI);
 
     void openPage();
@@ -91,7 +91,7 @@ public:
 public:
     void chPage();
 
-private slots:
+private:
     void searchTextEdited(const QString &text);
     void search();
 

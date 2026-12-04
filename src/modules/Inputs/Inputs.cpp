@@ -58,7 +58,7 @@ QList<QAction *> Inputs::getAddActions()
     QAction *actTone = new QAction(nullptr);
     actTone->setIcon(toneIcon);
     actTone->setText(tr("Tone generator"));
-    actTone->connect(actTone, SIGNAL(triggered()), this, SLOT(add()));
+    actTone->connect(actTone, &QAction::triggered, this, [this] { add(); });
     return QList<QAction *>() << actTone;
 }
 
@@ -106,9 +106,16 @@ QString HzW::getFreqs() const
     return freqs;
 }
 
+template<typename F>
+void HzW::connectFreqs(const QObject *context, const F &f)
+{
+    for (QSpinBox *spinBox : std::as_const(hzB))
+        connect(spinBox, qOverload<int>(&QSpinBox::valueChanged), context, f);
+}
+
 /**/
 
-AddD::AddD(Settings &sets, QWidget *parent, QObject *moduleSetsW) :
+AddD::AddD(Settings &sets, QWidget *parent, ModuleSettingsWidget *moduleSetsW) :
     QDialog(parent), moduleSetsW(moduleSetsW), sets(sets), hzW(nullptr)
 {
     QGroupBox *gB = nullptr;
@@ -120,7 +127,7 @@ AddD::AddD(Settings &sets, QWidget *parent, QObject *moduleSetsW) :
     QLabel *channelsL = new QLabel(tr("Channel count") + ": ");
 
     QSpinBox *channelsB = new QSpinBox;
-    connect(channelsB, SIGNAL(valueChanged(int)), this, SLOT(channelsChanged(int)));
+    connect(channelsB, qOverload<int>(&QSpinBox::valueChanged), this, &AddD::channelsChanged);
 
     QLabel *srateL = new QLabel(tr("Sample rate") + ": ");
 
@@ -134,14 +141,14 @@ AddD::AddD(Settings &sets, QWidget *parent, QObject *moduleSetsW) :
     if (parent)
     {
         bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal);
-        connect(bb, SIGNAL(accepted()), this, SLOT(accept()));
-        connect(bb, SIGNAL(rejected()), this, SLOT(reject()));
+        connect(bb, &QDialogButtonBox::accepted, this, &AddD::accept);
+        connect(bb, &QDialogButtonBox::rejected, this, &AddD::reject);
     }
     else
     {
         addB = new QPushButton(tr("Play"));
         addB->setIcon(QIcon(":/sine"));
-        connect(addB, SIGNAL(clicked()), this, SLOT(add()));
+        connect(addB, &QAbstractButton::clicked, this, &AddD::add);
     }
 
     layout = new QGridLayout(parent ? (QWidget *)this : (QWidget *)gB);
@@ -182,7 +189,11 @@ void AddD::channelsChanged(int c)
     hzW = new HzW(c, sets.getString("ToneGenerator/freqs").split(','));
     layout->addWidget(hzW, 2, 0, 1, 2);
     if (moduleSetsW)
-        hzW->connectFreqs(moduleSetsW, SLOT(applyFreqs()));
+    {
+        hzW->connectFreqs(moduleSetsW, [this] {
+            moduleSetsW->applyFreqs();
+        });
+    }
 }
 void AddD::add()
 {

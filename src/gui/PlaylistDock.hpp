@@ -69,11 +69,11 @@ private:
     bool playAfterAdd;
     QTreeWidgetItem *lastPlaying;
     QList<QTreeWidgetItem *> randomPlayedItems;
-private slots:
+private:
     void itemDoubleClicked(QTreeWidgetItem *);
     void addAndPlay(QTreeWidgetItem *);
     void maybeDoQuickSync(QTreeWidgetItem *item);
-public slots:
+public:
     void stopLoading();
     void next(bool playingError = false);
     void prev();
@@ -91,7 +91,7 @@ public slots:
     void copy();
 public:
     void paste(bool play);
-public slots:
+public:
     void renameGroup();
     void entryProperties();
     void timeSort1();

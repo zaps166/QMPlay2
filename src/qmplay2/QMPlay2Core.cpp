@@ -357,9 +357,9 @@ void QMPlay2CoreClass::init(bool loadModulesAndGpu, bool modulesInSubdirs, const
         }
     }
 
-    connect(this, SIGNAL(restoreCursor()), this, SLOT(restoreCursorSlot()));
-    connect(this, SIGNAL(waitCursor()), this, SLOT(waitCursorSlot()));
-    connect(this, SIGNAL(busyCursor()), this, SLOT(busyCursorSlot()));
+    connect(this, &QMPlay2CoreClass::restoreCursor, this, &QMPlay2CoreClass::restoreCursorSlot);
+    connect(this, &QMPlay2CoreClass::waitCursor, this, &QMPlay2CoreClass::waitCursorSlot);
+    connect(this, &QMPlay2CoreClass::busyCursor, this, &QMPlay2CoreClass::busyCursorSlot);
 }
 void QMPlay2CoreClass::quit()
 {

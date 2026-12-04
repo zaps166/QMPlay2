@@ -41,7 +41,7 @@ class ModuleSettingsWidget final : public Module::SettingsWidget
     Q_OBJECT
 public:
     ModuleSettingsWidget(Module &);
-private slots:
+private:
 #ifdef USE_LASTFM
     void loginPasswordEnable(bool checked);
     void passwordEdited();

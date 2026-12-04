@@ -12,7 +12,7 @@ InDockW::InDockW(const QColor &grad1, const QColor &grad2, const QColor &qmpTxt)
     loseHeight(0),
     w(nullptr)
 {
-    connect(&QMPlay2Core, SIGNAL(wallpaperChanged(bool, double)), this, SLOT(wallpaperChanged(bool, double)));
+    connect(&QMPlay2Core, qOverload<bool, double>(&QMPlay2CoreClass::wallpaperChanged), this, &InDockW::wallpaperChanged);
     setAttribute(Qt::WA_OpaquePaintEvent);
     setFocusPolicy(Qt::StrongFocus);
     grabGesture(Qt::PinchGesture);

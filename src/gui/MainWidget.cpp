@@ -117,7 +117,7 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
     isCompactView = wasShow = fullScreen = seekSFocus = false;
 
     if (QMPlay2GUI.pipe)
-        connect(QMPlay2GUI.pipe.get(), SIGNAL(newConnection(IPCSocket *)), this, SLOT(newConnection(IPCSocket *)));
+        connect(QMPlay2GUI.pipe.get(), &IPCServer::newConnection, this, &MainWidget::newConnection);
 
     Settings &settings = QMPlay2Core.getSettings();
 
@@ -181,7 +181,7 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
             if (QMPlay2Ext->isVisualization())
             {
                 dw->setMinimumSize(125, 125);
-                QMPlay2Ext->connectDoubleClick(this, SLOT(visualizationFullScreen()));
+                QMPlay2Ext->connectDoubleClick(this, [this] { visualizationFullScreen(); });
                 if (firstVisualization)
                     tabifyDockWidget(firstVisualization, dw);
                 else
@@ -210,7 +210,7 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
             if (QMPlay2Ext->isVisualization())
             {
                 dw->setMinimumSize(125, 125);
-                QMPlay2Ext->connectDoubleClick(this, SLOT(visualizationFullScreen()));
+                QMPlay2Ext->connectDoubleClick(this, [this] { visualizationFullScreen(); });
             }
             tabifyDockWidget(infoDock, dw);
         }
@@ -291,63 +291,65 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
     Appearance::init();
 
     /* Connects */
-    connect(qApp, SIGNAL(focusChanged(QWidget *, QWidget *)), this, SLOT(focusChanged(QWidget *, QWidget *)));
+    connect(qApp, &QApplication::focusChanged, this, &MainWidget::focusChanged);
 
-    connect(infoDock, SIGNAL(seek(double)), this, SLOT(seek(double)));
-    connect(infoDock, SIGNAL(chStream(const QString &)), &playC, SLOT(chStream(const QString &)));
-    connect(infoDock, SIGNAL(saveCover()), &playC, SLOT(saveCover()));
+    connect(infoDock, &InfoDock::seek, this, qOverload<double>(&MainWidget::seek));
+    connect(infoDock, &InfoDock::chStream, &playC, &PlayClass::chStream);
+    connect(infoDock, &InfoDock::saveCover, &playC, &PlayClass::saveCover);
 
     connect(videoDock, &VideoDock::resized, &playC, &PlayClass::videoResized);
-    connect(videoDock, SIGNAL(itemDropped(const QString &, bool)), this, SLOT(itemDropped(const QString &, bool)));
+    connect(videoDock, &VideoDock::itemDropped, this, &MainWidget::itemDropped);
 
-    connect(playlistDock, SIGNAL(play(const QString &)), &playC, SLOT(play(const QString &)));
-    connect(playlistDock, SIGNAL(repeatEntry(bool)), &playC, SLOT(repeatEntry(bool)));
-    connect(playlistDock, SIGNAL(stop()), &playC, SLOT(stop()));
+    connect(playlistDock, &PlaylistDock::play, &playC, &PlayClass::play);
+    connect(playlistDock, &PlaylistDock::repeatEntry, &playC, &PlayClass::repeatEntry);
+    connect(playlistDock, &PlaylistDock::stop, &playC, [this] {
+        playC.stop();
+    });
     connect(playlistDock, &PlaylistDock::addAndPlayRestoreWindow, this, [this] {
         m_restoreWindowOnVideo = true;
     });
 
-    connect(seekS, SIGNAL(valueChanged(int)), this, SLOT(seek(int)));
-    connect(seekS, SIGNAL(mousePosition(int)), this, SLOT(mousePositionOnSlider(int)));
+    connect(seekS, &QAbstractSlider::valueChanged, this, qOverload<int>(&MainWidget::seek));
+    connect(seekS, &Slider::mousePosition, this, &MainWidget::mousePositionOnSlider);
 
-    connect(volW, SIGNAL(volumeChanged(int, int)), &playC, SLOT(volume(int, int)));
+    connect(volW, &VolWidget::volumeChanged, &playC, &PlayClass::volume);
 
     if (tray)
-        connect(tray, SIGNAL(activated(QSystemTrayIcon::ActivationReason)), this, SLOT(trayIconClicked(QSystemTrayIcon::ActivationReason)));
+        connect(tray, &QSystemTrayIcon::activated, this, &MainWidget::trayIconClicked);
 
-    connect(&QMPlay2Core, SIGNAL(sendMessage(const QString &, const QString &, int, int)), this, SLOT(showMessage(const QString &, const QString &, int, int)));
-    connect(&QMPlay2Core, SIGNAL(processParam(const QString &, const QString &)), this, SLOT(processParam(const QString &, const QString &)));
-    connect(&QMPlay2Core, SIGNAL(statusBarMessage(const QString &, int)), this, SLOT(statusBarMessage(const QString &, int)));
-    connect(&QMPlay2Core, SIGNAL(showSettings(const QString &)), this, SLOT(showSettings(const QString &)));
+    connect(&QMPlay2Core, &QMPlay2CoreClass::sendMessage, this, &MainWidget::showMessage);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::processParam, this, &MainWidget::processParam);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::statusBarMessage, this, &MainWidget::statusBarMessage);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::showSettings, this, qOverload<const QString &>(&MainWidget::showSettings));
 
-    connect(QMPlay2GUI.videoAdjustment, SIGNAL(videoAdjustmentChanged(const QString &)), &playC, SLOT(videoAdjustmentChanged(const QString &)));
+    connect(QMPlay2GUI.videoAdjustment, &VideoAdjustmentW::videoAdjustmentChanged, &playC, &PlayClass::videoAdjustmentChanged);
 
-    connect(&playC, SIGNAL(chText(const QString &)), stateL, SLOT(setText(const QString &)));
-    connect(&playC, SIGNAL(updateLength(int)), this, SLOT(setSeekSMaximum(int)));
-    connect(&playC, SIGNAL(updatePos(double)), this, SLOT(updatePos(double)));
-    connect(&playC, SIGNAL(playStateChanged(bool)), this, SLOT(playStateChanged(bool)));
-    connect(&playC, SIGNAL(setCurrentPlaying()), playlistDock, SLOT(setCurrentPlaying()));
-    connect(&playC, SIGNAL(setInfo(const QString &, bool, bool)), infoDock, SLOT(setInfo(const QString &, bool, bool)));
+    connect(&playC, &PlayClass::chText, stateL, &QLabel::setText);
+    connect(&playC, &PlayClass::updateLength, this, &MainWidget::setSeekSMaximum);
+    connect(&playC, &PlayClass::updatePos, this, &MainWidget::updatePos);
+    connect(&playC, &PlayClass::playStateChanged, this, &MainWidget::playStateChanged);
+    connect(&playC, &PlayClass::setCurrentPlaying, playlistDock, &PlaylistDock::setCurrentPlaying);
+    connect(&playC, &PlayClass::setInfo, infoDock, &InfoDock::setInfo);
     connect(&playC, &PlayClass::setStreamsMenu, this, &MainWidget::setStreamsMenu);
-    connect(&playC, SIGNAL(updateCurrentEntry(const QString &, double)), playlistDock, SLOT(updateCurrentEntry(const QString &, double)));
-    connect(&playC, SIGNAL(playNext(bool)), playlistDock, SLOT(next(bool)));
-    connect(&playC, SIGNAL(clearCurrentPlaying()), playlistDock, SLOT(clearCurrentPlaying()));
+    connect(&playC, &PlayClass::updateCurrentEntry, playlistDock, &PlaylistDock::updateCurrentEntry);
+    connect(&playC, &PlayClass::playNext, playlistDock, &PlaylistDock::next);
+    connect(&playC, &PlayClass::clearCurrentPlaying, playlistDock, &PlaylistDock::clearCurrentPlaying);
     connect(&playC, &PlayClass::clearInfo, this, [this] {
         infoDock->clear();
         setStreamsMenu({}, {}, {}, {}, {});
     });
-    connect(&playC, SIGNAL(quit()), this, SLOT(deleteLater()));
-    connect(&playC, SIGNAL(resetARatio()), this, SLOT(resetARatio()));
-    connect(&playC, SIGNAL(updateBitrateAndFPS(int, int, double, double, bool)), infoDock, SLOT(updateBitrateAndFPS(int, int, double, double, bool)));
-    connect(&playC, SIGNAL(updateBuffered(qint64, qint64, double, double)), infoDock, SLOT(updateBuffered(qint64, qint64, double, double)));
-    connect(&playC, SIGNAL(updateBufferedRange(int, int)), seekS, SLOT(drawRange(int, int)));
+    connect(&playC, &PlayClass::quit, this, &MainWidget::deleteLater);
+    connect(&playC, &PlayClass::resetARatio, this, &MainWidget::resetARatio);
+    connect(&playC, &PlayClass::updateBitrateAndFPS, infoDock, &InfoDock::updateBitrateAndFPS);
+    connect(&playC, &PlayClass::updateBuffered, infoDock, &InfoDock::updateBuffered);
+    connect(&playC, &PlayClass::updateBufferedRange, seekS, &Slider::drawRange);
     connect(&playC, &PlayClass::updateWindowTitle, this, &MainWidget::updateWindowTitle);
-    connect(&playC, SIGNAL(updateImage(const QImage &)), videoDock, SLOT(updateImage(const QImage &)));
+    connect(&playC, &PlayClass::updateImage, videoDock, &VideoDock::updateImage);
     connect(&playC, &PlayClass::videoStarted, this, &MainWidget::videoStarted);
     connect(&playC, &PlayClass::videoNotStarted, this, [this] {
         m_restoreWindowOnVideo = false;
     });
-    connect(&playC, SIGNAL(uncheckSuspend()), this, SLOT(uncheckSuspend()));
+    connect(&playC, &PlayClass::uncheckSuspend, this, &MainWidget::uncheckSuspend);
     connect(&playC, &PlayClass::setVideoCheckState, this, [this](bool rotate90, bool hFlip, bool vFlip, bool spherical) {
         menuBar->playback->videoFilters->rotate90->setChecked(rotate90);
         menuBar->playback->videoFilters->hFlip->setChecked(hFlip);
@@ -381,7 +383,7 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
     hideMenuAct->setCheckable(true);
     hideMenuAct->setAutoRepeat(false);
     hideMenuAct->setChecked(menuHidden);
-    connect(hideMenuAct, SIGNAL(triggered(bool)), this, SLOT(hideMenu(bool)));
+    connect(hideMenuAct, &QAction::triggered, this, &MainWidget::hideMenu);
     addAction(hideMenuAct);
     QMPlay2GUI.menuBar->widgets->hideMenuAct = hideMenuAct;
 #else
@@ -394,7 +396,7 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
     lockWidgetsAct->setCheckable(true);
     lockWidgetsAct->setAutoRepeat(false);
     lockWidgetsAct->setChecked(widgetsLocked);
-    connect(lockWidgetsAct, SIGNAL(triggered(bool)), this, SLOT(lockWidgets(bool)));
+    connect(lockWidgetsAct, &QAction::triggered, this, &MainWidget::lockWidgets);
     addAction(lockWidgetsAct);
     QMPlay2GUI.menuBar->widgets->lockWidgetsAct = lockWidgetsAct;
 
@@ -634,7 +636,7 @@ void MainWidget::processParam(const QString &param, const QString &data)
             menuBar->player->toggleMute->trigger();
     }
     else if (param == "fullscreen")
-        QTimer::singleShot(100, this, SLOT(toggleFullScreen()));
+        QTimer::singleShot(100, this, &MainWidget::toggleFullScreen);
     else if (param == "speed")
         playC.setSpeed(data.toDouble());
     else if (param == "seek")
@@ -887,9 +889,9 @@ void MainWidget::createMenuBar()
         }
     menuBar->playlist->add->setEnabled(menuBar->playlist->add->actions().count());
 
-    connect(menuBar->window->toggleVisibility, SIGNAL(triggered()), this, SLOT(toggleVisibility()));
-    connect(menuBar->window->toggleFullScreen, SIGNAL(triggered()), this, SLOT(toggleFullScreen()));
-    connect(menuBar->window->toggleCompactView, SIGNAL(triggered()), this, SLOT(toggleCompactView()));
+    connect(menuBar->window->toggleVisibility, &QAction::triggered, this, &MainWidget::toggleVisibility);
+    connect(menuBar->window->toggleFullScreen, &QAction::triggered, this, &MainWidget::toggleFullScreen);
+    connect(menuBar->window->toggleCompactView, &QAction::triggered, this, &MainWidget::toggleCompactView);
 #ifndef Q_OS_ANDROID
     if (menuBar->window->alwaysOnTop)
         connect(menuBar->window->alwaysOnTop, &QAction::triggered, this, &MainWidget::toggleAlwaysOnTop);
@@ -899,20 +901,20 @@ void MainWidget::createMenuBar()
         QMPlay2Core.getSettings().set("MainWidget/HideOnClose", checked);
     });
 #endif
-    connect(menuBar->window->close, SIGNAL(triggered()), this, SLOT(close()));
+    connect(menuBar->window->close, &QAction::triggered, this, &MainWidget::close);
 
-    connect(menuBar->playlist->add->address, SIGNAL(triggered()), this, SLOT(openUrl()));
-    connect(menuBar->playlist->add->file, SIGNAL(triggered()), this, SLOT(openFiles()));
-    connect(menuBar->playlist->add->dir, SIGNAL(triggered()), this, SLOT(openDir()));
-    connect(menuBar->playlist->stopLoading, SIGNAL(triggered()), playlistDock, SLOT(stopLoading()));
-    connect(menuBar->playlist->sync, SIGNAL(triggered()), playlistDock, SLOT(syncCurrentFolder()));
-    connect(menuBar->playlist->quickSync, SIGNAL(triggered()), playlistDock, SLOT(quickSyncCurrentFolder()));
-    connect(menuBar->playlist->loadPlist, SIGNAL(triggered()), this, SLOT(loadPlist()));
-    connect(menuBar->playlist->savePlist, SIGNAL(triggered()), this, SLOT(savePlist()));
-    connect(menuBar->playlist->saveGroup, SIGNAL(triggered()), this, SLOT(saveGroup()));
-    connect(menuBar->playlist->newGroup, SIGNAL(triggered()), playlistDock, SLOT(newGroup()));
-    connect(menuBar->playlist->renameGroup, SIGNAL(triggered()), playlistDock, SLOT(renameGroup()));
-    connect(menuBar->playlist->lock, SIGNAL(triggered()), playlistDock, SLOT(toggleLock()));
+    connect(menuBar->playlist->add->address, &QAction::triggered, this, &MainWidget::openUrl);
+    connect(menuBar->playlist->add->file, &QAction::triggered, this, &MainWidget::openFiles);
+    connect(menuBar->playlist->add->dir, &QAction::triggered, this, &MainWidget::openDir);
+    connect(menuBar->playlist->stopLoading, &QAction::triggered, playlistDock, &PlaylistDock::stopLoading);
+    connect(menuBar->playlist->sync, &QAction::triggered, playlistDock, &PlaylistDock::syncCurrentFolder);
+    connect(menuBar->playlist->quickSync, &QAction::triggered, playlistDock, &PlaylistDock::quickSyncCurrentFolder);
+    connect(menuBar->playlist->loadPlist, &QAction::triggered, this, &MainWidget::loadPlist);
+    connect(menuBar->playlist->savePlist, &QAction::triggered, this, &MainWidget::savePlist);
+    connect(menuBar->playlist->saveGroup, &QAction::triggered, this, &MainWidget::saveGroup);
+    connect(menuBar->playlist->newGroup, &QAction::triggered, playlistDock, &PlaylistDock::newGroup);
+    connect(menuBar->playlist->renameGroup, &QAction::triggered, playlistDock, &PlaylistDock::renameGroup);
+    connect(menuBar->playlist->lock, &QAction::triggered, playlistDock, &PlaylistDock::toggleLock);
     connect(menuBar->playlist->alwaysSync, &QAction::triggered, playlistDock, &PlaylistDock::alwaysSyncTriggered);
     connect(menuBar->playlist->delEntries, &QAction::triggered, playlistDock, [this] {
         playlistDock->delEntries(false);
@@ -920,55 +922,57 @@ void MainWidget::createMenuBar()
     connect(menuBar->playlist->delEntriesFromDisk, &QAction::triggered, playlistDock, [this] {
         playlistDock->delEntries(true);
     });
-    connect(menuBar->playlist->delNonGroupEntries, SIGNAL(triggered()), playlistDock, SLOT(delNonGroupEntries()));
-    connect(menuBar->playlist->clear, SIGNAL(triggered()), playlistDock, SLOT(clear()));
-    connect(menuBar->playlist->copy, SIGNAL(triggered()), playlistDock, SLOT(copy()));
+    connect(menuBar->playlist->delNonGroupEntries, &QAction::triggered, playlistDock, &PlaylistDock::delNonGroupEntries);
+    connect(menuBar->playlist->clear, &QAction::triggered, playlistDock, &PlaylistDock::clear);
+    connect(menuBar->playlist->copy, &QAction::triggered, playlistDock, &PlaylistDock::copy);
     connect(menuBar->playlist->paste, &QAction::triggered, playlistDock, [this] {
         playlistDock->paste(false);
     });
     connect(menuBar->playlist->pasteAndPlay, &QAction::triggered, playlistDock, [this] {
         playlistDock->paste(true);
     });
-    connect(menuBar->playlist->find, SIGNAL(triggered()), playlistDock->findEdit(), SLOT(setFocus()));
-    connect(menuBar->playlist->sort->timeSort1, SIGNAL(triggered()), playlistDock, SLOT(timeSort1()));
-    connect(menuBar->playlist->sort->timeSort2, SIGNAL(triggered()), playlistDock, SLOT(timeSort2()));
-    connect(menuBar->playlist->sort->titleSort1, SIGNAL(triggered()), playlistDock, SLOT(titleSort1()));
-    connect(menuBar->playlist->sort->titleSort2, SIGNAL(triggered()), playlistDock, SLOT(titleSort2()));
-    connect(menuBar->playlist->collapseAll, SIGNAL(triggered()), playlistDock, SLOT(collapseAll()));
-    connect(menuBar->playlist->expandAll, SIGNAL(triggered()), playlistDock, SLOT(expandAll()));
-    connect(menuBar->playlist->goToPlayback, SIGNAL(triggered()), playlistDock, SLOT(goToPlayback()));
-    connect(menuBar->playlist->queue, SIGNAL(triggered()), playlistDock, SLOT(queue()));
-    connect(menuBar->playlist->skip, SIGNAL(triggered()), playlistDock, SLOT(skip()));
-    connect(menuBar->playlist->stopAfter, SIGNAL(triggered()), playlistDock, SLOT(stopAfter()));
-    connect(menuBar->playlist->entryProperties, SIGNAL(triggered()), playlistDock, SLOT(entryProperties()));
+    connect(menuBar->playlist->find, &QAction::triggered, playlistDock->findEdit(), [w = playlistDock->findEdit()] {
+        w->setFocus();
+    });
+    connect(menuBar->playlist->sort->timeSort1, &QAction::triggered, playlistDock, &PlaylistDock::timeSort1);
+    connect(menuBar->playlist->sort->timeSort2, &QAction::triggered, playlistDock, &PlaylistDock::timeSort2);
+    connect(menuBar->playlist->sort->titleSort1, &QAction::triggered, playlistDock, &PlaylistDock::titleSort1);
+    connect(menuBar->playlist->sort->titleSort2, &QAction::triggered, playlistDock, &PlaylistDock::titleSort2);
+    connect(menuBar->playlist->collapseAll, &QAction::triggered, playlistDock, &PlaylistDock::collapseAll);
+    connect(menuBar->playlist->expandAll, &QAction::triggered, playlistDock, &PlaylistDock::expandAll);
+    connect(menuBar->playlist->goToPlayback, &QAction::triggered, playlistDock, &PlaylistDock::goToPlayback);
+    connect(menuBar->playlist->queue, &QAction::triggered, playlistDock, &PlaylistDock::queue);
+    connect(menuBar->playlist->skip, &QAction::triggered, playlistDock, &PlaylistDock::skip);
+    connect(menuBar->playlist->stopAfter, &QAction::triggered, playlistDock, &PlaylistDock::stopAfter);
+    connect(menuBar->playlist->entryProperties, &QAction::triggered, playlistDock, &PlaylistDock::entryProperties);
 
-    connect(menuBar->player->togglePlay, SIGNAL(triggered()), this, SLOT(togglePlay()));
-    connect(menuBar->player->stop, SIGNAL(triggered()), &playC, SLOT(stop()));
-    connect(menuBar->player->next, SIGNAL(triggered()), playlistDock, SLOT(next()));
-    connect(menuBar->player->prev, SIGNAL(triggered()), playlistDock, SLOT(prev()));
+    connect(menuBar->player->togglePlay, &QAction::triggered, this, &MainWidget::togglePlay);
+    connect(menuBar->player->stop, &QAction::triggered, &playC, &PlayClass::stop);
+    connect(menuBar->player->next, &QAction::triggered, playlistDock, &PlaylistDock::next);
+    connect(menuBar->player->prev, &QAction::triggered, playlistDock, &PlaylistDock::prev);
     connect(menuBar->player->rec, &QAction::triggered, &playC, &PlayClass::setRecording);
-    connect(menuBar->player->prevFrame, SIGNAL(triggered()), &playC, SLOT(prevFrame()));
-    connect(menuBar->player->nextFrame, SIGNAL(triggered()), &playC, SLOT(nextFrame()));
+    connect(menuBar->player->prevFrame, &QAction::triggered, &playC, &PlayClass::prevFrame);
+    connect(menuBar->player->nextFrame, &QAction::triggered, &playC, &PlayClass::nextFrame);
     for (QAction *act : menuBar->player->repeat->actions())
-        connect(act, SIGNAL(triggered()), playlistDock, SLOT(repeat()));
-    connect(menuBar->player->abRepeat, SIGNAL(triggered()), &playC, SLOT(setAB()));
-    connect(menuBar->player->seekF, SIGNAL(triggered()), this, SLOT(actionSeek()));
-    connect(menuBar->player->seekB, SIGNAL(triggered()), this, SLOT(actionSeek()));
-    connect(menuBar->player->lSeekF, SIGNAL(triggered()), this, SLOT(actionSeek()));
-    connect(menuBar->player->lSeekB, SIGNAL(triggered()), this, SLOT(actionSeek()));
-    connect(menuBar->player->speedUp, SIGNAL(triggered()), &playC, SLOT(speedUp()));
-    connect(menuBar->player->slowDown, SIGNAL(triggered()), &playC, SLOT(slowDown()));
-    connect(menuBar->player->setSpeed, SIGNAL(triggered()), &playC, SLOT(setSpeed()));
+        connect(act, &QAction::triggered, playlistDock, &PlaylistDock::repeat);
+    connect(menuBar->player->abRepeat, &QAction::triggered, &playC, &PlayClass::setAB);
+    connect(menuBar->player->seekF, &QAction::triggered, this, &MainWidget::actionSeek);
+    connect(menuBar->player->seekB, &QAction::triggered, this, &MainWidget::actionSeek);
+    connect(menuBar->player->lSeekF, &QAction::triggered, this, &MainWidget::actionSeek);
+    connect(menuBar->player->lSeekB, &QAction::triggered, this, &MainWidget::actionSeek);
+    connect(menuBar->player->speedUp, &QAction::triggered, &playC, &PlayClass::speedUp);
+    connect(menuBar->player->slowDown, &QAction::triggered, &playC, &PlayClass::slowDown);
+    connect(menuBar->player->setSpeed, &QAction::triggered, &playC, qOverload<>(&PlayClass::setSpeed));
     connect(menuBar->player->zoom->integerScaling, &QAction::toggled, menuBar->player->zoom->setZoom, &QAction::setDisabled);
     connect(menuBar->player->zoom->integerScaling, &QAction::toggled, menuBar->player->zoom->preciseZoom, &QAction::setDisabled);
     menuBar->player->zoom->integerScaling->setChecked(QMPSettings.getBool("IntegerScaling"));
     menuBar->player->zoom->preciseZoom->setChecked(QMPSettings.getBool("PreciseZoom"));
     connect(menuBar->player->zoom->integerScaling, &QAction::triggered, &playC, &PlayClass::setIntegerScaling);
     connect(menuBar->player->zoom->preciseZoom, &QAction::triggered, &playC, &PlayClass::setPreciseZoom);
-    connect(menuBar->player->zoom->zoomIn, SIGNAL(triggered()), &playC, SLOT(zoomIn()));
-    connect(menuBar->player->zoom->zoomOut, SIGNAL(triggered()), &playC, SLOT(zoomOut()));
+    connect(menuBar->player->zoom->zoomIn, &QAction::triggered, &playC, &PlayClass::zoomIn);
+    connect(menuBar->player->zoom->zoomOut, &QAction::triggered, &playC, &PlayClass::zoomOut);
     connect(menuBar->player->zoom->setZoom, &QAction::triggered, &playC, &PlayClass::setZoom);
-    connect(menuBar->player->switchARatio, SIGNAL(triggered()), this, SLOT(switchARatio()));
+    connect(menuBar->player->switchARatio, &QAction::triggered, this, &MainWidget::switchARatio);
     {
         const QString initialAspectRatio = QMPSettings.getBool("StoreARatioAndZoom") ? QMPSettings.getString("AspectRatio") : QString();
         QAction *autoARatioAct = nullptr;
@@ -991,12 +995,12 @@ void MainWidget::createMenuBar()
         if (!aRatioTriggered && autoARatioAct)
             autoARatioAct->trigger();
     }
-    connect(menuBar->player->reset, SIGNAL(triggered()), this, SLOT(resetFlip()));
-    connect(menuBar->player->reset, SIGNAL(triggered()), this, SLOT(resetRotate90()));
-    connect(menuBar->player->reset, SIGNAL(triggered()), this, SLOT(resetSpherical()));
-    connect(menuBar->player->reset, SIGNAL(triggered()), this, SLOT(resetARatio()));
-    connect(menuBar->player->reset, SIGNAL(triggered()), &playC, SLOT(zoomReset()));
-    connect(menuBar->player->reset, SIGNAL(triggered()), &playC, SLOT(otherReset()));
+    connect(menuBar->player->reset, &QAction::triggered, this, &MainWidget::resetFlip);
+    connect(menuBar->player->reset, &QAction::triggered, this, &MainWidget::resetRotate90);
+    connect(menuBar->player->reset, &QAction::triggered, this, &MainWidget::resetSpherical);
+    connect(menuBar->player->reset, &QAction::triggered, this, &MainWidget::resetARatio);
+    connect(menuBar->player->reset, &QAction::triggered, &playC, &PlayClass::zoomReset);
+    connect(menuBar->player->reset, &QAction::triggered, &playC, &PlayClass::otherReset);
     connect(menuBar->player->continuePlayback, &QAction::triggered, this, [this] {
         const double pos = menuBar->player->continuePlayback->property("Pos").toDouble();
         if (pos > 0.0)
@@ -1004,54 +1008,54 @@ void MainWidget::createMenuBar()
         else
             emit playC.continuePos(0.0, true);
     });
-    connect(menuBar->player->volUp, SIGNAL(triggered()), this, SLOT(volUpDown()));
-    connect(menuBar->player->volDown, SIGNAL(triggered()), this, SLOT(volUpDown()));
-    connect(menuBar->player->toggleMute, SIGNAL(triggered()), &playC, SLOT(toggleMute()));
-    connect(menuBar->player->toggleMute, SIGNAL(triggered()), this, SLOT(onMuteIconToggled()));
+    connect(menuBar->player->volUp, &QAction::triggered, this, &MainWidget::volUpDown);
+    connect(menuBar->player->volDown, &QAction::triggered, this, &MainWidget::volUpDown);
+    connect(menuBar->player->toggleMute, &QAction::triggered, &playC, &PlayClass::toggleMute);
+    connect(menuBar->player->toggleMute, &QAction::triggered, this, &MainWidget::onMuteIconToggled);
     if (menuBar->player->detach)
-        connect(menuBar->player->detach, SIGNAL(triggered()), this, SLOT(detachFromPipe()));
+        connect(menuBar->player->detach, &QAction::triggered, this, &MainWidget::detachFromPipe);
     if (menuBar->player->suspend)
-        connect(menuBar->player->suspend, SIGNAL(triggered(bool)), &playC, SLOT(suspendWhenFinished(bool)));
+        connect(menuBar->player->suspend, &QAction::triggered, &playC, &PlayClass::suspendWhenFinished);
 
-    connect(menuBar->playback->toggleAudio, SIGNAL(triggered(bool)), &playC, SLOT(toggleAVS(bool)));
+    connect(menuBar->playback->toggleAudio, &QAction::triggered, &playC, &PlayClass::toggleAVS);
     if (menuBar->playback->keepAudioPitch)
     {
         menuBar->playback->keepAudioPitch->setChecked(QMPSettings.getBool("KeepAudioPitch"));
         connect(menuBar->playback->keepAudioPitch, &QAction::triggered, &playC, &PlayClass::setKeepAudioPitch);
     }
-    connect(menuBar->playback->toggleVideo, SIGNAL(triggered(bool)), &playC, SLOT(toggleAVS(bool)));
-    connect(menuBar->playback->toggleSubtitles, SIGNAL(triggered(bool)), &playC, SLOT(toggleAVS(bool)));
-    connect(menuBar->playback->videoSync, SIGNAL(triggered()), &playC, SLOT(setVideoSync()));
-    connect(menuBar->playback->slowDownVideo, SIGNAL(triggered()), &playC, SLOT(slowDownVideo()));
-    connect(menuBar->playback->speedUpVideo, SIGNAL(triggered()), &playC, SLOT(speedUpVideo()));
-    connect(menuBar->playback->slowDownSubtitles, SIGNAL(triggered()), &playC, SLOT(slowDownSubs()));
-    connect(menuBar->playback->speedUpSubtitles, SIGNAL(triggered()), &playC, SLOT(speedUpSubs()));
-    connect(menuBar->playback->biggerSubtitles, SIGNAL(triggered()), &playC, SLOT(biggerSubs()));
-    connect(menuBar->playback->smallerSubtitles, SIGNAL(triggered()), &playC, SLOT(smallerSubs()));
-    connect(menuBar->playback->screenShot, SIGNAL(triggered()), &playC, SLOT(screenShot()));
-    connect(menuBar->playback->subsFromFile, SIGNAL(triggered()), this, SLOT(browseSubsFile()));
-    connect(menuBar->playback->subtitlesSync, SIGNAL(triggered()), &playC, SLOT(setSubtitlesSync()));
-    connect(menuBar->playback->videoFilters->spherical, SIGNAL(triggered(bool)), &playC, SLOT(setSpherical(bool)));
-    connect(menuBar->playback->videoFilters->hFlip, SIGNAL(triggered(bool)), &playC, SLOT(setHFlip(bool)));
-    connect(menuBar->playback->videoFilters->vFlip, SIGNAL(triggered(bool)), &playC, SLOT(setVFlip(bool)));
-    connect(menuBar->playback->videoFilters->rotate90, SIGNAL(triggered(bool)), &playC, SLOT(setRotate90(bool)));
-    connect(menuBar->playback->videoFilters->more, SIGNAL(triggered(bool)), this, SLOT(showSettings()));
+    connect(menuBar->playback->toggleVideo, &QAction::triggered, &playC, &PlayClass::toggleAVS);
+    connect(menuBar->playback->toggleSubtitles, &QAction::triggered, &playC, &PlayClass::toggleAVS);
+    connect(menuBar->playback->videoSync, &QAction::triggered, &playC, &PlayClass::setVideoSync);
+    connect(menuBar->playback->slowDownVideo, &QAction::triggered, &playC, &PlayClass::slowDownVideo);
+    connect(menuBar->playback->speedUpVideo, &QAction::triggered, &playC, &PlayClass::speedUpVideo);
+    connect(menuBar->playback->slowDownSubtitles, &QAction::triggered, &playC, &PlayClass::slowDownSubs);
+    connect(menuBar->playback->speedUpSubtitles, &QAction::triggered, &playC, &PlayClass::speedUpSubs);
+    connect(menuBar->playback->biggerSubtitles, &QAction::triggered, &playC, &PlayClass::biggerSubs);
+    connect(menuBar->playback->smallerSubtitles, &QAction::triggered, &playC, &PlayClass::smallerSubs);
+    connect(menuBar->playback->screenShot, &QAction::triggered, &playC, &PlayClass::screenShot);
+    connect(menuBar->playback->subsFromFile, &QAction::triggered, this, &MainWidget::browseSubsFile);
+    connect(menuBar->playback->subtitlesSync, &QAction::triggered, &playC, &PlayClass::setSubtitlesSync);
+    connect(menuBar->playback->videoFilters->spherical, &QAction::triggered, &playC, &PlayClass::setSpherical);
+    connect(menuBar->playback->videoFilters->hFlip, &QAction::triggered, &playC, &PlayClass::setHFlip);
+    connect(menuBar->playback->videoFilters->vFlip, &QAction::triggered, &playC, &PlayClass::setVFlip);
+    connect(menuBar->playback->videoFilters->rotate90, &QAction::triggered, &playC, &PlayClass::setRotate90);
+    connect(menuBar->playback->videoFilters->more, &QAction::triggered, this, qOverload<>(&MainWidget::showSettings));
     for (QAction *act : menuBar->playback->audioChannels->actions())
-        connect(act, SIGNAL(triggered()), this, SLOT(audioChannelsChanged()));
+        connect(act, &QAction::triggered, this, &MainWidget::audioChannelsChanged);
     SettingsWidget::SetAudioChannelsMenu();
 
-    connect(menuBar->options->settings, SIGNAL(triggered()), this, SLOT(showSettings()));
-    connect(menuBar->options->playbackSettings, SIGNAL(triggered()), this, SLOT(showSettings()));
-    connect(menuBar->options->rendererSettings, SIGNAL(triggered()), this, SLOT(showSettings()));
-    connect(menuBar->options->modulesSettings, SIGNAL(triggered()), this, SLOT(showSettings()));
+    connect(menuBar->options->settings, &QAction::triggered, this, qOverload<>(&MainWidget::showSettings));
+    connect(menuBar->options->playbackSettings, &QAction::triggered, this, qOverload<>(&MainWidget::showSettings));
+    connect(menuBar->options->rendererSettings, &QAction::triggered, this, qOverload<>(&MainWidget::showSettings));
+    connect(menuBar->options->modulesSettings, &QAction::triggered, this, qOverload<>(&MainWidget::showSettings));
     if (tray)
-        connect(menuBar->options->trayVisible, SIGNAL(triggered(bool)), tray, SLOT(setVisible(bool)));
+        connect(menuBar->options->trayVisible, &QAction::triggered, tray, &QSystemTrayIcon::setVisible);
 
-    connect(menuBar->help->about, SIGNAL(triggered()), this, SLOT(about()));
+    connect(menuBar->help->about, &QAction::triggered, this, &MainWidget::about);
 #ifdef UPDATER
-    connect(menuBar->help->updates, SIGNAL(triggered()), &updater, SLOT(exec()));
+    connect(menuBar->help->updates, &QAction::triggered, &updater, &Updater::exec);
 #endif
-    connect(menuBar->help->aboutQt, SIGNAL(triggered()), qApp, SLOT(aboutQt()));
+    connect(menuBar->help->aboutQt, &QAction::triggered, qApp, &QApplication::aboutQt);
 
     menuBar->window->toggleCompactView->setChecked(isCompactView);
     if (tray)
@@ -1424,9 +1428,9 @@ void MainWidget::showSettings(const QString &moduleName)
             if (flags.testFlag(SettingsChangeFlag::PlaybackUI))
                 setContinuePlaybackVisibility();
         });
-        connect(settingsW, SIGNAL(settingsChanged(SettingsChangeFlags)), &playC, SLOT(settingsChanged(SettingsChangeFlags)));
-        connect(settingsW, SIGNAL(setWheelStep(int)), seekS, SLOT(setWheelStep(int)));
-        connect(settingsW, SIGNAL(setVolMax(int)), volW, SLOT(setMaximumVolume(int)));
+        connect(settingsW, &SettingsWidget::settingsChanged, &playC, &PlayClass::settingsChanged);
+        connect(settingsW, &SettingsWidget::setWheelStep, seekS, &Slider::setWheelStep);
+        connect(settingsW, &SettingsWidget::setVolMax, volW, &VolWidget::setMaximumVolume);
         connect(settingsW, &SettingsWidget::keepDocksSizeChanged, this, [this](bool keepDocksSize) {
             m_keepDocksSize = keepDocksSize;
             m_storeDockSizesTimer.start();
@@ -1436,13 +1440,15 @@ void MainWidget::showSettings(const QString &moduleName)
             fullScreenDockWidgetState.clear();
             m_compactViewDockWidgetState.clear();
         });
-        connect(settingsW, SIGNAL(destroyed()), this, SLOT(showSettings()));
+        m_settingsDestroyedConn = connect(settingsW, &QObject::destroyed, this, [this] {
+            showSettings();
+        });
     }
     else
     {
         bool showAgain = sender() != settingsW;
         if (showAgain)
-            disconnect(settingsW, SIGNAL(destroyed()), this, SLOT(showSettings()));
+            disconnect(m_settingsDestroyedConn);
         settingsW->close();
         settingsW = nullptr;
         if (showAgain)
@@ -1531,13 +1537,13 @@ void MainWidget::mousePositionOnSlider(int pos)
 
 void MainWidget::newConnection(IPCSocket *socket)
 {
-    connect(socket, SIGNAL(readyRead()), this, SLOT(readSocket()));
-    connect(socket, SIGNAL(aboutToClose()), socket, SLOT(deleteLater()));
+    connect(socket, &QIODevice::readyRead, this, &MainWidget::readSocket);
+    connect(socket, &QIODevice::aboutToClose, socket, &QObject::deleteLater);
 }
 void MainWidget::readSocket()
 {
     IPCSocket *socket = (IPCSocket *)sender();
-    disconnect(socket, SIGNAL(aboutToClose()), socket, SLOT(deleteLater()));
+    disconnect(socket, &QIODevice::aboutToClose, socket, &QObject::deleteLater);
     for (const QByteArray &arr : socket->readAll().split('\0'))
     {
         int idx = arr.indexOf('\t');
@@ -1545,7 +1551,7 @@ void MainWidget::readSocket()
             processParam(arr.mid(0, idx), arr.mid(idx + 1)); //tu może wywołać się precessEvents()!
     }
     if (socket->isConnected())
-        connect(socket, SIGNAL(aboutToClose()), socket, SLOT(deleteLater()));
+        connect(socket, &QIODevice::aboutToClose, socket, &QObject::deleteLater);
     else
         socket->deleteLater();
 }
@@ -1558,7 +1564,9 @@ void MainWidget::about()
         if (windowFlags() & Qt::WindowStaysOnTopHint)
             aboutW->setWindowFlag(Qt::WindowStaysOnTopHint);
         aboutW->show();
-        connect(aboutW, SIGNAL(destroyed()), this, SLOT(about()));
+        connect(aboutW, &QObject::destroyed, this, [this] {
+            about();
+        });
     }
     else
     {
@@ -2147,7 +2155,7 @@ void MainWidget::closeEvent(QCloseEvent *e)
     emit QMPlay2Core.waitCursor();
 
     if (QMPlay2GUI.pipe)
-        disconnect(QMPlay2GUI.pipe.get(), SIGNAL(newConnection(IPCSocket *)), this, SLOT(newConnection(IPCSocket *)));
+        disconnect(QMPlay2GUI.pipe.get(), &IPCServer::newConnection, this, &MainWidget::newConnection);
 
     if (wasShow)
     {

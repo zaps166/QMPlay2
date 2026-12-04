@@ -18,13 +18,13 @@ public:
 
     DockWidget *getDockWidget() override;
 
-private slots:
+private:
     void visibilityChanged(bool v);
 
 private:
     void updatePlaying(bool play, const QString &title, const QString &artist, const QString &album, int length, bool needCover, const QString &fileName, const QString &url, const QString &lyrics);
 
-private slots:
+private:
     void finished(NetworkReply *reply);
 
 private:

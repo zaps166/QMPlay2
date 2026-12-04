@@ -79,7 +79,7 @@ bool IPCSocket::open(QIODevice::OpenMode mode)
         unsigned long on = 1;
         ioctl(m_priv->fd, FIONBIO, &on);
         m_priv->socketNotifier = new QSocketNotifier(m_priv->fd, QSocketNotifier::Read, this);
-        connect(m_priv->socketNotifier, SIGNAL(activated(int)), this, SLOT(socketReadActive()));
+        connect(m_priv->socketNotifier, &QSocketNotifier::activated, this, &IPCSocket::socketReadActive);
         return QIODevice::open(mode);
     }
 
@@ -166,7 +166,7 @@ bool IPCServer::listen()
         if (bind(m_priv->fd, (const sockaddr *)&sockAddr, sizeof sockAddr) == 0 && ::listen(m_priv->fd, 1) == 0)
         {
             m_priv->socketNotifier = new QSocketNotifier(m_priv->fd, QSocketNotifier::Read, this);
-            connect(m_priv->socketNotifier, SIGNAL(activated(int)), this, SLOT(socketAcceptActive()));
+            connect(m_priv->socketNotifier, &QSocketNotifier::activated, this, &IPCServer::socketAcceptActive);
             return true;
         }
 

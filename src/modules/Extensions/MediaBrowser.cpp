@@ -30,8 +30,8 @@ MediaBrowserResults::MediaBrowserResults(MediaBrowserJS *&mediaBrowser) :
 {
     headerItem()->setHidden(true);
 
-    connect(this, SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)), this, SLOT(playEntry(QTreeWidgetItem *)));
-    connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(contextMenu(const QPoint &)));
+    connect(this, &QTreeWidget::itemDoubleClicked, this, &MediaBrowserResults::playEntry);
+    connect(this, &QWidget::customContextMenuRequested, this, &MediaBrowserResults::contextMenu);
     setContextMenuPolicy(Qt::CustomContextMenu);
     setSelectionMode(ExtendedSelection);
 }
@@ -96,13 +96,13 @@ void MediaBrowserResults::contextMenu(const QPoint &point)
         return;
     if (QTreeWidgetItem *tWI = currentItem())
     {
-        m_menu.addAction(tr("Enqueue"), this, SLOT(enqueueSelected()));
-        m_menu.addAction(tr("Play"), this, SLOT(playSelected()));
+        connect(m_menu.addAction(tr("Enqueue")), &QAction::triggered, this, &MediaBrowserResults::enqueueSelected);
+        connect(m_menu.addAction(tr("Play")), &QAction::triggered, this, &MediaBrowserResults::playSelected);
         m_menu.addSeparator();
         if (m_mediaBrowser->hasWebpage())
         {
-            m_menu.addAction(tr("Open the page in the browser"), this, SLOT(openPage()));
-            m_menu.addAction(tr("Copy page address"), this, SLOT(copyPageURL()));
+            connect(m_menu.addAction(tr("Open the page in the browser")), &QAction::triggered, this, &MediaBrowserResults::openPage);
+            connect(m_menu.addAction(tr("Copy page address")), &QAction::triggered, this, &MediaBrowserResults::copyPageURL);
             m_menu.addSeparator();
         }
         QString name = tWI->data(0, Qt::UserRole + 1).toString();
@@ -163,13 +163,13 @@ MediaBrowserPages::MediaBrowserPages() :
     m_page(0)
 {
     m_prevPage = new QToolButton;
-    connect(m_prevPage, SIGNAL(clicked()), this, SLOT(prevPage()));
+    connect(m_prevPage, &QAbstractButton::clicked, this, &MediaBrowserPages::prevPage);
     m_prevPage->setArrowType(Qt::LeftArrow);
     m_prevPage->setAutoRaise(true);
     m_prevPage->hide();
 
     m_currentPage = new QLineEdit;
-    connect(m_currentPage, SIGNAL(editingFinished()), this, SLOT(maybeSwitchPage()));
+    connect(m_currentPage, &QLineEdit::editingFinished, this, &MediaBrowserPages::maybeSwitchPage);
     m_currentPage->setFixedWidth(QFontMetrics(m_currentPage->font()).boundingRect('0').width() * 35 / 10);
     m_currentPage->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     m_currentPage->setValidator(new QIntValidator(1, 99, m_currentPage));
@@ -178,13 +178,13 @@ MediaBrowserPages::MediaBrowserPages() :
     m_currentPage->hide();
 
     m_nextPage = new QToolButton;
-    connect(m_nextPage, SIGNAL(clicked()), this, SLOT(nextPage()));
+    connect(m_nextPage, &QAbstractButton::clicked, this, &MediaBrowserPages::nextPage);
     m_nextPage->setArrowType(Qt::RightArrow);
     m_nextPage->setAutoRaise(true);
     m_nextPage->hide();
 
     m_list = new QComboBox;
-    connect(m_list, SIGNAL(activated(int)), this, SLOT(maybeSwitchPage()));
+    connect(m_list, qOverload<int>(&QComboBox::activated), this, &MediaBrowserPages::maybeSwitchPage);
     m_list->hide();
 
     QGridLayout *layout = new QGridLayout(this);
@@ -292,7 +292,7 @@ MediaBrowser::MediaBrowser(Module &module) :
     m_net(this)
 {
     m_dW = new DockWidget;
-    connect(m_dW, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(visibilityChanged(bool)));
+    connect(m_dW, &DockWidget::dockVisibilityChanged, this, &MediaBrowser::visibilityChanged);
     m_dW->setWindowTitle(MediaBrowserName);
     m_dW->setObjectName(MediaBrowserName);
     m_dW->setWidget(this);
@@ -300,32 +300,32 @@ MediaBrowser::MediaBrowser(Module &module) :
     m_completer->setCaseSensitivity(Qt::CaseInsensitive);
 
     m_searchE = new LineEdit;
-    connect(m_searchE, SIGNAL(textEdited(const QString &)), this, SLOT(searchTextEdited(const QString &)));
-    connect(m_searchE, SIGNAL(clearButtonClicked()), this, SLOT(search()));
-    connect(m_searchE, SIGNAL(returnPressed()), this, SLOT(search()));
+    connect(m_searchE, &QLineEdit::textEdited, this, &MediaBrowser::searchTextEdited);
+    connect(m_searchE, &LineEdit::clearButtonClicked, this, &MediaBrowser::search);
+    connect(m_searchE, &QLineEdit::returnPressed, this, &MediaBrowser::search);
     m_searchE->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_searchE->setCompleter(m_completer);
 
     m_searchCB = new QComboBox;
-    connect(m_searchCB, SIGNAL(editTextChanged(const QString &)), this, SLOT(searchTextEdited(const QString &)));
-    connect(m_searchCB, SIGNAL(activated(int)), this, SLOT(search()));
+    connect(m_searchCB, &QComboBox::editTextChanged, this, &MediaBrowser::searchTextEdited);
+    connect(m_searchCB, qOverload<int>(&QComboBox::activated), this, &MediaBrowser::search);
     m_searchCB->setSizePolicy(m_searchE->sizePolicy());
     m_searchCB->setInsertPolicy(QComboBox::NoInsert);
     m_searchCB->setEditable(true);
 
     m_providersB = new QComboBox;
     m_providersB->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    connect(m_providersB, SIGNAL(currentIndexChanged(int)), this, SLOT(providerChanged(int)));
+    connect(m_providersB, qOverload<int>(&QComboBox::currentIndexChanged), this, &MediaBrowser::providerChanged);
 
     m_searchB = new QToolButton;
-    connect(m_searchB, SIGNAL(clicked()), this, SLOT(search()));
+    connect(m_searchB, &QAbstractButton::clicked, this, &MediaBrowser::search);
     m_searchB->setIcon(QMPlay2Core.getIconFromTheme("edit-find"));
     m_searchB->setFocusPolicy(Qt::StrongFocus);
     m_searchB->setToolTip(tr("Search"));
     m_searchB->setAutoRaise(true);
 
     m_pages = new MediaBrowserPages;
-    connect(m_pages, SIGNAL(pageSwitched()), this, SLOT(search()));
+    connect(m_pages, &MediaBrowserPages::pageSwitched, this, &MediaBrowser::search);
     m_pages->hide();
 
     m_loadAllB = new QToolButton;
@@ -344,9 +344,9 @@ MediaBrowser::MediaBrowser(Module &module) :
     m_descr->setReadOnly(true);
     m_descr->hide();
 
-    connect(m_loadAllB, SIGNAL(clicked()), m_resultsW, SLOT(playAll()));
+    connect(m_loadAllB, &QAbstractButton::clicked, m_resultsW, &MediaBrowserResults::playAll);
 
-    connect(&m_net, SIGNAL(finished(NetworkReply *)), this, SLOT(netFinished(NetworkReply *)));
+    connect(&m_net, &NetworkAccess::finished, this, &MediaBrowser::netFinished);
 
     QGridLayout *layout = new QGridLayout;
     layout->addWidget(m_providersB, 0, 0, 1, 1);

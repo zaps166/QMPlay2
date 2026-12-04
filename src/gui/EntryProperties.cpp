@@ -59,17 +59,17 @@ EntryProperties::EntryProperties(QWidget *p, QTreeWidget *treeWidget, bool &sync
 #else
         catalogCB->setChecked(!pthE->text().isEmpty());
 #endif
-        connect(catalogCB, SIGNAL(stateChanged(int)), this, SLOT(setDirPthEEnabled(int)));
+        connect(catalogCB, &QCheckBox::stateChanged, this, &EntryProperties::setDirPthEEnabled);
 
         browseDirB = new QToolButton;
         browseDirB->setToolTip(tr("Browse for a directory"));
         browseDirB->setIcon(QMPlay2Core.getIconFromTheme("folder-open"));
-        connect(browseDirB, SIGNAL(clicked()), this, SLOT(browse()));
+        connect(browseDirB, &QAbstractButton::clicked, this, &EntryProperties::browse);
 
         browseFileB = new QToolButton;
         browseFileB->setToolTip(tr("Browse for a file that contains more than one track"));
         browseFileB->setIcon(*QMPlay2GUI.mediaIcon);
-        connect(browseFileB, SIGNAL(clicked()), this, SLOT(browse()));
+        connect(browseFileB, &QAbstractButton::clicked, this, &EntryProperties::browse);
 
         setDirPthEEnabled(catalogCB->isChecked());
 
@@ -96,15 +96,15 @@ EntryProperties::EntryProperties(QWidget *p, QTreeWidget *treeWidget, bool &sync
 
 #ifdef QMPlay2_TagEditor
         tagEditor = new TagEditor;
-        connect(addrB, SIGNAL(directAddressChanged()), this, SLOT(directAddressChanged()));
+        connect(addrB, &AddressBox::directAddressChanged, this, &EntryProperties::directAddressChanged);
         directAddressChanged();
         layout.addWidget(tagEditor, ++row, 0, 1, 3);
 #endif
     }
 
     QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
-    connect(buttonBox, SIGNAL(accepted()), this, SLOT(accept()));
-    connect(buttonBox, SIGNAL(rejected()), this, SLOT(reject()));
+    connect(buttonBox, &QDialogButtonBox::accepted, this, &EntryProperties::accept);
+    connect(buttonBox, &QDialogButtonBox::rejected, this, &EntryProperties::reject);
 
 #ifdef QMPlay2_TagEditor
     if (!tagEditor)

@@ -36,7 +36,7 @@ public:
 public slots:
     void Quit();
     void Raise();
-private slots:
+private:
     void fullScreenChanged(bool fs);
 private:
     bool fullScreen;
@@ -99,7 +99,7 @@ signals:
     void Seeked(qint64 Position);
 private:
     void updatePlaying(bool play, const QString &title, const QString &artist, const QString &album, int length, bool needCover, const QString &fileName, const QString &url);
-private slots:
+private:
     void coverDataFromMediaFile(const QByteArray &cover);
     void playStateChanged(const QString &plState);
     void coverFile(const QString &filePath);

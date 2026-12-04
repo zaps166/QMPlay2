@@ -154,14 +154,14 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     bs2bB = new QGroupBox(tr(BS2BName));
     bs2bB->setCheckable(true);
     bs2bB->setChecked(sets().getBool("BS2B"));
-    connect(bs2bB, SIGNAL(clicked()), this, SLOT(bs2b()));
+    connect(bs2bB, &QGroupBox::clicked, this, &ModuleSettingsWidget::bs2b);
 
     bs2bFcutB = new QSpinBox;
     bs2bFcutB->setRange(BS2B_MINFCUT, BS2B_MAXFCUT);
     bs2bFcutB->setValue(sets().getInt("BS2B/Fcut"));
     bs2bFcutB->setPrefix(tr("Cut frequency") + ": ");
     bs2bFcutB->setSuffix(" Hz");
-    connect(bs2bFcutB, SIGNAL(valueChanged(int)), this, SLOT(bs2b()));
+    connect(bs2bFcutB, qOverload<int>(&QSpinBox::valueChanged), this, &ModuleSettingsWidget::bs2b);
 
     bs2bFeedB = new QDoubleSpinBox;
     bs2bFeedB->setRange(BS2B_MINFEED / 10.0, BS2B_MAXFEED / 10.0);
@@ -170,7 +170,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     bs2bFeedB->setDecimals(1);
     bs2bFeedB->setPrefix(tr("Feed level") + ": ");
     bs2bFeedB->setSuffix(" dB");
-    connect(bs2bFeedB, SIGNAL(valueChanged(double)), this, SLOT(bs2b()));
+    connect(bs2bFeedB, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &ModuleSettingsWidget::bs2b);
 
     QGridLayout *bs2bLayoutB = new QGridLayout(bs2bB);
     bs2bLayoutB->addWidget(bs2bFcutB);
@@ -180,16 +180,16 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 
     voiceRemovalB = new QCheckBox(tr("Voice removal"));
     voiceRemovalB->setChecked(sets().getBool("VoiceRemoval"));
-    connect(voiceRemovalB, SIGNAL(clicked()), this, SLOT(voiceRemovalToggle()));
+    connect(voiceRemovalB, &QAbstractButton::clicked, this, &ModuleSettingsWidget::voiceRemovalToggle);
 
     phaseReverseB = new QGroupBox(tr("Phase reverse"));
     phaseReverseB->setCheckable(true);
     phaseReverseB->setChecked(sets().getBool("PhaseReverse"));
-    connect(phaseReverseB, SIGNAL(clicked()), this, SLOT(phaseReverse()));
+    connect(phaseReverseB, &QGroupBox::clicked, this, &ModuleSettingsWidget::phaseReverse);
 
     phaseReverseRightB = new QCheckBox(tr("Reverse the right channel phase"));
     phaseReverseRightB->setChecked(sets().getBool("PhaseReverse/ReverseRight"));
-    connect(phaseReverseRightB, SIGNAL(clicked()), this, SLOT(phaseReverse()));
+    connect(phaseReverseRightB, &QAbstractButton::clicked, this, &ModuleSettingsWidget::phaseReverse);
 
     QGridLayout *phaseReverseLayout = new QGridLayout(phaseReverseB);
     phaseReverseLayout->addWidget(phaseReverseRightB);
@@ -198,31 +198,31 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     swapStereoB = new QCheckBox(tr("Swap stereo channels"));
     swapStereoB->setCheckable(true);
     swapStereoB->setChecked(sets().getBool("SwapStereo"));
-    connect(swapStereoB, SIGNAL(clicked()), this, SLOT(swapStereo()));
+    connect(swapStereoB, &QAbstractButton::clicked, this, &ModuleSettingsWidget::swapStereo);
 
     echoB = new QGroupBox(tr("Echo"));
     echoB->setCheckable(true);
     echoB->setChecked(sets().getBool("Echo"));
-    connect(echoB, SIGNAL(clicked()), this, SLOT(echo()));
+    connect(echoB, &QGroupBox::clicked, this, &ModuleSettingsWidget::echo);
 
     echoDelayS = new Slider;
     echoDelayS->setRange(1, 1000);
     echoDelayS->setValue(sets().getUInt("Echo/Delay"));
-    connect(echoDelayS, SIGNAL(valueChanged(int)), this, SLOT(echo()));
+    connect(echoDelayS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::echo);
 
     echoVolumeS = new Slider;
     echoVolumeS->setRange(1, 100);
     echoVolumeS->setValue(sets().getUInt("Echo/Volume"));
-    connect(echoVolumeS, SIGNAL(valueChanged(int)), this, SLOT(echo()));
+    connect(echoVolumeS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::echo);
 
     echoFeedbackS = new Slider;
     echoFeedbackS->setRange(1, 100);
     echoFeedbackS->setValue(sets().getUInt("Echo/Feedback"));
-    connect(echoFeedbackS, SIGNAL(valueChanged(int)), this, SLOT(echo()));
+    connect(echoFeedbackS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::echo);
 
     echoSurroundB = new QCheckBox(tr("Echo surround"));
     echoSurroundB->setChecked(sets().getBool("Echo/Surround"));
-    connect(echoSurroundB, SIGNAL(clicked()), this, SLOT(echo()));
+    connect(echoSurroundB, &QAbstractButton::clicked, this, &ModuleSettingsWidget::echo);
 
     QFormLayout *echoBLayout = new QFormLayout(echoB);
     echoBLayout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
@@ -234,27 +234,27 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     compressorB = new QGroupBox(tr("Dynamic range compression"));
     compressorB->setCheckable(true);
     compressorB->setChecked(sets().getBool("Compressor"));
-    connect(compressorB, SIGNAL(clicked()), this, SLOT(compressor()));
+    connect(compressorB, &QGroupBox::clicked, this, &ModuleSettingsWidget::compressor);
 
     compressorPeakS = new Slider;
     compressorPeakS->setRange(1, 20);
     compressorPeakS->setValue(sets().getInt("Compressor/PeakPercent") / 5);
-    connect(compressorPeakS, SIGNAL(valueChanged(int)), this, SLOT(compressor()));
+    connect(compressorPeakS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::compressor);
 
     compressorReleaseTimeS = new Slider;
     compressorReleaseTimeS->setRange(1, 20);
     compressorReleaseTimeS->setValue(sets().getDouble("Compressor/ReleaseTime") * 20);
-    connect(compressorReleaseTimeS, SIGNAL(valueChanged(int)), this, SLOT(compressor()));
+    connect(compressorReleaseTimeS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::compressor);
 
     compressorFastRatioS = new Slider;
     compressorFastRatioS->setRange(1, 20);
     compressorFastRatioS->setValue(sets().getDouble("Compressor/FastGainCompressionRatio") * 20);
-    connect(compressorFastRatioS, SIGNAL(valueChanged(int)), this, SLOT(compressor()));
+    connect(compressorFastRatioS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::compressor);
 
     compressorRatioS = new Slider;
     compressorRatioS->setRange(1, 20);
     compressorRatioS->setValue(sets().getDouble("Compressor/OverallCompressionRatio") * 20);
-    connect(compressorRatioS, SIGNAL(valueChanged(int)), this, SLOT(compressor()));
+    connect(compressorRatioS, qOverload<int>(&QSlider::valueChanged), this, &ModuleSettingsWidget::compressor);
 
     QFormLayout *compressorBLayout = new QFormLayout(compressorB);
     compressorBLayout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
@@ -361,7 +361,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 #endif
 
     defaultB = new QPushButton(tr("Default settings"));
-    connect(defaultB, SIGNAL(clicked(bool)), this, SLOT(defaultSettings()));
+    connect(defaultB, &QAbstractButton::clicked, this, &ModuleSettingsWidget::defaultSettings);
 
     QGridLayout *layout = new QGridLayout(this);
     layout->addWidget(bs2bB);

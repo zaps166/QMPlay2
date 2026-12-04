@@ -15,17 +15,17 @@ class MediaBrowserJS;
 class MediaBrowserResults final : public QTreeWidget
 {
     Q_OBJECT
-
 public:
     MediaBrowserResults(MediaBrowserJS *&mediaBrowser);
     ~MediaBrowserResults();
 
     void setCurrentName(const QString &name, const QString &pageName);
 
-private slots:
+public:
+    void playAll();
+private:
     void enqueueSelected();
     void playSelected();
-    void playAll();
     void openPage();
     void copyPageURL();
 
@@ -61,7 +61,7 @@ public:
     inline int getCurrentPage() const;
     inline QString getCurrentPageName() const;
 
-private slots:
+private:
     void maybeSwitchPage();
     void prevPage();
     void nextPage();
@@ -112,7 +112,7 @@ private:
     void downloadScripts(const QByteArray &jsonData);
     void saveScript(const QByteArray &data, const QString &scriptPath);
 
-private slots:
+private:
     void visibilityChanged(bool v);
 
     void providerChanged(int idx);

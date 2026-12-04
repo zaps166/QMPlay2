@@ -57,10 +57,12 @@ private:
     bool canPopup, is_floating, canHideIDWCursor, doubleClicked;
     QMargins m_contentMarginsBackup;
     double touchZoom;
-private slots:
+private:
     void popup(const QPoint &);
     void hideCursor();
+public:
     void updateImage(const QImage &);
+private:
     void visibilityChanged(bool);
     void hasCoverImage(bool);
 signals:

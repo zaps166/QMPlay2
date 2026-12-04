@@ -25,7 +25,7 @@ class InfoDock : public DockWidget
     Q_OBJECT
 public:
     InfoDock();
-public slots:
+public:
     void setInfo(const QString &, bool, bool);
     void updateBitrateAndFPS(int a, int v, double fps, double realFPS, bool interlaced);
     void updateBuffered(qint64 backwardBytes, qint64 remainingBytes, double backwardSeconds, double remainingSeconds);

@@ -45,7 +45,7 @@ public:
 signals:
     void start();
     void stop();
-private slots:
+private:
     void toggleStartStop();
 private:
     void downloadStop(bool);
@@ -96,11 +96,11 @@ public:
     const QList<QAction *> convertActions();
 signals:
     void listSig(int, qint64 val = 0, const QString &filePath = QString());
-private slots:
+private:
     void listSlot(int, qint64, const QString &);
     void stop();
-    void finished();
 private:
+    void finished();
     void run() override;
 
     QIcon getIcon();
@@ -134,7 +134,7 @@ private:
     void editConvertAction();
     bool modifyConvertAction(QAction *action, bool addRemoveButton = true);
 
-private slots:
+private:
     void clearFinished();
     void addUrl();
     void download();

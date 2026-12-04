@@ -37,7 +37,7 @@ DeintSettingsW::DeintSettingsW()
 
     doublerB = new QCheckBox(tr("Doubles the the number of frames per second"));
     doublerB->setChecked(QMPSettings.getBool("Deinterlace/Doubler"));
-    connect(doublerB, SIGNAL(clicked(bool)), this, SLOT(softwareMethods(bool)));
+    connect(doublerB, &QAbstractButton::clicked, this, &DeintSettingsW::softwareMethods);
 
     autoParityB = new QCheckBox(tr("Automatically detect parity"));
     autoParityB->setChecked(QMPSettings.getBool("Deinterlace/AutoParity"));
@@ -54,7 +54,7 @@ DeintSettingsW::DeintSettingsW()
     parityCB->addItems({tr("Bottom field first"), tr("Top field first")});
     parityCB->setCurrentIndex(QMPSettings.getBool("Deinterlace/TFF"));
 
-    connect(softwareMethodsCB, SIGNAL(currentIndexChanged(int)), this, SLOT(setSoftwareMethodsToolTip(int)));
+    connect(softwareMethodsCB, qOverload<int>(&QComboBox::currentIndexChanged), this, &DeintSettingsW::setSoftwareMethodsToolTip);
     softwareMethods(doublerB->isChecked());
 
     QFormLayout *layout = new QFormLayout(this);

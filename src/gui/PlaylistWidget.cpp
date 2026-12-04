@@ -89,9 +89,8 @@ UpdateEntryThr::UpdateEntryThr(PlaylistWidget &pLW) :
     pLW(pLW),
     timeChanged(false)
 {
-    qRegisterMetaType<ItemUpdated>("ItemUpdated");
     qRegisterMetaType<QTreeWidgetItem *>("QTreeWidgetItem *");
-    connect(this, SIGNAL(finished()), this, SLOT(finished()));
+    connect(this, &QThread::finished, this, &UpdateEntryThr::finished);
 }
 
 void UpdateEntryThr::updateEntry(QTreeWidgetItem *item, const QString &name, double length)
@@ -222,7 +221,7 @@ AddThr::AddThr(PlaylistWidget &pLW) :
     connect(this, &QThread::finished, this, [this] {
         running = false;
     });
-    connect(this, SIGNAL(finished()), this, SLOT(finished()));
+    connect(this, &QThread::finished, this, &AddThr::finished);
 }
 
 void AddThr::setData(const QStringList &_urls, const QStringList &_existingEntries, QTreeWidgetItem *_par, bool _loadList, SYNC _sync)
@@ -657,11 +656,11 @@ PlaylistWidget::PlaylistWidget() :
     currentPlaying = nullptr;
     selectAfterAdd = hasHiddenItems = dontUpdateAfterAdd = false;
 
-    connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(popupContextMenu(const QPoint &)));
-    connect(this, SIGNAL(itemSelectionChanged()), this, SLOT(modifyMenu()));
-    connect(&animationTimer, SIGNAL(timeout()), this, SLOT(animationUpdate()));
-    connect(&addTimer, SIGNAL(timeout()), this, SLOT(addTimerElapsed()));
-    connect(&addThr, SIGNAL(status(bool)), this, SIGNAL(addStatus(bool)));
+    connect(this, &QWidget::customContextMenuRequested, this, &PlaylistWidget::popupContextMenu);
+    connect(this, &QTreeWidget::itemSelectionChanged, this, &PlaylistWidget::modifyMenu);
+    connect(&animationTimer, &QTimer::timeout, this, &PlaylistWidget::animationUpdate);
+    connect(&addTimer, &QTimer::timeout, this, &PlaylistWidget::addTimerElapsed);
+    connect(&addThr, &AddThr::status, this, &PlaylistWidget::addStatus);
     connect(playlistMenu(), &MenuBar::Playlist::aboutToShow, this, &PlaylistWidget::createExtensionsMenu);
 }
 

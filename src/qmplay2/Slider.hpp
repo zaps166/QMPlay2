@@ -16,7 +16,7 @@ public:
     {
         return ignoreValueChanged;
     }
-public slots:
+public:
     void setValue(int val);
     inline void setMaximum(int max)
     {

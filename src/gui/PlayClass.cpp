@@ -65,11 +65,11 @@ PlayClass::PlayClass() :
     doSuspend = doRepeat = false;
 
 
-    connect(&timTerminate, SIGNAL(timeout()), this, SLOT(timTerminateFinished()));
+    connect(&timTerminate, &QTimer::timeout, this, &PlayClass::timTerminateFinished);
     connect(this, &PlayClass::aRatioUpdate, this, &PlayClass::aRatioUpdated);
-    connect(this, SIGNAL(frameSizeUpdate(int, int)), this, SLOT(frameSizeUpdated(int, int)));
+    connect(this, &PlayClass::frameSizeUpdate, this, &PlayClass::frameSizeUpdated);
     connect(this, &PlayClass::pixelFormatUpdate, this, &PlayClass::pixelFormatUpdated);
-    connect(this, SIGNAL(audioParamsUpdate(quint8, quint32)), this, SLOT(audioParamsUpdated(quint8, quint32)));
+    connect(this, &PlayClass::audioParamsUpdate, this, &PlayClass::audioParamsUpdated);
 }
 PlayClass::~PlayClass()
 {
@@ -97,7 +97,7 @@ void PlayClass::play(const QString &_url)
             demuxThr->playIfBuffered = QMPlay2Core.getSettings().getDouble("PlayIfBuffered");
             demuxThr->updateBufferedSeconds = QMPlay2Core.getSettings().getBool("ShowBufferedTimeOnSlider");
 
-            connect(demuxThr, SIGNAL(load(Demuxer *)), this, SLOT(load(Demuxer *)));
+            connect(demuxThr, qOverload<Demuxer *>(&DemuxerThr::load), this, &PlayClass::load);
             connect(demuxThr, &DemuxerThr::allowRecording, this, &PlayClass::allowRecording);
             connect(demuxThr, &DemuxerThr::recording, this, [this](bool status, bool error, const QString &fileName) {
                 if (error)
@@ -108,7 +108,7 @@ void PlayClass::play(const QString &_url)
                     messageAndOSD(tr("Recording stopped"));
                 emit recording(status && !error);
             });
-            connect(demuxThr, SIGNAL(finished()), this, SLOT(demuxThrFinished()));
+            connect(demuxThr, &QThread::finished, this, &PlayClass::demuxThrFinished);
 
             if (!QMPlay2Core.getSettings().getBool("KeepZoom"))
                 zoomReset();

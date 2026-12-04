@@ -34,7 +34,7 @@ public:
 private:
     bool saveSettings() override;
     void addExtension(const QString &, const bool, const bool isPlaylist = false);
-private slots:
+private:
     void selectAll();
     void checkSelected();
 private:

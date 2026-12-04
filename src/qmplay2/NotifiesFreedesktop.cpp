@@ -50,7 +50,7 @@ NotifiesFreedesktop::NotifiesFreedesktop() :
     Q_UNUSED(metaTypeId);
 
     QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(m_interface->GetCapabilities(), this);
-    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher *)), SLOT(callFinished(QDBusPendingCallWatcher *)));
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, &NotifiesFreedesktop::callFinished);
 }
 NotifiesFreedesktop::~NotifiesFreedesktop()
 {
@@ -93,7 +93,7 @@ bool NotifiesFreedesktop::doNotify(const QString &title, const QString &message,
 
     const QDBusPendingReply<quint32> reply = m_interface->Notify(QCoreApplication::applicationName(), id, QCoreApplication::applicationName(), title, message, {}, hints, ms);
     QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(reply, this);
-    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher *)), SLOT(callFinished(QDBusPendingCallWatcher *)));
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, &NotifiesFreedesktop::callFinished);
 
     return true;
 }

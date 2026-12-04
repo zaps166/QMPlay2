@@ -19,15 +19,15 @@ VolWidget::VolWidget(int max) :
         vol[i].setMaximum(qMax(100, max));
         vol[i].setValue(100);
         volL->addWidget(&vol[i]);
-        connect(&vol[i], SIGNAL(valueChanged(int)), this, SLOT(sliderValueChanged(int)));
+        connect(&vol[i], qOverload<int>(&QSlider::valueChanged), this, &VolWidget::sliderValueChanged);
     }
 
     splitA = menu.addAction(tr("Split channels"));
     splitA->setCheckable(true);
     splitA->setChecked(true);
 
-    connect(this, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(customContextMenuRequested(QPoint)));
-    connect(splitA, SIGNAL(triggered(bool)), this, SLOT(splitTriggered(bool)));
+    connect(this, &QWidget::customContextMenuRequested, this, &VolWidget::customContextMenuRequested);
+    connect(splitA, &QAction::triggered, this, &VolWidget::splitTriggered);
 }
 
 void VolWidget::setVolume(int volL, int volR, bool first)

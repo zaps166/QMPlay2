@@ -11,7 +11,7 @@ class KeyBindingsDialog : public QDialog
 public:
     KeyBindingsDialog(QWidget *p);
 
-private slots:
+private:
     void clicked(QAbstractButton *button);
 
 private:

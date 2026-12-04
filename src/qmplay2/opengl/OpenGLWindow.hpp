@@ -25,8 +25,9 @@ public:
 
 private:
     void doUpdateGL(bool queued = false);
-private slots:
+
     void aboutToBeDestroyed();
+private:
     void videoVisible(bool v);
 private:
     bool eventFilter(QObject *o, QEvent *e) override;

@@ -74,8 +74,11 @@ bool QMPlay2Extensions::isVisualization() const
 {
     return false;
 }
-void QMPlay2Extensions::connectDoubleClick(const QObject *, const char *)
-{}
+void QMPlay2Extensions::connectDoubleClick(const QObject *context, std::function<void()> callback)
+{
+    Q_UNUSED(context)
+    Q_UNUSED(callback)
+}
 void QMPlay2Extensions::visState(bool, uchar chn, uint srate)
 {
     Q_UNUSED(chn)

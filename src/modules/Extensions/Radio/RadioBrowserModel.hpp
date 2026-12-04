@@ -44,10 +44,10 @@ public:
     Qt::ItemFlags flags(const QModelIndex &index) const override;
     void sort(int columnIdx, Qt::SortOrder order = Qt::AscendingOrder) override;
 
-public slots:
+public:
     void setFiltrText(const QString &text = QString());
 
-private slots:
+private:
     void replyFinished(NetworkReply *reply);
 
 signals:

@@ -95,7 +95,7 @@ private:
     bool m_recording = false;
 private:
     void stopVADec();
-private slots:
+private:
     void updateCover(const QString &title, const QString &artist, const QString &album, const QByteArray &cover);
 signals:
     void load(Demuxer *);
@@ -113,7 +113,7 @@ public:
 
     inline void start();
     inline void stop();
-private slots:
+private:
     void timeout();
 private:
     DemuxerThr &demuxerThr;

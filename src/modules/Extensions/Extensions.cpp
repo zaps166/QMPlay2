@@ -209,11 +209,11 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     passwordE = new LineEdit;
     passwordE->setEchoMode(LineEdit::Password);
     passwordE->setPlaceholderText(sets().getString("LastFM/Password").isEmpty() ? tr("Password") : tr("Last password"));
-    connect(passwordE, SIGNAL(textEdited(const QString &)), this, SLOT(passwordEdited()));
+    connect(passwordE, &QLineEdit::textEdited, this, &ModuleSettingsWidget::passwordEdited);
 
     loginPasswordEnable(updateNowPlayingAndScrobbleB->isChecked());
 
-    connect(updateNowPlayingAndScrobbleB, SIGNAL(toggled(bool)), this, SLOT(loginPasswordEnable(bool)));
+    connect(updateNowPlayingAndScrobbleB, &QAbstractButton::toggled, this, &ModuleSettingsWidget::loginPasswordEnable);
 
     layout = new QGridLayout(lastFMB);
     layout->addWidget(downloadCoversGB);

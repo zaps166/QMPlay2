@@ -25,7 +25,7 @@ AudioThr::AudioThr(PlayClass &playC, const QStringList &pluginsName) :
 
     filters = AudioFilter::open();
 
-    connect(this, SIGNAL(pauseVisSig(bool)), this, SLOT(pauseVis(bool)));
+    connect(this, &AudioThr::pauseVisSig, this, &AudioThr::pauseVis);
 
     if (QMPlay2GUI.mainW->property("fullScreen").toBool())
         QMPlay2GUI.screenSaver->inhibit(1);

@@ -60,24 +60,24 @@ Radio::Radio(Module &module) :
     m_radioView->setModel(m_radioBrowserModel);
     m_radioView->setIconSize({m_radioBrowserModel->elementHeight(), m_radioBrowserModel->elementHeight()});
 
-    connect(m_radioBrowserMenu->addAction(tr("Play")), SIGNAL(triggered(bool)), this, SLOT(radioBrowserPlay()));
-    connect(m_radioBrowserMenu->addAction(tr("Enqueue")), SIGNAL(triggered(bool)), this, SLOT(radioBrowserEnqueue()));
+    connect(m_radioBrowserMenu->addAction(tr("Play")), &QAction::triggered, this, &Radio::radioBrowserPlay);
+    connect(m_radioBrowserMenu->addAction(tr("Enqueue")), &QAction::triggered, this, &Radio::radioBrowserEnqueue);
     m_radioBrowserMenu->addSeparator();
-    connect(m_radioBrowserMenu->addAction(tr("Add to my radio stations")), SIGNAL(triggered(bool)), this, SLOT(radioBrowserAdd()));
+    connect(m_radioBrowserMenu->addAction(tr("Add to my radio stations")), &QAction::triggered, this, &Radio::radioBrowserAdd);
     m_radioBrowserMenu->addSeparator();
-    connect(m_radioBrowserMenu->addAction(tr("Open radio website")), SIGNAL(triggered(bool)), this, SLOT(radioBrowserOpenHomePage()));
+    connect(m_radioBrowserMenu->addAction(tr("Open radio website")), &QAction::triggered, this, &Radio::radioBrowserOpenHomePage);
 
-    connect(m_dw, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(visibilityChanged(bool)));
-    connect(m_radioBrowserModel, SIGNAL(radiosAdded()), m_loadIconsTimer, SLOT(start()));
-    connect(m_radioBrowserModel, SIGNAL(searchFinished()), this, SLOT(searchFinished()));
+    connect(m_dw, &DockWidget::dockVisibilityChanged, this, &Radio::visibilityChanged);
+    connect(m_radioBrowserModel, &RadioBrowserModel::radiosAdded, m_loadIconsTimer, qOverload<>(&QTimer::start));
+    connect(m_radioBrowserModel, &RadioBrowserModel::searchFinished, this, &Radio::searchFinished);
     connect(m_radioBrowserModel, &RadioBrowserModel::connectionError, this, &Radio::connectionError);
-    connect(m_radioView->verticalScrollBar(), SIGNAL(valueChanged(int)), m_loadIconsTimer, SLOT(start()));
-    connect(m_loadIconsTimer, SIGNAL(timeout()), this, SLOT(loadIcons()));
-    connect(m_filterEdit, SIGNAL(textEdited(QString)), m_radioBrowserModel, SLOT(setFiltrText(QString)));
-    connect(m_filterEdit, SIGNAL(clearButtonClicked()), m_radioBrowserModel, SLOT(setFiltrText()));
-    connect(m_searchComboBox->lineEdit(), SIGNAL(returnPressed()), this, SLOT(searchData()));
-    connect(m_searchComboBox, SIGNAL(activated(int)), this, SLOT(searchData()));
-    connect(m_net, SIGNAL(finished(NetworkReply *)), this, SLOT(replyFinished(NetworkReply *)));
+    connect(m_radioView->verticalScrollBar(), qOverload<int>(&QScrollBar::valueChanged), m_loadIconsTimer, qOverload<>(&QTimer::start));
+    connect(m_loadIconsTimer, &QTimer::timeout, this, &Radio::loadIcons);
+    connect(m_filterEdit, &QLineEdit::textEdited, m_radioBrowserModel, &RadioBrowserModel::setFiltrText);
+    connect(m_filterEdit, &LineEdit::clearButtonClicked, m_radioBrowserModel, [m = m_radioBrowserModel] { m->setFiltrText(); });
+    connect(m_searchComboBox->lineEdit(), &QLineEdit::returnPressed, this, &Radio::searchData);
+    connect(m_searchComboBox, qOverload<int>(&QComboBox::activated), this, &Radio::searchData);
+    connect(m_net, &NetworkAccess::finished, this, &Radio::replyFinished);
 
     connect(m_addMyRadioStationButton, &QToolButton::clicked, this, &Radio::addMyRadioStationButtonClicked);
     connect(m_editMyRadioStationButton, &QToolButton::clicked, this, &Radio::editMyRadioStationButtonClicked);

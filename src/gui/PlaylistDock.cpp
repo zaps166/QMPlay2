@@ -39,17 +39,17 @@ PlaylistDock::PlaylistDock() :
 
     playAfterAdd = false;
 
-    connect(list, SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)), this, SLOT(itemDoubleClicked(QTreeWidgetItem *)));
-    connect(list, SIGNAL(returnItem(QTreeWidgetItem *)), this, SLOT(addAndPlay(QTreeWidgetItem *)));
+    connect(list, &QTreeWidget::itemDoubleClicked, this, &PlaylistDock::itemDoubleClicked);
+    connect(list, &PlaylistWidget::returnItem, this, qOverload<QTreeWidgetItem *>(&PlaylistDock::addAndPlay));
     connect(list, &PlaylistWidget::itemExpanded, this, &PlaylistDock::maybeDoQuickSync, Qt::QueuedConnection); // Must be queued to not crash at startup in some cases
-    connect(list, SIGNAL(visibleItemsCount(int)), this, SLOT(visibleItemsCount(int)));
-    connect(list, SIGNAL(addStatus(bool)), findE, SLOT(setDisabled(bool)));
-    connect(findE, SIGNAL(textChanged(const QString &)), this, SLOT(findItems(const QString &)));
-    connect(findE, SIGNAL(returnPressed()), this, SLOT(findNext()));
+    connect(list, &PlaylistWidget::visibleItemsCount, this, &PlaylistDock::visibleItemsCount);
+    connect(list, &PlaylistWidget::addStatus, findE, &QLineEdit::setDisabled);
+    connect(findE, &QLineEdit::textChanged, this, &PlaylistDock::findItems);
+    connect(findE, &QLineEdit::returnPressed, this, &PlaylistDock::findNext);
 
     QAction *act = new QAction(this);
     act->setShortcuts(QList<QKeySequence>() << QKeySequence("Return") << QKeySequence("Enter"));
-    connect(act, SIGNAL(triggered()), this, SLOT(start()));
+    connect(act, &QAction::triggered, this, &PlaylistDock::start);
     act->setShortcutContext(Qt::WidgetWithChildrenShortcut);
     addAction(act);
 }

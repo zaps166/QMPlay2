@@ -35,7 +35,7 @@ public:
     bool set() override;
 
     DockWidget *getDockWidget() override;
-private slots:
+private:
     void wallpaperChanged(bool hasWallpaper, double alpha);
     void enabled(bool);
 

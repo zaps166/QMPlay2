@@ -108,7 +108,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout->addRow(m_fftLinearScaleB);
 
     if (refTimeB)
-        connect(refTimeB, SIGNAL(valueChanged(int)), sndLenB, SLOT(setValue(int)));
+        connect(refTimeB, qOverload<int>(&QSpinBox::valueChanged), sndLenB, &QSpinBox::setValue);
 }
 
 bool ModuleSettingsWidget::saveSettings()

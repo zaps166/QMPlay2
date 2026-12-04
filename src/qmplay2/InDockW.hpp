@@ -26,7 +26,7 @@ private:
     bool hasWallpaper;
     int loseHeight;
     QPointer<QWidget> w;
-private slots:
+private:
     void wallpaperChanged(bool hasWallpaper, double alpha);
 public:
     void setWidget(QWidget *newW);

@@ -33,8 +33,8 @@ Updater::Updater(QObject *parent) :
     progressB = new QProgressBar;
     downloadUpdateB = new QPushButton(tr("Download update"));
     installB = new QPushButton(tr("Apply update"));
-    connect(downloadUpdateB, SIGNAL(clicked()), this, SLOT(downloadUpdate()));
-    connect(installB, SIGNAL(clicked()), this, SLOT(applyUpdate()));
+    connect(downloadUpdateB, &QAbstractButton::clicked, this, &Updater::downloadUpdate);
+    connect(installB, &QAbstractButton::clicked, this, &Updater::applyUpdate);
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->setContentsMargins(2, 2, 2, 2);
@@ -82,7 +82,7 @@ void Updater::downloadUpdate()
 #endif
 
         NetworkReply *reply = net.start("https://raw.githubusercontent.com/zaps166/QMPlay2OnlineContents/master/Updater");
-        connect(reply, SIGNAL(finished()), this, SLOT(infoFinished()));
+        connect(reply, &NetworkReply::finished, this, &Updater::infoFinished);
 
         busy = true;
     }
@@ -235,8 +235,8 @@ void Updater::applyUpdate()
 NetworkReply *Updater::getFile(const QString &url)
 {
     NetworkReply *reply = net.start(url);
-    connect(reply, SIGNAL(downloadProgress(int, int)), this, SLOT(downloadprogress(int, int)));
-    connect(reply, SIGNAL(finished()), this, SLOT(downloadFinished()));
+    connect(reply, &NetworkReply::downloadProgress, this, &Updater::downloadprogress);
+    connect(reply, &NetworkReply::finished, this, &Updater::downloadFinished);
     firstChunk = true;
     return reply;
 }

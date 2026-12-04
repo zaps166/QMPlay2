@@ -147,7 +147,7 @@ bool IPCSocket::open(QIODevice::OpenMode mode)
     {
         if (m_priv->eventNotifier) //Writing in a socket (open by file name) is blocking-only
         {
-            connect(m_priv->eventNotifier, SIGNAL(finished()), this, SLOT(socketReadActive()));
+            connect(m_priv->eventNotifier, &QThread::finished, this, &IPCSocket::socketReadActive);
             m_priv->eventNotifier->setEnabled();
         }
         return QIODevice::open(mode);
@@ -271,7 +271,7 @@ bool IPCServer::listen()
         if (m_priv->ov->hEvent != NULL && connectToNewClient(m_priv->hPipe, m_priv->ov))
         {
             m_priv->eventNotifier = new EventNotifier(m_priv->ov->hEvent, this);
-            connect(m_priv->eventNotifier, SIGNAL(finished()), this, SLOT(socketAcceptActive()));
+            connect(m_priv->eventNotifier, &QThread::finished, this, &IPCServer::socketAcceptActive);
             m_priv->eventNotifier->setEnabled();
             return true;
         }
@@ -291,7 +291,7 @@ void IPCServer::socketAcceptActive()
     PipeData oldPipe;
 
     DWORD bytes = 0;
-    disconnect(m_priv->eventNotifier, SIGNAL(finished()), this, SLOT(socketAcceptActive()));
+    disconnect(m_priv->eventNotifier, &QThread::finished, this, &IPCServer::socketAcceptActive);
     if (GetOverlappedResult(m_priv->hPipe, m_priv->ov, &bytes, false) && bytes == 0)
     {
         oldPipe = *m_priv;

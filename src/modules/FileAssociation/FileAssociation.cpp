@@ -47,8 +47,8 @@ void FileAssociation::firsttime()
         QVBoxLayout layout(&d);
         ModuleSettingsWidget *settingsW = (ModuleSettingsWidget *)getSettingsWidget();
         bb.setStandardButtons(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
-        connect(&bb, SIGNAL(accepted()), &d, SLOT(accept()));
-        connect(&bb, SIGNAL(rejected()), &d, SLOT(reject()));
+        connect(&bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+        connect(&bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
         if (!settingsW->selectAllB->isChecked())
             settingsW->selectAllB->click();
         layout.addWidget(settingsW);
@@ -141,11 +141,11 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     associateB->setChecked(sets().getBool("Associate"));
 
     selectAllB = new QPushButton(tr("Select all"));
-    connect(selectAllB, SIGNAL(clicked()), this, SLOT(selectAll()));
+    connect(selectAllB, &QAbstractButton::clicked, this, &ModuleSettingsWidget::selectAll);
     selectAllB->setCheckable(true);
 
     extensionLW = new QListWidget;
-    connect(extensionLW, SIGNAL(itemChanged(QListWidgetItem *)), this, SLOT(checkSelected()));
+    connect(extensionLW, &QListWidget::itemChanged, this, &ModuleSettingsWidget::checkSelected);
     extensionLW->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     extensionLW->setResizeMode(QListView::Adjust);
     extensionLW->setSortingEnabled(true);

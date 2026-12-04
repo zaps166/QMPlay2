@@ -41,8 +41,9 @@ private:
 
     void updatePlaying(bool play, QString title, QString artist, const QString &album, int length, bool needCover, const QString &fileName, const QString &url);
 
-private slots:
+private:
     void albumFinished();
+private:
     void loginFinished();
     void scrobbleFinished();
 

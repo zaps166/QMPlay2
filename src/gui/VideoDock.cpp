@@ -57,12 +57,12 @@ VideoDock::VideoDock() :
     hideCursorTim.setSingleShot(true);
     leftButtonPlayTim.setSingleShot(true);
 
-    connect(&hideCursorTim, SIGNAL(timeout()), this, SLOT(hideCursor()));
-    connect(&leftButtonPlayTim, SIGNAL(timeout()), QMPlay2GUI.menuBar->player->togglePlay, SLOT(trigger()));
-    connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(popup(const QPoint &)));
+    connect(&hideCursorTim, &QTimer::timeout, this, &VideoDock::hideCursor);
+    connect(&leftButtonPlayTim, &QTimer::timeout, QMPlay2GUI.menuBar->player->togglePlay, &QAction::trigger);
+    connect(this, &QWidget::customContextMenuRequested, this, &VideoDock::popup);
     connect(&iDW, &InDockW::resized, this, &VideoDock::resized);
-    connect(&iDW, SIGNAL(hasCoverImage(bool)), this, SLOT(hasCoverImage(bool)));
-    connect(this, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(visibilityChanged(bool)));
+    connect(&iDW, &InDockW::hasCoverImage, this, &VideoDock::hasCoverImage);
+    connect(this, &DockWidget::dockVisibilityChanged, this, &VideoDock::visibilityChanged);
     connect(&QMPlay2Core, &QMPlay2CoreClass::dockVideo, this, [this](QWidget *w) {
         iDW.setWidget(w);
         mouseMoveEvent(nullptr);
@@ -225,7 +225,7 @@ void VideoDock::mouseDoubleClickEvent(QMouseEvent *e)
         QMPlay2GUI.menuBar->window->toggleFullScreen->trigger();
 #else
         // On macOS if full screen is toggled to fast after double click, mouse remains in clicked state...
-        QTimer::singleShot(200, QMPlay2GUI.menuBar->window->toggleFullScreen, SLOT(trigger()));
+        QTimer::singleShot(200, QMPlay2GUI.menuBar->window->toggleFullScreen, &QAction::trigger);
 #endif
         doubleClicked = true;
     }

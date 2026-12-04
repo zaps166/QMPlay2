@@ -189,9 +189,9 @@ bool FFTSpectrum::isVisualization() const
 {
     return true;
 }
-void FFTSpectrum::connectDoubleClick(const QObject *receiver, const char *method)
+void FFTSpectrum::connectDoubleClick(const QObject *context, std::function<void()> callback)
 {
-    w.connect(&w, SIGNAL(doubleClicked()), receiver, method);
+    w.connect(&w, &VisWidget::doubleClicked, context, std::move(callback));
 }
 void FFTSpectrum::visState(bool playing, uchar chn, uint srate)
 {

@@ -50,7 +50,7 @@ private:
     DockWidget *getDockWidget() override;
 
     bool isVisualization() const override;
-    void connectDoubleClick(const QObject *, const char *) override;
+    void connectDoubleClick(const QObject *context, std::function<void()> callback) override;
     void visState(bool, uchar, uint) override;
     void sendSoundData(const QByteArray &) override;
     void clearSoundData() override;

@@ -19,7 +19,7 @@ private:
     bool doNotify(const QString &title, const QString &message, const int ms, const QPixmap &pixmap, const int iconId = 0) override;
     bool doNotify(const QString &title, const QString &message, const int ms, const QImage &image, const int iconId = 0) override;
 
-private slots:
+private:
     void callFinished(QDBusPendingCallWatcher *watcher);
 
 private:

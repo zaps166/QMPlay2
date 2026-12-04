@@ -20,13 +20,13 @@ NotifyService::NotifyService(Settings &settings) :
         connect(&QMPlay2Core, &QMPlay2CoreClass::updatePlaying, this, &NotifyService::updatePlaying);
 
         //"coverDataFromMediaFile()" and "coverFile()" are emited before "updatePlaying()"
-        connect(&QMPlay2Core, SIGNAL(coverDataFromMediaFile(QByteArray)), this, SLOT(coverDataFromMediaFile(QByteArray)));
-        connect(&QMPlay2Core, SIGNAL(coverFile(QString)), this, SLOT(coverFile(QString)));
+        connect(&QMPlay2Core, &QMPlay2CoreClass::coverDataFromMediaFile, this, &NotifyService::coverDataFromMediaFile);
+        connect(&QMPlay2Core, &QMPlay2CoreClass::coverFile, this, &NotifyService::coverFile);
     }
     if (settings.getBool("ShowPlayState"))
-        connect(&QMPlay2Core, SIGNAL(playStateChanged(QString)), this, SLOT(playStateChanged(QString)));
+        connect(&QMPlay2Core, &QMPlay2CoreClass::playStateChanged, this, &NotifyService::playStateChanged);
     if (settings.getBool("ShowVolume"))
-        connect(&QMPlay2Core, SIGNAL(volumeChanged(double)), this, SLOT(volumeChanged(double)));
+        connect(&QMPlay2Core, &QMPlay2CoreClass::volumeChanged, this, &NotifyService::volumeChanged);
 
     if (settings.getBool("CustomMsg"))
     {

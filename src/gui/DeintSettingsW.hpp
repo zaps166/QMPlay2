@@ -19,7 +19,7 @@ public:
     void setDeintEnabledDisabled();
 
     bool writeSettings();
-private slots:
+private:
     void softwareMethods(bool doubler);
     void setSoftwareMethodsToolTip(int idx);
 private:

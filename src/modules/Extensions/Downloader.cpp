@@ -145,7 +145,7 @@ DownloadItemW::DownloadItemW(DownloaderThread *downloaderThr, QString name, cons
         ssB->setIcon(QMPlay2Core.getIconFromTheme("media-playback-stop"));
         ssB->setToolTip(tr("Stop downloading"));
     }
-    connect(ssB, SIGNAL(clicked()), this, SLOT(toggleStartStop()));
+    connect(ssB, &QAbstractButton::clicked, this, &DownloadItemW::toggleStartStop);
 
     QGridLayout *layout = new QGridLayout(this);
     layout->addWidget(iconL, 0, 0, 2, 1);
@@ -433,16 +433,18 @@ void DownloadItemW::deleteConvertProcess()
 DownloaderThread::DownloaderThread(QDataStream *stream, const QString &url, DownloadListW *downloadLW, const QMenu *convertsMenu, const QString &name, const QString &prefix, const QString &param, const QString &preset) :
     url(url), name(name), prefix(prefix), param(param), preset(preset), downloadItemW(nullptr), downloadLW(downloadLW), item(nullptr), m_convertsMenu(convertsMenu)
 {
-    connect(this, SIGNAL(listSig(int, qint64, const QString &)), this, SLOT(listSlot(int, qint64, const QString &)));
-    connect(this, SIGNAL(finished()), this, SLOT(finished()));
+    connect(this, &DownloaderThread::listSig, this, &DownloaderThread::listSlot);
+    connect(this, &QThread::finished, this, &DownloaderThread::finished);
     if (stream)
     {
         *stream >> this->url >> this->prefix >> this->param;
         item = new QTreeWidgetItem(downloadLW);
         downloadItemW = new DownloadItemW(this, QString(), getIcon(), stream, preset);
         downloadLW->setItemWidget(item, 0, downloadItemW);
-        connect(downloadItemW, SIGNAL(start()), this, SLOT(start()));
-        connect(downloadItemW, SIGNAL(stop()), this, SLOT(stop()));
+        connect(downloadItemW, &DownloadItemW::start, this, [this] {
+            start();
+        });
+        connect(downloadItemW, &DownloadItemW::stop, this, &DownloaderThread::stop);
     }
     else
     {
@@ -451,7 +453,7 @@ DownloaderThread::DownloaderThread(QDataStream *stream, const QString &url, Down
 }
 DownloaderThread::~DownloaderThread()
 {
-    disconnect(this, SIGNAL(finished()), this, SLOT(finished()));
+    disconnect(this, &QThread::finished, this, &DownloaderThread::finished);
     stop();
     if (!wait(2000))
     {
@@ -486,8 +488,10 @@ void DownloaderThread::listSlot(int param, qint64 val, const QString &filePath)
             }
             downloadItemW = new DownloadItemW(this, name.isEmpty() ? url : name, getIcon(), nullptr, preset);
             downloadLW->setItemWidget(item, 0, downloadItemW);
-            connect(downloadItemW, SIGNAL(start()), this, SLOT(start()));
-            connect(downloadItemW, SIGNAL(stop()), this, SLOT(stop()));
+            connect(downloadItemW, &DownloadItemW::start, this, [this] {
+                start();
+            });
+            connect(downloadItemW, &DownloadItemW::stop, this, &DownloaderThread::stop);
 
             // Workaround: Resize the widget twice to get correct item size
             downloadLW->resize(downloadLW->size() + QSize(0, 1));
@@ -865,7 +869,7 @@ void Downloader::init()
     downloadLW = new DownloadListW;
     downloadLW->setHeaderHidden(true);
     downloadLW->setRootIsDecorated(false);
-    connect(downloadLW, SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)), this, SLOT(itemDoubleClicked(QTreeWidgetItem *)));
+    connect(downloadLW, &QTreeWidget::itemDoubleClicked, this, &Downloader::itemDoubleClicked);
 
     m_convertsMenu = new QMenu(this);
     connect(m_convertsMenu->addAction(tr("&Add")), &QAction::triggered, this, &Downloader::addConvertPreset);
@@ -874,12 +878,12 @@ void Downloader::init()
     clearFinishedB = new QToolButton;
     clearFinishedB->setIcon(QMPlay2Core.getIconFromTheme("archive-remove"));
     clearFinishedB->setToolTip(tr("Clear completed downloads"));
-    connect(clearFinishedB, SIGNAL(clicked()), this, SLOT(clearFinished()));
+    connect(clearFinishedB, &QAbstractButton::clicked, this, &Downloader::clearFinished);
 
     addUrlB = new QToolButton;
     addUrlB->setIcon(QMPlay2Core.getIconFromTheme("folder-new"));
     addUrlB->setToolTip(tr("Enter the address for download"));
-    connect(addUrlB, SIGNAL(clicked()), this, SLOT(addUrl()));
+    connect(addUrlB, &QAbstractButton::clicked, this, &Downloader::addUrl);
 
 #ifndef Q_OS_ANDROID
     m_convertsPresetsB = new QToolButton;

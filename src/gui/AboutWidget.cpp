@@ -79,11 +79,11 @@ AboutWidget::AboutWidget()
     layout->addWidget(closeB, 2, 2, 1, 1);
     setLayout(layout);
 
-    connect(label, SIGNAL(linkActivated(const QString &)), this, SLOT(linkActivated(const QString &)));
-    connect(clrLogB, SIGNAL(clicked()), this, SLOT(clrLog()));
-    connect(closeB, SIGNAL(clicked()), this, SLOT(close()));
-    connect(tabW, SIGNAL(currentChanged(int)), this, SLOT(currentTabChanged(int)));
-    connect(&logWatcher, SIGNAL(fileChanged(const QString &)), this, SLOT(refreshLog()));
+    connect(label, &QLabel::linkActivated, this, &AboutWidget::linkActivated);
+    connect(clrLogB, &QAbstractButton::clicked, this, &AboutWidget::clrLog);
+    connect(closeB, &QAbstractButton::clicked, this, &AboutWidget::close);
+    connect(tabW, &QTabWidget::currentChanged, this, &AboutWidget::currentTabChanged);
+    connect(&logWatcher, &QFileSystemWatcher::fileChanged, this, &AboutWidget::refreshLog);
 }
 
 void AboutWidget::showEvent(QShowEvent *)

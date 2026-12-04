@@ -35,10 +35,10 @@ Lyrics::Lyrics(Module &module) :
 
     connect(&QMPlay2Core, &QMPlay2CoreClass::updatePlaying,
             this, &Lyrics::updatePlaying);
-    connect(&m_net, SIGNAL(finished(NetworkReply *)), this, SLOT(finished(NetworkReply *)));
+    connect(&m_net, &NetworkAccess::finished, this, &Lyrics::finished);
 
     m_dW = new DockWidget;
-    connect(m_dW, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(visibilityChanged(bool)));
+    connect(m_dW, &DockWidget::dockVisibilityChanged, this, &Lyrics::visibilityChanged);
     m_dW->setWindowTitle(tr("Lyrics"));
     m_dW->setObjectName(LyricsName);
     m_dW->setWidget(this);

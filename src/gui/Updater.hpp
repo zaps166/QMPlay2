@@ -28,10 +28,10 @@ public:
     bool downloading() const;
 #endif
 
-public slots:
+public:
     void downloadUpdate();
 
-private slots:
+private:
     void infoFinished();
 #ifdef UPDATER
     void writeToFile();

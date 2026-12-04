@@ -59,7 +59,7 @@ private:
     };
 private:
     void updateItem(ItemUpdated iu);
-private slots:
+private:
     void finished();
 };
 
@@ -95,7 +95,7 @@ private:
     bool inProgress;
 public:
     bool running = false;
-private slots:
+private:
     void finished();
 signals:
     void status(bool s);
@@ -199,12 +199,12 @@ private:
     QTimer animationTimer, addTimer;
     bool repaintAll;
     int rotation;
-private slots:
+private:
     void insertItem(QTreeWidgetItem *, QTreeWidgetItem *, int insertChildAt);
     void popupContextMenu(const QPoint &);
     void animationUpdate();
     void addTimerElapsed();
-public slots:
+public:
     void modifyMenu();
 signals:
     void returnItem(QTreeWidgetItem *);

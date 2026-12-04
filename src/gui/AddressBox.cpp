@@ -73,8 +73,8 @@ AddressBox::AddressBox(Qt::Orientation o, QString url, const QString &choice)
         aE.setText(isFile ? QDir::toNativeSeparators(url) : url);
     }
 
-    connect(&pB, SIGNAL(currentIndexChanged(int)), this, SLOT(pBIdxChanged()));
-    connect(&aE, SIGNAL(textEdited(const QString &)), this, SIGNAL(directAddressChanged()));
+    connect(&pB, qOverload<int>(&QComboBox::currentIndexChanged), this, &AddressBox::pBIdxChanged);
+    connect(&aE, &QLineEdit::textEdited, this, &AddressBox::directAddressChanged);
 
     pE.setToolTip(tr("Additional module parameter"));
     pE.setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Fixed);

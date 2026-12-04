@@ -18,7 +18,7 @@ MediaPlayer2Root::MediaPlayer2Root(QObject *p) :
     QDBusAbstractAdaptor(p),
     fullScreen(false)
 {
-    connect(&QMPlay2Core, SIGNAL(fullScreenChanged(bool)), this, SLOT(fullScreenChanged(bool)));
+    connect(&QMPlay2Core, &QMPlay2CoreClass::fullScreenChanged, this, &MediaPlayer2Root::fullScreenChanged);
 }
 
 bool MediaPlayer2Root::canQuit() const
@@ -95,13 +95,13 @@ MediaPlayer2Player::MediaPlayer2Player(QObject *p) :
     clearMetaData();
     m_data["mpris:trackid"] = QVariant::fromValue<QDBusObjectPath>(trackID);
     connect(&QMPlay2Core, &QMPlay2CoreClass::updatePlaying, this, &MediaPlayer2Player::updatePlaying);
-    connect(&QMPlay2Core, SIGNAL(coverDataFromMediaFile(const QByteArray &)), this, SLOT(coverDataFromMediaFile(const QByteArray &)));
-    connect(&QMPlay2Core, SIGNAL(playStateChanged(const QString &)), this, SLOT(playStateChanged(const QString &)));
-    connect(&QMPlay2Core, SIGNAL(coverFile(const QString &)), this, SLOT(coverFile(const QString &)));
-    connect(&QMPlay2Core, SIGNAL(speedChanged(double)), this, SLOT(speedChanged(double)));
-    connect(&QMPlay2Core, SIGNAL(volumeChanged(double)), this, SLOT(volumeChanged(double)));
-    connect(&QMPlay2Core, SIGNAL(posChanged(int)), this, SLOT(posChanged(int)));
-    connect(&QMPlay2Core, SIGNAL(seeked(int)), this, SLOT(seeked(int)));
+    connect(&QMPlay2Core, &QMPlay2CoreClass::coverDataFromMediaFile, this, &MediaPlayer2Player::coverDataFromMediaFile);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::playStateChanged, this, &MediaPlayer2Player::playStateChanged);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::coverFile, this, &MediaPlayer2Player::coverFile);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::speedChanged, this, &MediaPlayer2Player::speedChanged);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::volumeChanged, this, &MediaPlayer2Player::volumeChanged);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::posChanged, this, &MediaPlayer2Player::posChanged);
+    connect(&QMPlay2Core, &QMPlay2CoreClass::seeked, this, &MediaPlayer2Player::seeked);
 }
 MediaPlayer2Player::~MediaPlayer2Player()
 {

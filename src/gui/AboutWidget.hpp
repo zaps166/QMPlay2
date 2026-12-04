@@ -17,7 +17,7 @@ private:
     QPlainTextEdit *logE, *clE, *auE;
     QPushButton *clrLogB;
     QFileSystemWatcher logWatcher;
-private slots:
+private:
     void linkActivated(const QString &link);
     void refreshLog();
     void clrLog();

@@ -24,7 +24,7 @@ public:
     QMenu *getTrayMenu() override;
     void ensureTrayMenu() override;
 
-private slots:
+private:
     void visibilityChanged(const bool v);
 
     void searchData();

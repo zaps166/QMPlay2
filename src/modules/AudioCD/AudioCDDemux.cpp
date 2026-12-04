@@ -13,10 +13,7 @@
 #define CD_BLOCKSIZE 2352/2
 #define srate 44100
 
-CDIODestroyTimer::CDIODestroyTimer()
-{
-    connect(this, SIGNAL(setInstance(CdIo_t *, const QString &, unsigned)), this, SLOT(setInstanceSlot(CdIo_t *, const QString &, unsigned)));
-}
+CDIODestroyTimer::CDIODestroyTimer() = default;
 CDIODestroyTimer::~CDIODestroyTimer()
 {
     if (timerId.fetchAndStoreRelaxed(0))
@@ -37,7 +34,7 @@ CdIo_t *CDIODestroyTimer::getInstance(const QString &_device, unsigned &_discID)
     return nullptr;
 }
 
-void CDIODestroyTimer::setInstanceSlot(CdIo_t *_cdio, const QString &_device, unsigned _discID)
+void CDIODestroyTimer::setInstance(CdIo_t *_cdio, const QString &_device, unsigned _discID)
 {
     const int newTimerId = startTimer(2500);
     CdIo_t *oldCdIo = cdio;
@@ -92,7 +89,11 @@ AudioCDDemux::AudioCDDemux(Module &module, CDIODestroyTimer &destroyTimer) :
 AudioCDDemux::~AudioCDDemux()
 {
     if (cdio)
-        emit destroyTimer.setInstance(cdio, device, discID);
+    {
+        QMetaObject::invokeMethod(&destroyTimer, [timer = &destroyTimer, cdio = cdio, device = device, discID = discID] {
+            timer->setInstance(cdio, device, discID);
+        }, Qt::QueuedConnection);
+    }
 }
 
 bool AudioCDDemux::set()

@@ -13,8 +13,8 @@ AddressDialog::AddressDialog(QWidget *p)
 
     QDialogButtonBox *buttonBox = new QDialogButtonBox;
     buttonBox->setStandardButtons(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
-    connect(buttonBox, SIGNAL(accepted()), this, SLOT(accept()));
-    connect(buttonBox, SIGNAL(rejected()), this, SLOT(reject()));
+    connect(buttonBox, &QDialogButtonBox::accepted, this, &AddressDialog::accept);
+    connect(buttonBox, &QDialogButtonBox::rejected, this, &AddressDialog::reject);
 
     addAndPlayB.setText(tr("Play"));
     addAndPlayB.setChecked(QMPlay2Core.getSettings().getBool("AddressDialog/AddAndPlay", true));

@@ -24,7 +24,6 @@ enum class SettingsChangeFlag
 };
 Q_DECLARE_FLAGS(SettingsChangeFlags, SettingsChangeFlag)
 Q_DECLARE_OPERATORS_FOR_FLAGS(SettingsChangeFlags)
-Q_DECLARE_METATYPE(SettingsChangeFlags)
 
 struct UiModulesList
 {
@@ -206,7 +205,7 @@ private:
     QString m_newProfile;
     SettingsChangeFlags m_changeFlags;
     int m_activeTab = 0;
-private slots:
+private:
     void chStyle();
     void apply();
     void chModule(QListWidgetItem *);
@@ -216,14 +215,14 @@ private slots:
     void chooseScreenshotDir();
 private:
     void chooseOutputFileDir();
-private slots:
+private:
     void setAppearance();
     void setKeyBindings();
     void clearCoversCache();
 #ifdef USE_YOUTUBEDL
 private:
     void removeYouTubeDl();
-private slots:
+private:
 #endif
     void resetSettings();
     void profileListIndexChanged(int index);

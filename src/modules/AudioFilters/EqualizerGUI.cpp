@@ -66,16 +66,16 @@ EqualizerGUI::EqualizerGUI(Module &module) :
     dw->setWidget(this);
 
     deletePresetMenu = new QMenu(this);
-    connect(deletePresetMenu->addAction(tr("Delete")), SIGNAL(triggered()), this, SLOT(deletePreset()));
+    connect(deletePresetMenu->addAction(tr("Delete")), &QAction::triggered, this, &EqualizerGUI::deletePreset);
 
     QWidget *headerW = new QWidget;
 
     presetsMenu = new QMenu(this);
     presetsMenu->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(presetsMenu, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(deletePresetMenuRequest(QPoint)));
+    connect(presetsMenu, &QMenu::customContextMenuRequested, this, &EqualizerGUI::deletePresetMenuRequest);
     QAction *addAct = presetsMenu->addAction(tr("Add new preset"));
     addAct->setObjectName("resetA");
-    connect(addAct, SIGNAL(triggered()), this, SLOT(addPreset()));
+    connect(addAct, &QAction::triggered, this, &EqualizerGUI::addPreset);
     presetsMenu->addSeparator();
 
     enabledB = new QCheckBox;
@@ -92,7 +92,7 @@ EqualizerGUI::EqualizerGUI(Module &module) :
     showSettingsB->setIcon(QMPlay2Core.getIconFromTheme("configure"));
     showSettingsB->setToolTip(tr("Settings"));
     showSettingsB->setAutoRaise(true);
-    connect(showSettingsB, SIGNAL(clicked()), this, SLOT(showSettings()));
+    connect(showSettingsB, &QAbstractButton::clicked, this, &EqualizerGUI::showSettings);
 
     QHBoxLayout *headerLayout = new QHBoxLayout(headerW);
     headerLayout->addWidget(enabledB);
@@ -121,9 +121,9 @@ EqualizerGUI::EqualizerGUI(Module &module) :
     resetB->setArrowType(Qt::RightArrow);
     minB->setObjectName("minB");
     minB->setArrowType(Qt::RightArrow);
-    connect(maxB, SIGNAL(clicked()), this, SLOT(setSliders()));
-    connect(resetB, SIGNAL(clicked()), this, SLOT(setSliders()));
-    connect(minB, SIGNAL(clicked()), this, SLOT(setSliders()));
+    connect(maxB, &QAbstractButton::clicked, this, &EqualizerGUI::setSliders);
+    connect(resetB, &QAbstractButton::clicked, this, &EqualizerGUI::setSliders);
+    connect(minB, &QAbstractButton::clicked, this, &EqualizerGUI::setSliders);
     QVBoxLayout *buttonsLayout = new QVBoxLayout(buttonsW);
     buttonsLayout->addWidget(autoCheckBoxSpacer);
     buttonsLayout->addWidget(maxB);
@@ -148,17 +148,17 @@ EqualizerGUI::EqualizerGUI(Module &module) :
 
     enabledB->setText(tr("ON"));
     enabledB->setChecked(sets().getBool("Equalizer"));
-    connect(enabledB, SIGNAL(clicked(bool)), this, SLOT(enabled(bool)));
+    connect(enabledB, &QAbstractButton::clicked, this, &EqualizerGUI::enabled);
 
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), enabledB, SLOT(setEnabled(bool)));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), presetsB, SLOT(setEnabled(bool)));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), showSettingsB, SLOT(setEnabled(bool)));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), maxB, SLOT(setEnabled(bool)));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), resetB, SLOT(setEnabled(bool)));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), minB, SLOT(setEnabled(bool)));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), slidersA, SLOT(setEnabled(bool)));
+    connect(dw, &DockWidget::dockVisibilityChanged, enabledB, &QWidget::setEnabled);
+    connect(dw, &DockWidget::dockVisibilityChanged, presetsB, &QWidget::setEnabled);
+    connect(dw, &DockWidget::dockVisibilityChanged, showSettingsB, &QWidget::setEnabled);
+    connect(dw, &DockWidget::dockVisibilityChanged, maxB, &QWidget::setEnabled);
+    connect(dw, &DockWidget::dockVisibilityChanged, resetB, &QWidget::setEnabled);
+    connect(dw, &DockWidget::dockVisibilityChanged, minB, &QWidget::setEnabled);
+    connect(dw, &DockWidget::dockVisibilityChanged, slidersA, &QWidget::setEnabled);
 
-    connect(&QMPlay2Core, SIGNAL(wallpaperChanged(bool, double)), this, SLOT(wallpaperChanged(bool, double)));
+    connect(&QMPlay2Core, qOverload<bool, double>(&QMPlay2CoreClass::wallpaperChanged), this, &EqualizerGUI::wallpaperChanged);
 }
 
 bool EqualizerGUI::set()
@@ -189,14 +189,14 @@ bool EqualizerGUI::set()
         slider->setProperty("idx", i);
         slider->setTickPosition(QSlider::TicksBelow);
         slider->setValue((value < 0) ? ~value : value);
-        connect(slider, SIGNAL(valueChanged(int)), this, SLOT(valueChanged(int)));
+        connect(slider, &QSlider::valueChanged, this, &EqualizerGUI::valueChanged);
 
         QLabel *descrL = setSmallerFont(new QLabel("\n"));
         descrL->setAlignment(Qt::AlignCenter);
         descrL->setMinimumWidth(50);
 
         QCheckBox *checkB = setSmallerFont(new QCheckBox);
-        connect(checkB, SIGNAL(clicked(bool)), this, SLOT(sliderChecked(bool)));
+        connect(checkB, &QAbstractButton::clicked, this, &EqualizerGUI::sliderChecked);
         checkB->setFocusPolicy(Qt::TabFocus);
         checkB->setProperty("sliderIdx", i);
 
@@ -499,7 +499,7 @@ void EqualizerGUI::loadPresets()
         else
         {
             QAction *presetAct = presetsMenu->addAction(presetsList.at(i));
-            connect(presetAct, SIGNAL(triggered()), this, SLOT(setPresetValues()));
+            connect(presetAct, &QAction::triggered, this, &EqualizerGUI::setPresetValues);
             presetAct->setEnabled(sliders == count);
         }
     }

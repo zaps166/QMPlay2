@@ -24,7 +24,7 @@ public:
     bool open(OpenMode mode) override;
     void close() override;
 
-private slots:
+private:
     void socketReadActive();
 
 private:
@@ -55,7 +55,7 @@ public:
 signals:
     void newConnection(IPCSocket *socket);
 
-private slots:
+private:
     void socketAcceptActive();
 
 private:

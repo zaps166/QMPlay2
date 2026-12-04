@@ -207,7 +207,7 @@ public:
     void registerProcessWheelEventFn(const ProcessWheelEventFn &fn);
     void processWheelEvent(QWheelEvent *e);
 
-private slots:
+private:
     void restoreCursorSlot();
     void waitCursorSlot();
     void busyCursorSlot();

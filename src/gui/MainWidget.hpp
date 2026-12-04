@@ -28,7 +28,7 @@ class MainWidget final : public QMainWindow
 public:
     MainWidget(QList<QPair<QString, QString>> &argument);
     ~MainWidget();
-private slots:
+private:
     void detachFromPipe();
 
     void focusChanged(QWidget *, QWidget *);
@@ -39,7 +39,7 @@ private slots:
 
 public:
     void updateWindowTitle(const QString &t = QString());
-private slots:
+private:
     void videoStarted(bool noVideo);
 
     void togglePlay();
@@ -56,14 +56,18 @@ private slots:
     void resetRotate90();
     void resetSpherical();
 
+public:
     void visualizationFullScreen();
+private:
     void hideAllExtensions();
     void toggleVisibility();
     void createMenuBar();
     void trayIconClicked(QSystemTrayIcon::ActivationReason);
     void toggleCompactView();
     void toggleAlwaysOnTop(bool checked);
+public:
     void toggleFullScreen();
+private:
     void showMessage(const QString &, const QString &, int, int);
     void statusBarMessage(const QString &, int ms);
 
@@ -83,7 +87,9 @@ private slots:
     void updatePos(double pos);
     void mousePositionOnSlider(int);
 
+private:
     void newConnection(IPCSocket *socket);
+private:
     void readSocket();
 
     void about();
@@ -177,6 +183,7 @@ private:
 #endif
 
     SettingsWidget *settingsW;
+    QMetaObject::Connection m_settingsDestroyedConn;
     AboutWidget *aboutW;
     bool isCompactView, wasShow, fullScreen, seekSFocus, m_restoreWindowOnVideo = false;
     bool m_fullscreenPanelsRightSide = false;

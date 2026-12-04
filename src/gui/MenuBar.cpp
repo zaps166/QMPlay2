@@ -64,7 +64,7 @@ MenuBar::MenuBar()
     addMenu(playback = new Playback(this));
     addMenu(options = new Options(this));
     addMenu(help = new Help(this));
-    connect(widgets, SIGNAL(aboutToShow()), this, SLOT(widgetsMenuShow()));
+    connect(widgets, &QMenu::aboutToShow, this, &MenuBar::widgetsMenuShow);
 #ifdef Q_OS_MACOS
     widgets->addAction(QString()); //Mac must have got at least one item inside menu, otherwise the menu is not shown
 #endif
@@ -489,23 +489,25 @@ MenuBar::Options::Options(MenuBar *parent) :
     {
         QMenu *profiles = new QMenu(Options::tr("&Profiles"), this);
         profiles->setContextMenuPolicy(Qt::CustomContextMenu);
-        connect(profiles, SIGNAL(customContextMenuRequested(QPoint)), parent, SLOT(removeProfileMenuRequest(QPoint)));
+        connect(profiles, &QMenu::customContextMenuRequested, parent, &MenuBar::removeProfileMenuRequest);
         profiles->setIcon(configureIcon);
 
-        profiles->addAction(QMPlay2Core.getIconFromTheme("list-add"), Options::tr("&New Profile"), parent, SLOT(addProfile()));
-        profiles->addAction(QMPlay2Core.getIconFromTheme("edit-copy"), Options::tr("&Copy Profile"), parent, SLOT(copyProfile()));
+        connect(profiles->addAction(QMPlay2Core.getIconFromTheme("list-add"), Options::tr("&New Profile")), &QAction::triggered, parent, &MenuBar::addProfile);
+        connect(profiles->addAction(QMPlay2Core.getIconFromTheme("edit-copy"), Options::tr("&Copy Profile")), &QAction::triggered, parent, &MenuBar::copyProfile);
         profiles->addSeparator();
 
         profilesGroup = new QActionGroup(parent);
 
-        QAction *act = profiles->addAction(Options::tr("&Default"), parent, SLOT(changeProfile()));
+        QAction *act = profiles->addAction(Options::tr("&Default"));
+        connect(act, &QAction::triggered, parent, &MenuBar::changeProfile);
         act->setProperty("path", "/");
         act->setCheckable(true);
         profilesGroup->addAction(act);
 
         for (const QString &profile : QDir(QMPlay2Core.getSettingsDir() + "Profiles/").entryList(QDir::Dirs | QDir::NoDotAndDotDot))
         {
-            QAction *act = profiles->addAction(profile, parent, SLOT(changeProfile()));
+            QAction *act = profiles->addAction(profile);
+            connect(act, &QAction::triggered, parent, &MenuBar::changeProfile);
             act->setProperty("path", profile);
             act->setCheckable(true);
             profilesGroup->addAction(act);
@@ -528,7 +530,7 @@ MenuBar::Options::Options(MenuBar *parent) :
     newAction(Options::tr("&Show tray icon"), this, trayVisible, false, QIcon(), true);
 
     removeProfileMenu = new QMenu(this);
-    removeProfileMenu->addAction(tr("Remove"), parent, SLOT(removeProfile()));
+    connect(removeProfileMenu->addAction(tr("Remove")), &QAction::triggered, parent, &MenuBar::removeProfile);
 }
 
 MenuBar::Help::Help(MenuBar *parent) :

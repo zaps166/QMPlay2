@@ -18,7 +18,7 @@ public:
 private:
     void updatePlaying(bool play, const QString &title, const QString &artist, const QString &album, int, bool, const QString &fileName, const QString &url);
 
-private slots:
+private:
     void coverDataFromMediaFile(const QByteArray &cover);
     void coverFile(const QString &fileName);
 

@@ -182,9 +182,9 @@ bool SimpleVis::isVisualization() const
 {
     return true;
 }
-void SimpleVis::connectDoubleClick(const QObject *receiver, const char *method)
+void SimpleVis::connectDoubleClick(const QObject *context, std::function<void()> callback)
 {
-    w.connect(&w, SIGNAL(doubleClicked()), receiver, method);
+    w.connect(&w, &VisWidget::doubleClicked, context, std::move(callback));
 }
 void SimpleVis::visState(bool playing, uchar chn, uint srate)
 {

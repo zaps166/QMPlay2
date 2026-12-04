@@ -69,7 +69,7 @@ InfoDock::InfoDock()
 
     clear();
 
-    connect(this, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(visibilityChanged(bool)));
+    connect(this, &DockWidget::dockVisibilityChanged, this, &InfoDock::visibilityChanged);
 
     auto setInfoEditStyleSheet = [this] {
         infoE->document()->setDefaultStyleSheet("a {color: " + infoE->palette().text().color().name() + "; text-decoration: none;}");

@@ -34,10 +34,10 @@ VisWidget::VisWidget()
     setAutoFillBackground(true);
     setMouseTracking(true);
 
-    connect(&tim, SIGNAL(timeout()), this, SLOT(updateVisualization()));
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(visibilityChanged(bool)));
+    connect(&tim, &QTimer::timeout, this, &VisWidget::updateVisualization);
+    connect(dw, &DockWidget::dockVisibilityChanged, this, &VisWidget::visibilityChanged);
     connect(&QMPlay2Core, qOverload<const QPixmap &>(&QMPlay2CoreClass::wallpaperChanged), this, &VisWidget::wallpaperChanged);
-    connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(contextMenu(const QPoint &)));
+    connect(this, &QWidget::customContextMenuRequested, this, &VisWidget::contextMenu);
 }
 
 bool VisWidget::canStart() const
@@ -151,8 +151,8 @@ void VisWidget::wallpaperChanged(const QPixmap &wallpaper)
 void VisWidget::contextMenu(const QPoint &point)
 {
     QMenu *menu = new QMenu(this);
-    connect(menu, SIGNAL(aboutToHide()), menu, SLOT(deleteLater()));
-    connect(menu->addAction(tr("Settings")), SIGNAL(triggered()), this, SLOT(showSettings()));
+    connect(menu, &QMenu::aboutToHide, menu, &QObject::deleteLater);
+    connect(menu->addAction(tr("Settings")), &QAction::triggered, this, &VisWidget::showSettings);
     menu->popup(mapToGlobal(point));
 }
 void VisWidget::visibilityChanged(bool v)

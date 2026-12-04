@@ -52,7 +52,7 @@ public:
     virtual void ensureTrayMenu();
 
     virtual bool isVisualization() const;
-    virtual void connectDoubleClick(const QObject *, const char *);
+    virtual void connectDoubleClick(const QObject *context, std::function<void()> callback);
     virtual void visState(bool, uchar chn = 0, uint srate = 0);
     virtual void sendSoundData(const QByteArray &);
     virtual void clearSoundData();

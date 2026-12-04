@@ -56,8 +56,8 @@ ResultsYoutube::ResultsYoutube()
     header()->setSectionResizeMode(0, QHeaderView::Stretch);
     header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
 
-    connect(this, SIGNAL(itemDoubleClicked(QTreeWidgetItem *, int)), this, SLOT(playEntry(QTreeWidgetItem *)));
-    connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(contextMenu(const QPoint &)));
+    connect(this, &QTreeWidget::itemDoubleClicked, this, &ResultsYoutube::playEntry);
+    connect(this, &QWidget::customContextMenuRequested, this, &ResultsYoutube::contextMenu);
     setContextMenuPolicy(Qt::CustomContextMenu);
 }
 ResultsYoutube::~ResultsYoutube()
@@ -136,8 +136,8 @@ void ResultsYoutube::contextMenu(const QPoint &point)
 
         if (i == 0)
         {
-            subMenu->addAction(tr("Open the page in the browser"), this, SLOT(openPage()));
-            subMenu->addAction(tr("Copy page address"), this, SLOT(copyPageURL()));
+            connect(subMenu->addAction(tr("Open the page in the browser")), &QAction::triggered, this, &ResultsYoutube::openPage);
+            connect(subMenu->addAction(tr("Copy page address")), &QAction::triggered, this, &ResultsYoutube::copyPageURL);
             subMenu->addSeparator();
         }
 
@@ -158,7 +158,7 @@ void ResultsYoutube::contextMenu(const QPoint &point)
     }
 
     if (!isPlaylist(tWI))
-        menu->addAction(tr("Show related"), this, SLOT(showRelated()));
+        connect(menu->addAction(tr("Show related")), &QAction::triggered, this, &ResultsYoutube::showRelated);
 
     menu->popup(viewport()->mapToGlobal(point));
 }
@@ -207,7 +207,7 @@ YouTube::YouTube(Module &module) :
     videoIcon = QIcon(":/video.svgz");
 
     dw = new DockWidget;
-    connect(dw, SIGNAL(dockVisibilityChanged(bool)), this, SLOT(setEnabled(bool)));
+    connect(dw, &DockWidget::dockVisibilityChanged, this, &QWidget::setEnabled);
     dw->setWindowTitle("YouTube");
     dw->setObjectName(YouTubeName);
     dw->setWidget(this);
@@ -216,14 +216,14 @@ YouTube::YouTube(Module &module) :
 
     searchE = new LineEdit;
 #ifndef Q_OS_ANDROID
-    connect(searchE, SIGNAL(textEdited(const QString &)), this, SLOT(searchTextEdited(const QString &)));
+    connect(searchE, &QLineEdit::textEdited, this, &YouTube::searchTextEdited);
 #endif
-    connect(searchE, SIGNAL(clearButtonClicked()), this, SLOT(search()));
-    connect(searchE, SIGNAL(returnPressed()), this, SLOT(search()));
+    connect(searchE, &LineEdit::clearButtonClicked, this, &YouTube::search);
+    connect(searchE, &QLineEdit::returnPressed, this, &YouTube::search);
     searchE->setCompleter(completer);
 
     searchB = new QToolButton;
-    connect(searchB, SIGNAL(clicked()), this, SLOT(search()));
+    connect(searchB, &QAbstractButton::clicked, this, &YouTube::search);
     searchB->setIcon(QMPlay2Core.getIconFromTheme("edit-find"));
     searchB->setToolTip(tr("Search"));
     searchB->setAutoRaise(true);
@@ -310,7 +310,7 @@ YouTube::YouTube(Module &module) :
     pageSwitcher = new PageSwitcher(this);
     pageSwitcher->hide();
 
-    connect(&net, SIGNAL(finished(NetworkReply *)), this, SLOT(netFinished(NetworkReply *)));
+    connect(&net, &NetworkAccess::finished, this, &YouTube::netFinished);
 
     QGridLayout *layout = new QGridLayout;
     layout->addWidget(showSettingsB, 0, 0, 1, 1);
@@ -452,7 +452,7 @@ QVector<QAction *> YouTube::getActions(const QString &name, double, const QStrin
     if (name != url)
     {
         QAction *act = new QAction(YouTube::tr("Search on YouTube"), nullptr);
-        act->connect(act, SIGNAL(triggered()), this, SLOT(searchMenu()));
+        act->connect(act, &QAction::triggered, this, &YouTube::searchMenu);
         act->setIcon(youtubeIcon);
         act->setProperty("name", name);
         return {act};

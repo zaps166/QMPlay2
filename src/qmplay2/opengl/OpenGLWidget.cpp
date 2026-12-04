@@ -11,7 +11,7 @@ OpenGLWidget::OpenGLWidget()
     }
 
     m_widget = this;
-    connect(&updateTimer, SIGNAL(timeout()), this, SLOT(update()));
+    connect(&updateTimer, &QTimer::timeout, this, qOverload<>(&QWidget::update));
 }
 OpenGLWidget::~OpenGLWidget()
 {
@@ -48,7 +48,7 @@ void OpenGLWidget::updateGL(bool requestDelayed)
 
 void OpenGLWidget::initializeGL()
 {
-    connect(context(), SIGNAL(aboutToBeDestroyed()), this, SLOT(aboutToBeDestroyed()), Qt::DirectConnection);
+    connect(context(), &QOpenGLContext::aboutToBeDestroyed, this, &OpenGLWidget::aboutToBeDestroyed, Qt::DirectConnection);
     OpenGLCommon::initializeGL();
 }
 void OpenGLWidget::paintGL()

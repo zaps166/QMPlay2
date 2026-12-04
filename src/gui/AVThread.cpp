@@ -12,7 +12,7 @@
 AVThread::AVThread(PlayClass &playC)
     : playC(playC)
 {
-    connect(this, SIGNAL(finished()), this, SLOT(deleteLater()));
+    connect(this, &QThread::finished, this, &QObject::deleteLater);
     mutex.lock();
 }
 AVThread::~AVThread()
@@ -84,7 +84,7 @@ bool AVThread::hasDecoderError() const
 
 void AVThread::terminate()
 {
-    disconnect(this, SIGNAL(finished()), this, SLOT(deleteLater()));
+    disconnect(this, &QThread::finished, this, &QObject::deleteLater);
     QThread::terminate();
     wait(1000);
     emit QMPlay2Core.statusBarMessage(tr("A/V thread has been incorrectly terminated!"), 2000);
