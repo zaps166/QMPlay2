@@ -2903,15 +2903,15 @@ QMPlay2 将不会放大图标！</translation>
     </message>
     <message>
         <source>Changing profile</source>
-        <translation type="unfinished"></translation>
+        <translation>正在更改配置</translation>
     </message>
     <message>
         <source>Restart required</source>
-        <translation type="unfinished"></translation>
+        <translation>需要重新启动</translation>
     </message>
     <message>
         <source>The following changes require restarting the program:</source>
-        <translation type="unfinished"></translation>
+        <translation>以下更改需要重新启动程序: </translation>
     </message>
     <message>
         <source>Confirm settings deletion</source>
@@ -4007,7 +4007,7 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>Waiting %1 s as required by the stream</source>
-        <translation type="unfinished"></translation>
+        <translation>流媒体需要等待 %1 秒</translation>
     </message>
     <message>
         <source>Relevance</source>
