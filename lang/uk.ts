@@ -2101,11 +2101,11 @@
     </message>
     <message>
         <source>Horizontal flip</source>
-        <translation>Відобразити горизонтально</translation>
+        <translation>Віддзеркалити горизонтально</translation>
     </message>
     <message>
         <source>Vertical flip</source>
-        <translation>Відобразити вертикально</translation>
+        <translation>Віддзеркалити вертикально</translation>
     </message>
     <message>
         <source>No image rotation</source>
@@ -2903,15 +2903,15 @@ QMPlay2 не масштабуватиме іконки!</translation>
     </message>
     <message>
         <source>Changing profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Змінити профіль</translation>
     </message>
     <message>
         <source>Restart required</source>
-        <translation type="unfinished"></translation>
+        <translation>Потрібен перезапуск</translation>
     </message>
     <message>
         <source>The following changes require restarting the program:</source>
-        <translation type="unfinished"></translation>
+        <translation>Потрібно перезапустити програму, щоб наступні зміни набули чинності:</translation>
     </message>
     <message>
         <source>Confirm settings deletion</source>
@@ -3811,7 +3811,7 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>Reset video adjustments</source>
-        <translation>Скинути налаштування відео</translation>
+        <translation>Скинути регулювання відео</translation>
     </message>
     <message>
         <source>Brightness down</source>
@@ -3889,11 +3889,11 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>&amp;Horizontal flip</source>
-        <translation>Відобразити &amp;горизонтально</translation>
+        <translation>Віддзеркалити &amp;горизонтально</translation>
     </message>
     <message>
         <source>&amp;Vertical flip</source>
-        <translation>Відобразити &amp;вертикально</translation>
+        <translation>Віддзеркалити &amp;вертикально</translation>
     </message>
     <message>
         <source>&amp;More filters</source>
@@ -3909,7 +3909,7 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>Video &amp;adjustment</source>
-        <translation>Налаштування &amp;відео</translation>
+        <translation>Регулювання &amp;відео</translation>
     </message>
 </context>
 <context>
@@ -4007,7 +4007,7 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>Waiting %1 s as required by the stream</source>
-        <translation type="unfinished"></translation>
+        <translation>Очікування %1 с, як того вимагає потік</translation>
     </message>
     <message>
         <source>Relevance</source>
