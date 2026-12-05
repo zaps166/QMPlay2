@@ -735,17 +735,21 @@ int main(int argc, char *argv[])
         }
     }
 
-    if (!help && QGuiApplication::platformName() != QStringLiteral("xcb"))
+    if (!help)
     {
         auto fmt = QSurfaceFormat::defaultFormat();
 #ifdef USE_OPENGL
-        fmt.setBlueBufferSize(10);
-        fmt.setGreenBufferSize(10);
-        fmt.setRedBufferSize(10);
+        // Qt's EGL backend can neither reduce to 8-bit nor report an error
+        // when no 10-bit config is available
+        if (qEnvironmentVariableIntValue("QMPLAY2_OPENGL_10BIT") != 0)
+        {
+            fmt.setBlueBufferSize(10);
+            fmt.setGreenBufferSize(10);
+            fmt.setRedBufferSize(10);
+        }
 #endif
-#ifdef Q_OS_MACOS
-        fmt.setColorSpace(QSurfaceFormat::sRGBColorSpace);
-#endif
+        if (QGuiApplication::platformName() == QStringLiteral("cocoa"))
+            fmt.setColorSpace(QSurfaceFormat::sRGBColorSpace);
         QSurfaceFormat::setDefaultFormat(fmt);
     }
 
