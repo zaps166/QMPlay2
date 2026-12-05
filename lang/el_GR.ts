@@ -38,6 +38,14 @@
         <translation>Σχετικά με QMPlay2</translation>
     </message>
     <message>
+        <source>Programmer:</source>
+        <translation>Προγραμματιστής:</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>Εκδοση:</translation>
+    </message>
+    <message>
         <source>Logs</source>
         <translation>Αρχεία καταγραφής</translation>
     </message>
@@ -58,16 +66,8 @@
         <translation>Αρχείο αλλαγών</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Εκδοση</translation>
-    </message>
-    <message>
         <source>video and audio player</source>
         <translation>αναπαραγωγέας ήχου και εικόνας</translation>
-    </message>
-    <message>
-        <source>Programmer</source>
-        <translation>Προγραμματιστής</translation>
     </message>
     <message>
         <source>Contributors</source>
@@ -104,12 +104,12 @@
         <translation>Προσαρμογέας τόνου</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Αριθμός καναλιών</translation>
+        <source>Channel count: </source>
+        <translation>Αριθμός καναλιών: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Ποσοστό δειγματοληψίας</translation>
+        <source>Sample rate: </source>
+        <translation>Ποσοστό δειγματοληψίας: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -161,12 +161,36 @@
         <translation>Χρήση προσαρμοσμένων χρωμάτων</translation>
     </message>
     <message>
+        <source>Slider button color:</source>
+        <translation>Χρώμα κουμπιού διαφάνειας:</translation>
+    </message>
+    <message>
+        <source>Slider highlight color:</source>
+        <translation>Χρώμα επισήμανσης διαφάνειας:</translation>
+    </message>
+    <message>
         <source>Gradient in the video window</source>
         <translation>Γρανάζι στο παράθυρο του βίντεο</translation>
     </message>
     <message>
+        <source>The color on the top and bottom:</source>
+        <translation>Το χρώμα στο επάνω και κάτω μέρος:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>Χρώμα στο κέντρο:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Χρώμα κειμένου:</translation>
+    </message>
+    <message>
         <source>Wallpaper in the main window</source>
         <translation>Φόντο στο κύριο παράθυρο</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Διαφάνεια: </translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -189,10 +213,6 @@
         <translation>Αφαίρεση</translation>
     </message>
     <message>
-        <source>Do you want to remove</source>
-        <translation>Θέλετε να αφαιρέσετε</translation>
-    </message>
-    <message>
         <source>Loading wallpaper</source>
         <translation>Φόρτωση φόντου</translation>
     </message>
@@ -209,28 +229,12 @@
         <translation>Νέο</translation>
     </message>
     <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>Θέλετε να αφαιρέσετε: &quot;%1&quot;?</translation>
+    </message>
+    <message>
         <source>Default color scheme</source>
         <translation>Προεπιλεγμένο χρωματικό σχήμα</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Διαφάνεια</translation>
-    </message>
-    <message>
-        <source>Text color</source>
-        <translation>Χρώμα κειμένου</translation>
-    </message>
-    <message>
-        <source>Slider button color</source>
-        <translation>Χρώμα κουμπιού διαφάνειας</translation>
-    </message>
-    <message>
-        <source>The color on the top and bottom</source>
-        <translation>Το χρώμα στο επάνω και κάτω μέρος</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>Χρώμα στο κέντρο</translation>
     </message>
     <message>
         <source>Volatile settings</source>
@@ -239,10 +243,6 @@
     <message>
         <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
         <translation>Δεν είναι εγγράψιμο, οι ρυθμίσεις θα χαθούν μετά την επανεκκίνηση. Σκεφτείτε να δημιουργήσετε νέο χρωματικό σχήμα!</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation>Χρώμα επισήμανσης διαφάνειας</translation>
     </message>
 </context>
 <context>
@@ -271,12 +271,12 @@
 <context>
     <name>AudioCD</name>
     <message>
-        <source>Path</source>
-        <translation>Διαδρομή</translation>
-    </message>
-    <message>
         <source>AudioCD</source>
         <translation>Ακουστικός δίσκος</translation>
+    </message>
+    <message>
+        <source>Path:</source>
+        <translation>Διαδρομή:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -348,10 +348,6 @@
 <context>
     <name>AudioThr</name>
     <message>
-        <source>Error during initialization</source>
-        <translation>Σφάλμα κατά την αρχικοποίηση</translation>
-    </message>
-    <message>
         <source>Module</source>
         <translation>Μονάδα</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>ΗΖ</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>ορίζει τις παραμέτρους σε: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>Απαιτείται αλλαγή σε μία από τις υποχρεωτικές παραμέτρους, ήχος απενεργοποιημένος...</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>ορίζει τις παραμέτρους σε</translation>
+        <source>Error during initialization: </source>
+        <translation>Σφάλμα κατά την αρχικοποίηση: </translation>
     </message>
 </context>
 <context>
@@ -379,8 +379,8 @@
         <translation>Προσαρμοστικό</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Μέθοδος αποδιαμερισματοποίησης</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>Μέθοδος αποδιαμερισματοποίησης (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -402,12 +402,13 @@
         <translation>Αυτόματη ανίχνευση παραλληλίας</translation>
     </message>
     <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>Παραλληλία (αν δεν ανιχνευτεί αυτόματα)</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>Μέθοδος αποδιαμερισματοποίησης (%1): </translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Μέθοδος αποδιαμερισματοποίησης</translation>
+        <source>Parity (if not detected automatically): </source>
+        <translation>Παραλληλία (αν δεν ανιχνευτεί αυτόματα): </translation>
     </message>
     <message>
         <source>software decoding</source>
@@ -433,6 +434,103 @@
         <translation>Άνοιγμα</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Αδυναμία ανοίγματος: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>τίτλος:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>μορφή:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Τίτλος:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Διεύθυνση:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Διαδρομή αρχείου: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Όνομα αρχείου: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Ρυθμός μετάδοσης:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Μορφή:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Προγράμματα:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Κεφάλαια:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>κωδικοποιητής:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>μέγεθος:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>αναλογία διαστάσεων:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>καρέ ανά δευτερόλεπτο:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>ρυθμός μετάδοσης:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>καλλιτέχνης:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>ρυθμός δειγματοληψίας:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>κανάλια:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Ροές βίντεο:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Ροές ήχου:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>Ροές υποτίτλων:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Συνημμένα αρχεία:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Αναπαραγωγή</translation>
     </message>
@@ -445,96 +543,16 @@
         <translation>Παύση</translation>
     </message>
     <message>
-        <source>Address</source>
-        <translation>Διεύθυνση</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Ρυθμός μετάδοσης</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Μορφή</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Κεφάλαιο</translation>
-    </message>
-    <message>
-        <source>title</source>
-        <translation>τίτλος</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>κωδικοποιητής</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>αναλογία διαστάσεων</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>καρέ ανά δευτερόλεπτο</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>ρυθμός δειγματοληψίας</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>μορφή</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Τίτλος</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>καλλιτέχνης</translation>
     </message>
     <message>
         <source>loaded from file</source>
         <translation>φορτώθηκε από αρχείο</translation>
     </message>
     <message>
-        <source>File path</source>
-        <translation>Διαδρομή αρχείου</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Όνομα αρχείου</translation>
-    </message>
-    <message>
         <source>Stream</source>
         <translation>Ροή</translation>
-    </message>
-    <message>
-        <source>Chapters</source>
-        <translation>Κεφάλαια</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Ροές βίντεο</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Ροές ήχου</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>Ροές υποτίτλων</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Συνημμένα αρχεία</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>ρυθμός μετάδοσης</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>κανάλια</translation>
     </message>
     <message>
         <source>mono</source>
@@ -545,20 +563,8 @@
         <translation>στερεοφωνικό</translation>
     </message>
     <message>
-        <source>size</source>
-        <translation>μέγεθος</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Αδυναμία ανοίγματος</translation>
-    </message>
-    <message>
         <source>Save cover picture</source>
         <translation>Αποθήκευση εικόνας εξωφύλλου</translation>
-    </message>
-    <message>
-        <source>Programs</source>
-        <translation>Προγράμματα</translation>
     </message>
     <message>
         <source>Program</source>
@@ -584,16 +590,16 @@
         <translation>Διακοπή λήψης</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Μέγεθος αρχείου</translation>
-    </message>
-    <message>
         <source>Download again</source>
         <translation>Ξανακατεβάστε</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>Αναπαραγωγή</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Μέγεθος αρχείου: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -719,10 +725,6 @@
         <translation>Λανθασμένη διαδρομή</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Μέγεθος αρχείου</translation>
-    </message>
-    <message>
         <source>Error while writing tags, please check if you have permission to modify the file!</source>
         <translation>Σφάλμα κατά την εγγραφή των ετικετών, παρακαλώ ελέγξτε αν έχετε δικαίωμα να τροποποιήσετε το αρχείο!</translation>
     </message>
@@ -741,6 +743,10 @@
     <message>
         <source>Browse for a file that contains more than one track</source>
         <translation>Αναζήτηση για αρχείο που περιέχει περισσότερα από ένα τραγούδια</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Μέγεθος αρχείου: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>Κανένα</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Μέθοδος αποδιάταξης</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Μέθοδος αποδιάταξης (VA-API, μόνο Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>Μέθοδος αποδιάταξης (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -970,24 +980,24 @@
         <translation>Πληροφορίες</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Ρυθμός μετάδοσης βίντεο</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Ρυθμός μετάδοσης ήχου: %1%2</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Ρυθμός μετάδοσης ήχου</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Ρυθμός μετάδοσης βίντεο: %1%2</translation>
     </message>
     <message>
-        <source>Buffer</source>
-        <translation>Ενδιάμεση μνήμη</translation>
+        <source>visible: </source>
+        <translation>ορατό: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>Ενδιάμεση μνήμη: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>διαρθρωμένο</translation>
-    </message>
-    <message>
-        <source>visible</source>
-        <translation>ορατό</translation>
     </message>
 </context>
 <context>
@@ -1064,10 +1074,6 @@
         <translation>Επιλέξτε κατάλογο</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Καθορισμένη θέση</translation>
-    </message>
-    <message>
         <source>&amp;Hide</source>
         <translation>&amp;Απόκρυψη</translation>
     </message>
@@ -1098,6 +1104,10 @@
     <message>
         <source>Save playlist</source>
         <translation>Αποθήκευση λίστας αναπαραγωγής</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Καθορισμένη θέση: </translation>
     </message>
     <message>
         <source>Are you sure you want to quit?</source>
@@ -1204,6 +1214,10 @@
         <translation>ενεργοποιημένο</translation>
     </message>
     <message>
+        <source>Default length: </source>
+        <translation>Μήκος προεπιλογής: </translation>
+    </message>
+    <message>
         <source>M3U support</source>
         <translation>Υποστήριξη M3U</translation>
     </message>
@@ -1220,20 +1234,32 @@
         <translation>Χρησιμοποιήστε το καθορισμένο FPS στους υπότιτλους MicroDVD (αν υπάρχει)</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>Η μέγιστη διάρκεια των υπότιτλων χωρίς καθορισμένο μήκος</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>Η μέγιστη διάρκεια των υπότιτλων χωρίς καθορισμένο μήκος: </translation>
     </message>
     <message>
         <source>Enabled</source>
         <translation>Ενεργοποιημένο</translation>
     </message>
     <message>
+        <source> sec</source>
+        <translation> δευτ.</translation>
+    </message>
+    <message>
+        <source>Maximum latency: </source>
+        <translation>Μέγιστη καθυστέρηση: </translation>
+    </message>
+    <message>
+        <source>Playback device: </source>
+        <translation>Συσκευή αναπαραγωγής: </translation>
+    </message>
+    <message>
         <source>Use shared memory</source>
         <translation>Χρησιμοποιήστε κοινή μνήμη</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>Εξόδους XVideo</translation>
+        <source>XVideo outputs: </source>
+        <translation>Εξόδους XVideo: </translation>
     </message>
     <message>
         <source>OpenMPT enabled</source>
@@ -1316,10 +1342,6 @@
         <translation>Αυτόματη αναζήτηση συσκευής πολλαπλών καναλιών</translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Συσκευή αναπαραγωγής</translation>
-    </message>
-    <message>
         <source>Autodetect</source>
         <translation>Αυτόματη ανίχνευση</translation>
     </message>
@@ -1336,10 +1358,6 @@
         <translation>16x μικρότερο</translation>
     </message>
     <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Μέθοδος πολυνηματικής αποκωδικοποίησης</translation>
-    </message>
-    <message>
         <source>Frames</source>
         <translation>Καρέ</translation>
     </message>
@@ -1348,36 +1366,12 @@
         <translation>Φύλλα</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>Μέγιστη καθυστέρηση</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Χρόνος ανανέωσης</translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>δευτ.</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>χλστ</translation>
-    </message>
-    <message>
         <source>Voice removal</source>
         <translation>Αφαίρεση φωνής</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Ποιότητα ηχομονάδας ήχου</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Χαμηλή</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>μέγεθος φίλτρου</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1396,24 +1390,24 @@
         <translation>Ασυμπίεστο ήχο PCM</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Επεκτάσεις αρχείων (χωρισμένες με ερωτηματικό)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Μορφή</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Αριθμός καναλιών</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Επεκτάσεις αρχείων (χωρισμένες με ερωτηματικό): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Συχνότητα δείγματος</translation>
+        <source>Channel count: </source>
+        <translation>Αριθμός καναλιών: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>Μετατόπιση</translation>
+        <source>Sample rate: </source>
+        <translation>Συχνότητα δείγματος: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>Μετατόπιση: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1448,14 +1442,6 @@
         <translation>Αναπαραγωγή στο QMPlay2</translation>
     </message>
     <message>
-        <source>FFT spectrum size</source>
-        <translation>Μέγεθος φάσματος FFT</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Εμφάνιση διάρκειας ήχου</translation>
-    </message>
-    <message>
         <source>Set as default AudioCD player</source>
         <translation>Ορισμός ως προεπιλεγμένου αναπαραγωγέα AudioCD</translation>
     </message>
@@ -1468,16 +1454,8 @@
         <translation>Αναγκαστική παράλειψη καρέ</translation>
     </message>
     <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Αποκωδικοποίηση χαμηλής ανάλυσης (μόνο για κάποιους κωδικοποιητές)</translation>
-    </message>
-    <message>
         <source>Hurry up</source>
         <translation>Βιάσου</translation>
-    </message>
-    <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Αριθμός νημάτων για την αποκωδικοποίηση βίντεο</translation>
     </message>
     <message>
         <source>Demuxer</source>
@@ -1498,6 +1476,14 @@
     <message>
         <source>Reverse the right channel phase</source>
         <translation>Αντιστροφή φάσης στο δεξί κανάλι</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>Προτιμώμενος κωδικοποιητής βίντεο: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Προτιμώμενη ποιότητα: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1544,40 +1530,12 @@
         <translation>Ηχώ</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>Καθυστέρηση ηχώ</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation>Ένταση ηχώ</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>Επανάληψη ηχώ</translation>
-    </message>
-    <message>
         <source>Echo surround</source>
         <translation>Ηχώ surround</translation>
     </message>
     <message>
         <source>Use the program via MPRIS2 interface</source>
         <translation>Χρησιμοποιήστε το πρόγραμμα μέσω του διεπαφής MPRIS2</translation>
-    </message>
-    <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>Αριθμός χειριστηρίων στον ισοσταθμιστή ήχου</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>Ελάχιστη συχνότητα</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>Μέγιστη συχνότητα</translation>
-    </message>
-    <message>
-        <source>Default length</source>
-        <translation>Μήκος προεπιλογής</translation>
     </message>
     <message>
         <source>Display available subtitles</source>
@@ -1612,48 +1570,24 @@
         <translation>Εμφάνιση ειδοποίησης όταν αλλάζει η κατάσταση αναπαραγωγής</translation>
     </message>
     <message>
+        <source>Notification timeout:</source>
+        <translation>Χρόνος ειδοποίησης:</translation>
+    </message>
+    <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Χρησιμοποιήστε ένα προσαρμοσμένο μήνυμα για τις ειδοποιήσεις αλλαγής μέσου</translation>
     </message>
     <message>
-        <source>Summary</source>
-        <translation>Περίληψη</translation>
+        <source>Summary:</source>
+        <translation>Περίληψη:</translation>
     </message>
     <message>
-        <source>Body</source>
-        <translation>Σώμα</translation>
-    </message>
-    <message>
-        <source>Notification timeout</source>
-        <translation>Χρόνος ειδοποίησης</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>Όριο κορυφής</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>Χρόνος απελευθέρωσης</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>Σχέση γρήγορης συμπίεσης</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>Συνολική σχέση συμπίεσης</translation>
+        <source>Body:</source>
+        <translation>Σώμα:</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
         <translation>Συμπίεση δυναμικού εύρους</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>Συχνότητα κοπής</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>Επίπεδο τροφοδοσίας</translation>
     </message>
     <message>
         <source>Equalizer</source>
@@ -1696,10 +1630,6 @@
         <translation>Εμφάνιση του ονόματος χρήστη στα αποτελέσματα αναζήτησης</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Προτιμώμενη ποιότητα</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translation>Αποκωδικοποίηση χωρίς αντιγραφή σε υλικό Intel (πειραματικό)</translation>
     </message>
@@ -1712,20 +1642,12 @@
         <translation>Αποκλειστικός τρόπος</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>Προτιμώμενος κωδικοποιητής βίντεο</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>Καθυστέρηση</translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation>Μόνο σε πλήρη οθόνη</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>καρέ ανά δευτερόλεπτο</translation>
+        <source> FPS</source>
+        <translation> καρέ ανά δευτερόλεπτο</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1752,6 +1674,10 @@
         <translation>Προσπαθήστε να επανασυνδεθείτε αυτόματα με τη σύνδεση δικτύου</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> χλστ</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 kHz</translation>
     </message>
@@ -1764,6 +1690,18 @@
         <translation>Γραμμική κλίμακα έντασης στον φάσμα FFT</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Χρόνος ανανέωσης: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Εμφάνιση διάρκειας ήχου: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>Μέγεθος φάσματος FFT: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>Περιορισμός συχνότητας στο φάσμα FFT</translation>
     </message>
@@ -1774,6 +1712,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>Χρήσιμο για την ενεργοποίηση υποτίτλων HLS</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Αριθμός νημάτων για την αποκωδικοποίηση βίντεο: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Αποκωδικοποίηση χαμηλής ανάλυσης (μόνο για κάποιους κωδικοποιητές): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Μέθοδος πολυνηματικής αποκωδικοποίησης: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1804,8 +1754,68 @@
         <translation>Φίλτρα ήχου FFmpeg, παράδειγμα: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>Συχνότητα κοπής: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>Επίπεδο τροφοδοσίας: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>Καθυστέρηση ηχώ: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>Ένταση ηχώ: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>Επανάληψη ηχώ: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>Όριο κορυφής: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>Χρόνος απελευθέρωσης: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>Σχέση γρήγορης συμπίεσης: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>Συνολική σχέση συμπίεσης: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Ποιότητα ηχομονάδας ήχου: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>μέγεθος φίλτρου: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>Αριθμός χειριστηρίων στον ισοσταθμιστή ήχου: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>Ελάχιστη συχνότητα: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>Μέγιστη συχνότητα: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>Δεν υποστηρίζονται όλοι οι φίλτροι ήχου στο QMPlay2. Για να χρησιμοποιήσετε κάποιους φίλτρους όπως το &apos;%4&apos;, πρέπει να ενεργοποιήσετε την &quot;επιβολή μετατροπής καναλιών&quot; και &quot;χρήση μετατροπής καναλιών πριν από τα φίλτρα&quot; στις ρυθμίσεις αναπαραγωγής. Παρακαλώ ανατρέξτε στην %1τεκμηρίωση του FFmpeg%2.%3Διαθέσιμοι φίλτροι ήχου:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>Καθυστέρηση: </translation>
     </message>
 </context>
 <context>
@@ -2060,16 +2070,8 @@
         <translation>Σταμάτησε</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>Αναλογία διαστάσεων</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Ταχύτητα αναπαραγωγής</translation>
-    </message>
-    <message>
-        <source>Volume</source>
-        <translation>Ένταση</translation>
     </message>
     <message>
         <source>Muted sound</source>
@@ -2082,10 +2084,6 @@
     <message>
         <source>Subtitles delay</source>
         <translation>Καθυστέρηση υποτίτλων</translation>
-    </message>
-    <message>
-        <source>Subtitles size</source>
-        <translation>Μέγεθος υποτίτλων</translation>
     </message>
     <message>
         <source>Set subtitles delay (sec.)</source>
@@ -2104,8 +2102,8 @@
         <translation>Η εγγραφή σταμάτησε</translation>
     </message>
     <message>
-        <source>Loaded subtitles</source>
-        <translation>Εισαγωγή υποτίτλων</translation>
+        <source>Loaded subtitles: </source>
+        <translation>Εισαγωγή υποτίτλων: </translation>
     </message>
     <message>
         <source>Keep audio pitch during playback speed change</source>
@@ -2122,6 +2120,10 @@
     <message>
         <source>Integer scaling: disabled</source>
         <translation>Κλιμάκωση ακεραίων: απενεργοποιημένη</translation>
+    </message>
+    <message>
+        <source>Play speed: %1x</source>
+        <translation>Ταχύτητα αναπαραγωγής: %1x</translation>
     </message>
     <message>
         <source>No image rotation</source>
@@ -2180,6 +2182,10 @@
         <translation>Ρυθμιση Ζουμ</translation>
     </message>
     <message>
+        <source>Aspect ratio: </source>
+        <translation>Αναλογία διαστάσεων: </translation>
+    </message>
+    <message>
         <source>Custom aspect ratio</source>
         <translation>Προσαρμοσμένες αναλογίες εικόνας</translation>
     </message>
@@ -2188,8 +2194,24 @@
         <translation>Ρύθμιση αναλογίας εικόνας</translation>
     </message>
     <message>
+        <source>Volume: </source>
+        <translation>Ένταση: </translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Καθυστέρηση βίντεο: </translation>
+    </message>
+    <message>
         <source>Set video delay (sec.)</source>
         <translation>Ρύθμιση καθυστέρησης βίντεο (δευτ.)</translation>
+    </message>
+    <message>
+        <source>Subtitles delay: </source>
+        <translation>Καθυστέρηση υποτίτλων: </translation>
+    </message>
+    <message>
+        <source>Subtitles size: </source>
+        <translation>Μέγεθος υποτίτλων: </translation>
     </message>
     <message>
         <source>Audio off</source>
@@ -2524,8 +2546,8 @@
         <translation>Η λίστα αναπαραγωγής φορτώνεται τώρα...</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Ορατές καταχωρήσεις</translation>
+        <source>Visible entries: </source>
+        <translation>Ορατές καταχωρήσεις: </translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list?</source>
@@ -2862,10 +2884,6 @@ QMPlay2 will not scale up icons!</source>
         <translation>Μονάδες</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>Περιέχει</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Υπότιτλοι</translation>
     </message>
@@ -3172,12 +3190,28 @@ Partially checked only if the content has less channels than the specified value
         <translation>Πάντα να εμφανίζονται μόνο τα ονόματα αρχείων στη λίστα αναπαραγωγής</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Ενίσχυση: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>Ενίσχυση (χωρίς μεταδεδομένα): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation type="unfinished"> δευτ.</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Θυμήσου την λειτουργία επανάληψης</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Χρησιμοποιήστε διακομιστή μεσολάβησης</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>Περιέχει:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3292,14 +3326,6 @@ Partially checked only if the content has less channels than the specified value
         <translation>Αποφυγή υπερφόρτωσης ήχου</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Ενίσχυση</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>Ενίσχυση (χωρίς μεταδεδομένα)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>Μερικώς ελεγμένο σημαίνει ότι υπάρχει καθυστέρηση μεταξύ του κλικ και της παύσης</translation>
     </message>
@@ -3342,10 +3368,6 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Σύντομη αναζήτηση (βέλη αριστερά και δεξιά): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation></translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3631,36 +3653,8 @@ Partially checked only if the content has less channels than the specified value
         <translation>Προσθήκη ετικετών</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Τίτλος</translation>
-    </message>
-    <message>
-        <source>Artist</source>
-        <translation>Καλλιτέχνης</translation>
-    </message>
-    <message>
-        <source>Album</source>
-        <translation>Άλμπουμ</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation>Σχόλιο</translation>
-    </message>
-    <message>
-        <source>Genre</source>
-        <translation>Είδος</translation>
-    </message>
-    <message>
-        <source>Year</source>
-        <translation>Έτος</translation>
-    </message>
-    <message>
         <source>None</source>
         <translation>Κανένα</translation>
-    </message>
-    <message>
-        <source>Track</source>
-        <translation>Τραγούδι</translation>
     </message>
     <message>
         <source>Cover</source>
@@ -3673,6 +3667,34 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Save cover picture</source>
         <translation>Αποθήκευση εικόνας εξώφυλλου</translation>
+    </message>
+    <message>
+        <source>Title: </source>
+        <translation>Τίτλος: </translation>
+    </message>
+    <message>
+        <source>Artist: </source>
+        <translation>Καλλιτέχνης: </translation>
+    </message>
+    <message>
+        <source>Album: </source>
+        <translation>Άλμπουμ: </translation>
+    </message>
+    <message>
+        <source>Comment: </source>
+        <translation>Σχόλιο: </translation>
+    </message>
+    <message>
+        <source>Genre: </source>
+        <translation>Είδος: </translation>
+    </message>
+    <message>
+        <source>Year: </source>
+        <translation>Έτος: </translation>
+    </message>
+    <message>
+        <source>Track: </source>
+        <translation>Τραγούδι: </translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -3692,6 +3714,13 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>Γεννήτρια ήχου (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3804,6 +3833,11 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Sharpness</source>
         <translation>Αντίθεση</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

@@ -38,6 +38,14 @@
         <translation>O programe QMPlay2</translation>
     </message>
     <message>
+        <source>Programmer:</source>
+        <translation>Programátor:</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>Verzia:</translation>
+    </message>
+    <message>
         <source>Logs</source>
         <translation>Záznamy</translation>
     </message>
@@ -58,16 +66,8 @@
         <translation>Zoznam zmien</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Verzia</translation>
-    </message>
-    <message>
         <source>video and audio player</source>
         <translation>prehrávač videa a zvuku</translation>
-    </message>
-    <message>
-        <source>Programmer</source>
-        <translation>Programátor</translation>
     </message>
     <message>
         <source>Contributors</source>
@@ -104,12 +104,12 @@
         <translation>Generátor tónov</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Počet kanálov</translation>
+        <source>Channel count: </source>
+        <translation>Počet kanálov: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Frekvencia vzorkovania</translation>
+        <source>Sample rate: </source>
+        <translation>Frekvencia vzorkovania: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -161,12 +161,36 @@
         <translation>Použiť vlastné farby</translation>
     </message>
     <message>
+        <source>Slider button color:</source>
+        <translation>Farba tlačidla posuvníka:</translation>
+    </message>
+    <message>
+        <source>Slider highlight color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Gradient in the video window</source>
         <translation>Gradient v okne s videom</translation>
     </message>
     <message>
+        <source>The color on the top and bottom:</source>
+        <translation>Farba hore a dole:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>Farba v strede:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Farba textu:</translation>
+    </message>
+    <message>
         <source>Wallpaper in the main window</source>
         <translation>Tapeta v hlavnom okne</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Priesvitnosť: </translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -189,10 +213,6 @@
         <translation>Odstraňujem</translation>
     </message>
     <message>
-        <source>Do you want to remove</source>
-        <translation>Naozaj chcete odstrániť</translation>
-    </message>
-    <message>
         <source>Loading wallpaper</source>
         <translation>Nahrávanie tapety</translation>
     </message>
@@ -209,28 +229,12 @@
         <translation>Nová</translation>
     </message>
     <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>Naozaj chcete odstrániť: &quot;%1&quot;?</translation>
+    </message>
+    <message>
         <source>Default color scheme</source>
         <translation>Predvolená farebná téma</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Priesvitnosť</translation>
-    </message>
-    <message>
-        <source>Text color</source>
-        <translation>Farba textu</translation>
-    </message>
-    <message>
-        <source>Slider button color</source>
-        <translation>Farba tlačidla posuvníka</translation>
-    </message>
-    <message>
-        <source>The color on the top and bottom</source>
-        <translation>Farba hore a dole</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>Farba v strede</translation>
     </message>
     <message>
         <source>Volatile settings</source>
@@ -239,10 +243,6 @@
     <message>
         <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
         <translation>nie je zapisovateľný, nastavenia sa po reštarte stratia. Zvážte vytvorenie novej farebnej schémy!</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -271,12 +271,12 @@
 <context>
     <name>AudioCD</name>
     <message>
-        <source>Path</source>
-        <translation>Cesta</translation>
-    </message>
-    <message>
         <source>AudioCD</source>
         <translation>Disk AudioCD</translation>
+    </message>
+    <message>
+        <source>Path:</source>
+        <translation>Cesta:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -348,10 +348,6 @@
 <context>
     <name>AudioThr</name>
     <message>
-        <source>Error during initialization</source>
-        <translation>Chyba počas inicializácie</translation>
-    </message>
-    <message>
         <source>Module</source>
         <translation>Modul</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>Hz</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>nastavuje parametre na: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>vyžaduje zmenu jedného z vynútených parametrov, zvuk vypnutý...</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>nastavuje parametre na</translation>
+        <source>Error during initialization: </source>
+        <translation>Chyba počas inicializácie: </translation>
     </message>
 </context>
 <context>
@@ -379,8 +379,8 @@
         <translation>Adaptívny</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Metóda odstraňovania prekladania</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>Metóda odstraňovania prekladania (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -402,12 +402,13 @@
         <translation>Automaticky zisťovať paritu</translation>
     </message>
     <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>Parita (ak nie je zisťovaná automaticky)</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>Metóda odstraňovania prekladania (%1): </translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Metóda odstraňovania prekladania</translation>
+        <source>Parity (if not detected automatically): </source>
+        <translation>Parita (ak nie je zisťovaná automaticky): </translation>
     </message>
     <message>
         <source>software decoding</source>
@@ -433,6 +434,103 @@
         <translation>Otváram</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Nedá sa otvoriť: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>názov:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>formát:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Názov:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adresa:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Cesta k súboru: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Názov súboru: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Bitový tok:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Formát:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Programy:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Kapitoly:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>kodek:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>veľkosť:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>pomer strán:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>FPS:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>dátový tok:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>autor:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>vzorkovacia frekvencia:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>kanály:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Video prúdy:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Audio prúdy:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>Titulkové prúdy:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Pripojené súbory:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Prehrávanie</translation>
     </message>
@@ -445,96 +543,16 @@
         <translation>Pozastavené</translation>
     </message>
     <message>
-        <source>Address</source>
-        <translation>Adresa</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Bitový tok</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Formát</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Kapitola</translation>
-    </message>
-    <message>
-        <source>title</source>
-        <translation>názov</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>kodek</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>pomer strán</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>vzorkovacia frekvencia</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>formát</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Názov</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>autor</translation>
     </message>
     <message>
         <source>loaded from file</source>
         <translation>načítané zo súboru</translation>
     </message>
     <message>
-        <source>File path</source>
-        <translation>Cesta k súboru</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Názov súboru</translation>
-    </message>
-    <message>
         <source>Stream</source>
         <translation>Prúd</translation>
-    </message>
-    <message>
-        <source>Chapters</source>
-        <translation>Kapitoly</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Video prúdy</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Audio prúdy</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>Titulkové prúdy</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Pripojené súbory</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>dátový tok</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>kanály</translation>
     </message>
     <message>
         <source>mono</source>
@@ -545,20 +563,8 @@
         <translation>stereo</translation>
     </message>
     <message>
-        <source>size</source>
-        <translation>veľkosť</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Nedá sa otvoriť</translation>
-    </message>
-    <message>
         <source>Save cover picture</source>
         <translation>Zapísať súbor s obalom</translation>
-    </message>
-    <message>
-        <source>Programs</source>
-        <translation>Programy</translation>
     </message>
     <message>
         <source>Program</source>
@@ -584,16 +590,16 @@
         <translation>Zastaviť preberanie</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Veľkosť súboru</translation>
-    </message>
-    <message>
         <source>Download again</source>
         <translation>Znova prebrať</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>Prehrať</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Veľkosť súboru: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -719,10 +725,6 @@
         <translation>Neplatná cesta</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Veľkosť súboru</translation>
-    </message>
-    <message>
         <source>Error while writing tags, please check if you have permission to modify the file!</source>
         <translation>Chyba pri zapisovaní značiek, skontrolujte, či máte dostatočné oprávnenia na zmenu súboru!</translation>
     </message>
@@ -741,6 +743,10 @@
     <message>
         <source>Browse for a file that contains more than one track</source>
         <translation>Prehliadať súbory, ktorý obsahuje viac ako jednu stopu</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Veľkosť súboru: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>Žiadna</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Metóda odstraňovania prekladania</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Metóda odstraňovania prekladania (VA-API, iba Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>Metóda odstraňovania prekladania (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -970,24 +980,24 @@
         <translation>Informácie</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Bitový tok videa</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Bitový tok audia: %1%2</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Bitový tok audia</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Bitový tok videa: %1%2</translation>
     </message>
     <message>
-        <source>Buffer</source>
-        <translation>Vyrovnávacia pamäť</translation>
+        <source>visible: </source>
+        <translation>viditeľné: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>Vyrovnávacia pamäť: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>prekladané</translation>
-    </message>
-    <message>
-        <source>visible</source>
-        <translation>viditeľné</translation>
     </message>
 </context>
 <context>
@@ -1064,10 +1074,6 @@
         <translation>Vyberte adresár</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Uvedená pozícia</translation>
-    </message>
-    <message>
         <source>&amp;Hide</source>
         <translation>&amp;Skryť</translation>
     </message>
@@ -1098,6 +1104,10 @@
     <message>
         <source>Save playlist</source>
         <translation>Uložiť playlist</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Uvedená pozícia: </translation>
     </message>
     <message>
         <source>Are you sure you want to quit?</source>
@@ -1204,6 +1214,10 @@
         <translation>zapnutý</translation>
     </message>
     <message>
+        <source>Default length: </source>
+        <translation>Predvolená dĺžka: </translation>
+    </message>
+    <message>
         <source>M3U support</source>
         <translation>Podpora M3U</translation>
     </message>
@@ -1220,20 +1234,32 @@
         <translation>Použiť zadané FPS v titulkoch MicroDVD (ak existuje)</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>Maximálny čas trvania titulkov, ak nie je zadaná ich dĺžka</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>Maximálny čas trvania titulkov, ak nie je zadaná ich dĺžka: </translation>
     </message>
     <message>
         <source>Enabled</source>
         <translation>Zapnuté</translation>
     </message>
     <message>
+        <source> sec</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Maximum latency: </source>
+        <translation>Maximálna latencia: </translation>
+    </message>
+    <message>
+        <source>Playback device: </source>
+        <translation>Zariadenie prehrávania: </translation>
+    </message>
+    <message>
         <source>Use shared memory</source>
         <translation>Používať zdieľanú pamäť</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>XVideo výstupy</translation>
+        <source>XVideo outputs: </source>
+        <translation>XVideo výstupy: </translation>
     </message>
     <message>
         <source>OpenMPT enabled</source>
@@ -1316,10 +1342,6 @@
         <translation>Automaticky hľadať zariadenie s viacerými kanálmi</translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Zariadenie prehrávania</translation>
-    </message>
-    <message>
         <source>Autodetect</source>
         <translation>Automaticky</translation>
     </message>
@@ -1336,10 +1358,6 @@
         <translation>16x menšia</translation>
     </message>
     <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Spôsob viacvláknového dekódovania</translation>
-    </message>
-    <message>
         <source>Frames</source>
         <translation>Snímky</translation>
     </message>
@@ -1348,36 +1366,12 @@
         <translation>Časti</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>Maximálna latencia</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Čas obnovovania</translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>s</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>ms</translation>
-    </message>
-    <message>
         <source>Voice removal</source>
         <translation>Odstránenie hlasu</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Kvalita zvukového ekvalizéra</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Nízka</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>veľkosť filtra</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1396,24 +1390,24 @@
         <translation>Nekomprimovaný zvuk PCM</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Prípony súborov (oddelené bodkočiarkou)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Formát</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Počet kanálov</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Prípony súborov (oddelené bodkočiarkou): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Frekvencia vzorkovania</translation>
+        <source>Channel count: </source>
+        <translation>Počet kanálov: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>Posun</translation>
+        <source>Sample rate: </source>
+        <translation>Frekvencia vzorkovania: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>Posun: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1448,14 +1442,6 @@
         <translation>Prehrať v QMPlay2</translation>
     </message>
     <message>
-        <source>FFT spectrum size</source>
-        <translation>Veľkosť FFT spektra</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Zobrazená dĺžka zvuku</translation>
-    </message>
-    <message>
         <source>Set as default AudioCD player</source>
         <translation>Nastaviť ako predvolený prehrávač AudioCD</translation>
     </message>
@@ -1468,16 +1454,8 @@
         <translation>Vynútiť preskakovanie snímok</translation>
     </message>
     <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Dekódovanie v nízkom rozlíšení (iba niektoré kodeky)</translation>
-    </message>
-    <message>
         <source>Hurry up</source>
         <translation>Ponáhľať sa</translation>
-    </message>
-    <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Počet vlákien použitých pri dekódovaní videa</translation>
     </message>
     <message>
         <source>Demuxer</source>
@@ -1498,6 +1476,14 @@
     <message>
         <source>Reverse the right channel phase</source>
         <translation>Otočiť fázu pravého kanála</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>Uprednostňovaný videokodek: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Uprednostňovaná kvalita: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1544,40 +1530,12 @@
         <translation>Ozvena</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>Oneskorenie ozveny</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation>Hlasitosť ozveny</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>Opakovanie ozveny</translation>
-    </message>
-    <message>
         <source>Echo surround</source>
         <translation>Priestorový zvuk ozveny</translation>
     </message>
     <message>
         <source>Use the program via MPRIS2 interface</source>
         <translation>Použiť program prostredníctvom rozhrania MPRIS2</translation>
-    </message>
-    <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>Počet posuvníkov zvukového ekvalizéra</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>Najnižšia frekvencia</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>Najvyššia frekvencia</translation>
-    </message>
-    <message>
-        <source>Default length</source>
-        <translation>Predvolená dĺžka</translation>
     </message>
     <message>
         <source>Display available subtitles</source>
@@ -1612,48 +1570,24 @@
         <translation>Zobrazovať upozornenie pri zmene stavu prehrávania</translation>
     </message>
     <message>
+        <source>Notification timeout:</source>
+        <translation>Čas zobrazenia upozornenia:</translation>
+    </message>
+    <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Použiť vlastnú správu pre upozornenia na zmenu média</translation>
     </message>
     <message>
-        <source>Summary</source>
-        <translation>Súhrn</translation>
+        <source>Summary:</source>
+        <translation>Súhrn:</translation>
     </message>
     <message>
-        <source>Body</source>
-        <translation>Telo</translation>
-    </message>
-    <message>
-        <source>Notification timeout</source>
-        <translation>Čas zobrazenia upozornenia</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>Limit špičky</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>Doba uvoľnenia</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>Pomer rýchlej kompresie</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>Celkový pomer kompresie</translation>
+        <source>Body:</source>
+        <translation>Telo:</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
         <translation>Kompresia dynamického rozsahu</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>Frekvencia pre vystrihnutie</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>Úroveň zdroja</translation>
     </message>
     <message>
         <source>Equalizer</source>
@@ -1696,10 +1630,6 @@
         <translation>Zobrazovať meno používateľa vo výsledkoch vyhľadávania</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Uprednostňovaná kvalita</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translation>Zero-copy dekódovanie na Intel hardvéri (experimentálne)</translation>
     </message>
@@ -1712,20 +1642,12 @@
         <translation>Výhradný režim</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>Uprednostňovaný videokodek</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
+        <source> FPS</source>
+        <translation> FPS</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1752,6 +1674,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1764,6 +1690,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Čas obnovovania: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Zobrazená dĺžka zvuku: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>Veľkosť FFT spektra: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1774,6 +1712,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Počet vlákien použitých pri dekódovaní videa: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Dekódovanie v nízkom rozlíšení (iba niektoré kodeky): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Spôsob viacvláknového dekódovania: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1804,7 +1754,67 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>Frekvencia pre vystrihnutie: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>Úroveň zdroja: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>Oneskorenie ozveny: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>Hlasitosť ozveny: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>Opakovanie ozveny: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>Limit špičky: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>Doba uvoľnenia: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>Pomer rýchlej kompresie: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>Celkový pomer kompresie: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Kvalita zvukového ekvalizéra: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>veľkosť filtra: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>Počet posuvníkov zvukového ekvalizéra: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>Najnižšia frekvencia: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>Najvyššia frekvencia: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delay: </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2060,16 +2070,8 @@
         <translation>Zastavený</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>Pomer strán</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Rýchlosť prehrávania</translation>
-    </message>
-    <message>
-        <source>Volume</source>
-        <translation>Hlasitosť</translation>
     </message>
     <message>
         <source>Muted sound</source>
@@ -2084,16 +2086,8 @@
         <translation>Oneskorenie titulkov</translation>
     </message>
     <message>
-        <source>Subtitles size</source>
-        <translation>Veľkosť titulkov</translation>
-    </message>
-    <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>Nastaviť oneskorenie titulkov (s)</translation>
-    </message>
-    <message>
-        <source>Loaded subtitles</source>
-        <translation>Načítané titulky</translation>
     </message>
     <message>
         <source>Subtitles off</source>
@@ -2148,6 +2142,22 @@
         <translation>Otočiť o 90°</translation>
     </message>
     <message>
+        <source>Volume: </source>
+        <translation>Hlasitosť: </translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Oneskorenie obrazu: </translation>
+    </message>
+    <message>
+        <source>Subtitles delay: </source>
+        <translation>Oneskorenie titulkov: </translation>
+    </message>
+    <message>
+        <source>Subtitles size: </source>
+        <translation>Veľkosť titulkov: </translation>
+    </message>
+    <message>
         <source>Rotation is not supported by this video output module</source>
         <translation>Tento modul výstupu videa nepodporuje otáčanie</translation>
     </message>
@@ -2188,6 +2198,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Loaded subtitles: </source>
+        <translation>Načítané titulky: </translation>
+    </message>
+    <message>
         <source>Integer scaling: enabled</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2196,8 +2210,16 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Play speed: %1x</source>
+        <translation>Rýchlosť prehrávania: %1x</translation>
+    </message>
+    <message>
         <source>Zoom: %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>Pomer strán: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2524,8 +2546,8 @@
         <translation>Playlist sa teraz načítava...</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Viditeľných položiek</translation>
+        <source>Visible entries: </source>
+        <translation>Viditeľných položiek: </translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list?</source>
@@ -2862,10 +2884,6 @@ QMPlay2 nebude zväčšovať ikony!</translation>
         <translation>Moduly</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>Obsahuje</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Titulky</translation>
     </message>
@@ -3084,12 +3102,28 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>V playliste vždy zobrazovať iba názvy súborov</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Zosilnenie: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>Zosilniť (žiadne metadáta): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> s</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Pamätať si nastavenie opakovania</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Použiť server proxy</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>Obsahuje:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3204,14 +3238,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Zabrániť orezávaniu (clipping)</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Zosilnenie</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>Zosilniť (žiadne metadáta)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>Čiastočne aktivované znamená, že medzi kliknutím a pozastavením je prestávka</translation>
     </message>
@@ -3254,10 +3280,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Krátke pretáčanie (šípka vľavo a vpravo): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>s</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3629,36 +3651,8 @@ Partially checked only if the content has less channels than the specified value
         <translation>Pridať značky</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Názov</translation>
-    </message>
-    <message>
-        <source>Artist</source>
-        <translation>Autor</translation>
-    </message>
-    <message>
-        <source>Album</source>
-        <translation>Album</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation>Komentár</translation>
-    </message>
-    <message>
-        <source>Genre</source>
-        <translation>Žáner</translation>
-    </message>
-    <message>
-        <source>Year</source>
-        <translation>Rok</translation>
-    </message>
-    <message>
         <source>None</source>
         <translation>Žiaden</translation>
-    </message>
-    <message>
-        <source>Track</source>
-        <translation>Stopa</translation>
     </message>
     <message>
         <source>Cover</source>
@@ -3671,6 +3665,34 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Save cover picture</source>
         <translation>Zapísať obrázok s obalom</translation>
+    </message>
+    <message>
+        <source>Title: </source>
+        <translation>Názov: </translation>
+    </message>
+    <message>
+        <source>Artist: </source>
+        <translation>Autor: </translation>
+    </message>
+    <message>
+        <source>Album: </source>
+        <translation>Album: </translation>
+    </message>
+    <message>
+        <source>Comment: </source>
+        <translation>Komentár: </translation>
+    </message>
+    <message>
+        <source>Genre: </source>
+        <translation>Žáner: </translation>
+    </message>
+    <message>
+        <source>Year: </source>
+        <translation>Rok: </translation>
+    </message>
+    <message>
+        <source>Track: </source>
+        <translation>Stopa: </translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -3690,6 +3712,13 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>Generátor tónov (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3802,6 +3831,11 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Sharpness</source>
         <translation>Ostrosť</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

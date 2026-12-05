@@ -46,12 +46,16 @@
         <translation>変更履歴&#x3000;Change log</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>バージョン</translation>
-    </message>
-    <message>
         <source>About QMPlay2</source>
         <translation>QMPlay2について</translation>
+    </message>
+    <message>
+        <source>Programmer:</source>
+        <translation>プログラマー:</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>バージョン:</translation>
     </message>
     <message>
         <source>Clear log</source>
@@ -64,10 +68,6 @@
     <message>
         <source>video and audio player</source>
         <translation>ビデオとオーディオのプレイヤー</translation>
-    </message>
-    <message>
-        <source>Programmer</source>
-        <translation>プログラマー</translation>
     </message>
     <message>
         <source>Contributors</source>
@@ -100,20 +100,20 @@
 <context>
     <name>AddD</name>
     <message>
-        <source>Channel count</source>
-        <translation>チャンネル数</translation>
-    </message>
-    <message>
         <source>Tone generator</source>
         <translation>トーンジェネレーター</translation>
     </message>
     <message>
-        <source>Play</source>
-        <translation>再生</translation>
+        <source>Channel count: </source>
+        <translation>チャンネル数: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>サンプリング周波数</translation>
+        <source>Sample rate: </source>
+        <translation>サンプリング周波数: </translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>再生</translation>
     </message>
 </context>
 <context>
@@ -145,6 +145,10 @@
         <translation>新規</translation>
     </message>
     <message>
+        <source>Transparency: </source>
+        <translation>透明度: </translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>名前</translation>
     </message>
@@ -161,10 +165,6 @@
         <translation>壁紙を選択してください</translation>
     </message>
     <message>
-        <source>Text color</source>
-        <translation>テキストの色</translation>
-    </message>
-    <message>
         <source>Loading wallpaper</source>
         <translation>壁紙を読込中</translation>
     </message>
@@ -177,12 +177,12 @@
         <translation>カスタムカラーを使用する</translation>
     </message>
     <message>
-        <source>The color on the top and bottom</source>
-        <translation>上下の色</translation>
-    </message>
-    <message>
         <source>Gradient in the video window</source>
         <translation>ビデオウィンドウのグラデーション</translation>
+    </message>
+    <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>削除しますか: &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -197,12 +197,28 @@
         <translation>外観の設定</translation>
     </message>
     <message>
-        <source>Wallpaper in the main window</source>
-        <translation>メインウィンドウの壁紙</translation>
+        <source>Slider button color:</source>
+        <translation>スライダーのボタンの色:</translation>
     </message>
     <message>
-        <source>Do you want to remove</source>
-        <translation>削除しますか</translation>
+        <source>Slider highlight color:</source>
+        <translation>スライダーのハイライトの色:</translation>
+    </message>
+    <message>
+        <source>The color on the top and bottom:</source>
+        <translation>上下の色:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>中央の色:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>テキストの色:</translation>
+    </message>
+    <message>
+        <source>Wallpaper in the main window</source>
+        <translation>メインウィンドウの壁紙</translation>
     </message>
     <message>
         <source>Removing</source>
@@ -213,10 +229,6 @@
         <translation>指定された名前はすでに存在します!</translation>
     </message>
     <message>
-        <source>Transparency</source>
-        <translation>透明度</translation>
-    </message>
-    <message>
         <source>Manage color schemes</source>
         <translation>配色を管理する</translation>
     </message>
@@ -225,24 +237,12 @@
         <translation>デフォルトの配色</translation>
     </message>
     <message>
-        <source>Color in the middle</source>
-        <translation>中央の色</translation>
-    </message>
-    <message>
-        <source>Slider button color</source>
-        <translation>スライダーのボタンの色</translation>
-    </message>
-    <message>
         <source>Volatile settings</source>
         <translation>揮発性の設定</translation>
     </message>
     <message>
         <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
         <translation>書き込み禁止ファイルです。再起動すると設定が失われます。新しい配色を作成することを検討してください!</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation>スライダーのハイライトの色</translation>
     </message>
 </context>
 <context>
@@ -283,12 +283,12 @@
         <translation>オーディオCD</translation>
     </message>
     <message>
-        <source>Choose AudioCD image</source>
-        <translation>オーディオCDのイメージを選んでください</translation>
+        <source>Path:</source>
+        <translation>パス:</translation>
     </message>
     <message>
-        <source>Path</source>
-        <translation>パス</translation>
+        <source>Choose AudioCD image</source>
+        <translation>オーディオCDのイメージを選んでください</translation>
     </message>
     <message>
         <source>Choose the drive</source>
@@ -352,10 +352,6 @@
         <translation>Hz</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>パラメータを設定します</translation>
-    </message>
-    <message>
         <source>channels</source>
         <translation>チャンネル</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>モジュール</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>パラメータを設定します: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>強制パラメータの1つを変更する必要があり、サウンドが無効になっています...</translation>
     </message>
     <message>
-        <source>Error during initialization</source>
-        <translation>初期化中にエラーが発生しました</translation>
+        <source>Error during initialization: </source>
+        <translation>初期化中にエラーが発生しました: </translation>
     </message>
 </context>
 <context>
@@ -379,16 +379,12 @@
         <translation>適応</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>インターレース解除方式</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>インターレース解除方式 (CUVID): </translation>
     </message>
 </context>
 <context>
     <name>DeintSettingsW</name>
-    <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>パリティ（自動的に検出されない場合）</translation>
-    </message>
     <message>
         <source>Automatically detect parity</source>
         <translation>パリティを自動的に検出</translation>
@@ -406,10 +402,6 @@
         <translation>インターレースフレームを自動的に検出</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>インターレース解除方式</translation>
-    </message>
-    <message>
         <source>software decoding</source>
         <translation>ソフトウェアデコード</translation>
     </message>
@@ -425,96 +417,37 @@
         <source>Top field first</source>
         <translation>トップフィールド優先</translation>
     </message>
+    <message>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>インターレース解除方式 (%1): </translation>
+    </message>
+    <message>
+        <source>Parity (if not detected automatically): </source>
+        <translation>パリティ（自動的に検出されない場合）: </translation>
+    </message>
 </context>
 <context>
     <name>DemuxerThr</name>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
-    </message>
-    <message>
         <source>mono</source>
         <translation>モノラル</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>アドレス</translation>
     </message>
     <message>
         <source>Paused</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <source>codec</source>
-        <translation>コーデック</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>チャプター</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>チャンネル</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>ファイル名</translation>
-    </message>
-    <message>
-        <source>size</source>
-        <translation>サイズ</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>開けませんでした</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>フォーマット</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>タイトル</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>アスペクト比</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>フォーマット</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>ビデオ配信</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>サンプリング周波数</translation>
     </message>
     <message>
         <source>stereo</source>
         <translation>ステレオ</translation>
     </message>
     <message>
-        <source>title</source>
-        <translation>タイトル</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>アーティスト</translation>
-    </message>
-    <message>
         <source>Playback</source>
         <translation>再生</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>ビットレート</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>ビットレート</translation>
     </message>
     <message>
         <source>Stream</source>
@@ -525,22 +458,6 @@
         <translation>ファイルから読み込み</translation>
     </message>
     <message>
-        <source>Subtitles streams</source>
-        <translation>字幕配信</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>添付ファイル</translation>
-    </message>
-    <message>
-        <source>Chapters</source>
-        <translation>チャプター</translation>
-    </message>
-    <message>
-        <source>File path</source>
-        <translation>ファイルパス</translation>
-    </message>
-    <message>
         <source>Save cover picture</source>
         <translation>カバー画像を保存</translation>
     </message>
@@ -549,24 +466,113 @@
         <translation>シーク</translation>
     </message>
     <message>
-        <source>Audio streams</source>
-        <translation>オーディオ配信</translation>
-    </message>
-    <message>
         <source>Opening</source>
         <translation>開いています</translation>
     </message>
     <message>
-        <source>Programs</source>
-        <translation>プログラム</translation>
+        <source>Cannot open: </source>
+        <translation>開けませんでした: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>タイトル:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>フォーマット:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>タイトル:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>アドレス:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>ファイルパス: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>ファイル名: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>ビットレート:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>フォーマット:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>プログラム:</translation>
     </message>
     <message>
         <source>Program</source>
         <translation>プログラム</translation>
     </message>
     <message>
+        <source>Chapters:</source>
+        <translation>チャプター:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>コーデック:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>サイズ:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>アスペクト比:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>FPS:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>ビットレート:</translation>
+    </message>
+    <message>
         <source>unknown</source>
         <translation>不明</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>アーティスト:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>サンプリング周波数:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>チャンネル:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>ビデオ配信:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>オーディオ配信:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>字幕配信:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>添付ファイル:</translation>
     </message>
     <message>
         <source>Playback and recording</source>
@@ -592,10 +598,6 @@
         <translation>接続を待機</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>ファイルサイズ</translation>
-    </message>
-    <message>
         <source>Download complete</source>
         <translation>ダウンロード完了</translation>
     </message>
@@ -614,6 +616,10 @@
     <message>
         <source>Conversion error</source>
         <translation>変換エラー</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>ファイルサイズ: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -719,10 +725,6 @@
         <translation>無効なパスです</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>ファイルサイズ</translation>
-    </message>
-    <message>
         <source>Properties</source>
         <translation>プロパティ</translation>
     </message>
@@ -741,6 +743,10 @@
     <message>
         <source>Browse for a file that contains more than one track</source>
         <translation>複数のトラックを含むファイルを参照する</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>ファイルサイズ: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>無し</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>インターレース解除方式</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>インターレース解除方式 (VA-API, Intelのみ): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>インターレース解除方式 (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -966,28 +976,28 @@
 <context>
     <name>InfoDock</name>
     <message>
-        <source>Buffer</source>
-        <translation>バッファー</translation>
-    </message>
-    <message>
         <source>Information</source>
         <translation>情報</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>ビデオビットレート</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>オーディオビットレート: %1%2</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>オーディオビットレート</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>ビデオビットレート: %1%2</translation>
+    </message>
+    <message>
+        <source>visible: </source>
+        <translation>見えるようにする: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>バッファー: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>インターレース</translation>
-    </message>
-    <message>
-        <source>visible</source>
-        <translation>見えるようにする</translation>
     </message>
 </context>
 <context>
@@ -1047,10 +1057,6 @@
 </context>
 <context>
     <name>MainWidget</name>
-    <message>
-        <source>Pointed position</source>
-        <translation>カーソル位置</translation>
-    </message>
     <message>
         <source>Are you sure you want to quit?</source>
         <translation>本当に終了する？</translation>
@@ -1136,6 +1142,10 @@
         <translation>一時停止(&amp;P)</translation>
     </message>
     <message>
+        <source>Pointed position: </source>
+        <translation>カーソル位置: </translation>
+    </message>
+    <message>
         <source>Next audio stream</source>
         <translation>次のオーディオ配信</translation>
     </message>
@@ -1200,12 +1210,16 @@
 <context>
     <name>ModuleSettingsWidget</name>
     <message>
-        <source>ms</source>
-        <translation>ミリ秒</translation>
+        <source> sec</source>
+        <translation> 秒</translation>
     </message>
     <message>
-        <source>sec</source>
-        <translation>秒</translation>
+        <source>Maximum latency: </source>
+        <translation>最大遅延: </translation>
+    </message>
+    <message>
+        <source>Playback device: </source>
+        <translation>再生デバイス: </translation>
     </message>
     <message>
         <source>Echo</source>
@@ -1220,16 +1234,8 @@
         <translation>フレーム</translation>
     </message>
     <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>イコライザーのスライダー数</translation>
-    </message>
-    <message>
         <source>Medium</source>
         <translation>普通</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>フィルターサイズ</translation>
     </message>
     <message>
         <source>Phase reverse</source>
@@ -1252,10 +1258,6 @@
         <translation>自動検出</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>チャンネル数</translation>
-    </message>
-    <message>
         <source>Reverse the right channel phase</source>
         <translation>右チャンネルを逆相にする</translation>
     </message>
@@ -1268,20 +1270,16 @@
         <translation>QMPlay2のプレイリストに追加</translation>
     </message>
     <message>
-        <source>Echo volume</source>
-        <translation>エコーボリューム</translation>
-    </message>
-    <message>
         <source>Echo surround</source>
         <translation>エコーサラウンド</translation>
     </message>
     <message>
-        <source>Minimum frequency</source>
-        <translation>最小周波数</translation>
-    </message>
-    <message>
         <source>Use the specified FPS in MicroDVD subtitles (if exists)</source>
         <translation>マイクロDVD字幕で指定されたFPSを使用する</translation>
+    </message>
+    <message>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>長さが指定されていない字幕の最大表示時間: </translation>
     </message>
     <message>
         <source>Normal size</source>
@@ -1292,10 +1290,6 @@
         <translation>4倍縮小</translation>
     </message>
     <message>
-        <source>Refresh time</source>
-        <translation>リフレッシュ時間</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>フォーマット</translation>
     </message>
@@ -1304,8 +1298,20 @@
         <translation>パスワード</translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>オフセット</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>ファイル拡張子（セミコロン区切り）: </translation>
+    </message>
+    <message>
+        <source>Channel count: </source>
+        <translation>チャンネル数: </translation>
+    </message>
+    <message>
+        <source>Sample rate: </source>
+        <translation>サンプリング周波数: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>オフセット: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1392,24 +1398,12 @@
         <translation>視覚化:</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>XVideo出力</translation>
-    </message>
-    <message>
         <source>High</source>
         <translation>高い</translation>
     </message>
     <message>
         <source>Classic subtitles reading</source>
         <translation>古典的な字幕を読む</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>エコー回数</translation>
-    </message>
-    <message>
-        <source>Maximum latency</source>
-        <translation>最大遅延</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -1420,12 +1414,8 @@
         <translation>共有メモリを使う</translation>
     </message>
     <message>
-        <source>FFT spectrum size</source>
-        <translation>FFTスペクトラムサイズ</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>最大周波数</translation>
+        <source>XVideo outputs: </source>
+        <translation>XVideo出力: </translation>
     </message>
     <message>
         <source>Last password</source>
@@ -1438,10 +1428,6 @@
     <message>
         <source>Automatic looking for multichannel device</source>
         <translation>自動的に多チャンネルデバイスを監視する</translation>
-    </message>
-    <message>
-        <source>Number of threads used to decode video</source>
-        <translation>ビデオのデコードに使用されるスレッドの数</translation>
     </message>
     <message>
         <source>AudioCD</source>
@@ -1473,14 +1459,6 @@
         <translation>ディレクトリのコンテキストメニューにエントリを追加する</translation>
     </message>
     <message>
-        <source>Default length</source>
-        <translation>デフォルトの長さ</translation>
-    </message>
-    <message>
-        <source>Playback device</source>
-        <translation>再生デバイス</translation>
-    </message>
-    <message>
         <source>SRT reading</source>
         <translation>SRT読み込み</translation>
     </message>
@@ -1491,6 +1469,14 @@
     <message>
         <source>Demuxer</source>
         <translation>デマルチプレクサ</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>優先するビデオコーデック: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>解像度: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1505,16 +1491,8 @@
         <translation>MPRIS2インタフェースを介してプログラムを使用する</translation>
     </message>
     <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>マルチスレッドデコード方式</translation>
-    </message>
-    <message>
         <source>Uncompressed PCM sound</source>
         <translation>非圧縮PCM音源</translation>
-    </message>
-    <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>ファイル拡張子（セミコロン区切り）</translation>
     </message>
     <message>
         <source>Play in QMPlay2</source>
@@ -1533,28 +1511,16 @@
         <translation>有効</translation>
     </message>
     <message>
+        <source>Default length: </source>
+        <translation>デフォルトの長さ: </translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>有効</translation>
     </message>
     <message>
-        <source>Displayed sound length</source>
-        <translation>表示音長</translation>
-    </message>
-    <message>
-        <source>Sound equalizer quality</source>
-        <translation>イコライザーの品質</translation>
-    </message>
-    <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>長さが指定されていない字幕の最大表示時間</translation>
-    </message>
-    <message>
         <source>Hurry up</source>
         <translation>急げ</translation>
-    </message>
-    <message>
-        <source>Echo delay</source>
-        <translation>エコー時間</translation>
     </message>
     <message>
         <source>Force frame skipping</source>
@@ -1567,14 +1533,6 @@
     <message>
         <source>Associate files with QMPlay2</source>
         <translation>ファイルをQMPlay2に関連付ける</translation>
-    </message>
-    <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>低解像度のデコード（一部のコーデックのみ）</translation>
-    </message>
-    <message>
-        <source>Sample rate</source>
-        <translation>サンプリング周波数</translation>
     </message>
     <message>
         <source>Very high</source>
@@ -1613,48 +1571,24 @@
         <translation>再生状態が変化したときに通知を表示する</translation>
     </message>
     <message>
+        <source>Notification timeout:</source>
+        <translation>通知のタイムアウト:</translation>
+    </message>
+    <message>
         <source>Use a custom message for media change notifications</source>
         <translation>メディア変更時の通知にカスタムメッセージを使用する</translation>
     </message>
     <message>
-        <source>Summary</source>
-        <translation>概要</translation>
+        <source>Summary:</source>
+        <translation>概要:</translation>
     </message>
     <message>
-        <source>Body</source>
-        <translation>本体</translation>
-    </message>
-    <message>
-        <source>Notification timeout</source>
-        <translation>通知のタイムアウト</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>ピークリミット</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>リリースタイム</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>高速圧縮比</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>全体的な圧縮率</translation>
+        <source>Body:</source>
+        <translation>本体:</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
         <translation>ダイナミックレンジ圧縮</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>カット周波数</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>フィードレベル</translation>
     </message>
     <message>
         <source>Equalizer</source>
@@ -1697,10 +1631,6 @@
         <translation>検索結果にユーザー名を表示する</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>解像度</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translation>Intelハードウェアでのゼロコピーデコード（実験的）</translation>
     </message>
@@ -1713,20 +1643,12 @@
         <translation>排他モード</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>優先するビデオコーデック</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>遅延</translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation>フルスクリーン時のみ</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
+        <source> FPS</source>
+        <translation> FPS</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1753,6 +1675,10 @@
         <translation>ネットワーク接続の自動再接続を試みる</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ミリ秒</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 kHz</translation>
     </message>
@@ -1765,6 +1691,18 @@
         <translation>FFTスペクトラムの音量をリニアスケールにする</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>リフレッシュ時間: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>表示音長: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>FFTスペクトラムサイズ: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>FFTスペクトラムの周波数を制限する</translation>
     </message>
@@ -1775,6 +1713,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>HLSの字幕を有効にする場合に役立ちます</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>ビデオのデコードに使用されるスレッドの数: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>低解像度のデコード（一部のコーデックのみ）: </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>マルチスレッドデコード方式: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1805,8 +1755,68 @@
         <translation>FFmpegオーディオフィルター、例: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>カット周波数: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>フィードレベル: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>エコー時間: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>エコーボリューム: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>エコー回数: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>ピークリミット: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>リリースタイム: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>高速圧縮比: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>全体的な圧縮率: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>イコライザーの品質: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>フィルターサイズ: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>イコライザーのスライダー数: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>最小周波数: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>最大周波数: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>QMPlay2はすべてのオーディオフィルターに対応しているわけではありません。&apos;%4&apos;のような一部のフィルターを使うには、再生設定で&quot;強制的にチャンネル数を変換する&quot;と&quot;フィルタと視覚化の前にオーディオリサンプラとチャンネル変換を使用する&quot;を有効にする必要があります。%1FFmpegのドキュメント%2を参照してください。%3利用可能なオーディオフィルター:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>遅延: </translation>
     </message>
 </context>
 <context>
@@ -2073,10 +2083,6 @@
         <translation>ビデオを遅くする</translation>
     </message>
     <message>
-        <source>Volume</source>
-        <translation>ボリューム</translation>
-    </message>
-    <message>
         <source>Set playback speed</source>
         <translation>再生速度の設定</translation>
     </message>
@@ -2095,18 +2101,6 @@
     <message>
         <source>Stopped</source>
         <translation>停止</translation>
-    </message>
-    <message>
-        <source>Aspect ratio</source>
-        <translation>アスペクト比</translation>
-    </message>
-    <message>
-        <source>Loaded subtitles</source>
-        <translation>字幕を読み込む</translation>
-    </message>
-    <message>
-        <source>Subtitles size</source>
-        <translation>字幕のサイズ</translation>
     </message>
     <message>
         <source>Subtitles delay</source>
@@ -2149,6 +2143,22 @@
         <translation>90°回転</translation>
     </message>
     <message>
+        <source>Volume: </source>
+        <translation>ボリューム: </translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>ビデオを遅くする: </translation>
+    </message>
+    <message>
+        <source>Subtitles delay: </source>
+        <translation>字幕を遅くする: </translation>
+    </message>
+    <message>
+        <source>Subtitles size: </source>
+        <translation>字幕のサイズ: </translation>
+    </message>
+    <message>
         <source>Rotation is not supported by this video output module</source>
         <translation>このビデオ出力モジュールでは回転はサポートされていません</translation>
     </message>
@@ -2189,6 +2199,10 @@
         <translation>録画を停止しました</translation>
     </message>
     <message>
+        <source>Loaded subtitles: </source>
+        <translation>字幕を読み込む: </translation>
+    </message>
+    <message>
         <source>Integer scaling: enabled</source>
         <translation>整数倍スケーリング: 有効</translation>
     </message>
@@ -2197,8 +2211,16 @@
         <translation>整数倍スケーリング: 無効</translation>
     </message>
     <message>
+        <source>Play speed: %1x</source>
+        <translation>再生速度: %1x</translation>
+    </message>
+    <message>
         <source>Zoom: %1</source>
         <translation>ズーム: %1</translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>アスペクト比: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2521,16 +2543,16 @@
         <translation>プレイリストが読み込まれています...</translation>
     </message>
     <message>
+        <source>Visible entries: </source>
+        <translation>エントリ数: </translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear the list?</source>
         <translation>本当にリストをクリアしますか?</translation>
     </message>
     <message>
         <source>Playlist</source>
         <translation>プレイリスト</translation>
-    </message>
-    <message>
-        <source>Visible entries</source>
-        <translation>エントリ数</translation>
     </message>
     <message>
         <source>Are you sure you want to delete ungrouped entries?</source>
@@ -2863,10 +2885,6 @@ QMPlay2はアイコンを拡大しません！</translation>
         <translation>カバー画像のキャッシュを削除しますか？</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>含まれる</translation>
-    </message>
-    <message>
         <source>General settings</source>
         <translation>一般的な設定</translation>
     </message>
@@ -3085,12 +3103,28 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>常にプレイリストにファイル名のみ表示する</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>増幅する: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>増幅する（メタデータなし）: </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>リピートモードを記憶する</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>プロキシサーバーを使用する</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>含まれる:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3205,14 +3239,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>クリッピングを防ぐ</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>増幅する</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>増幅する（メタデータなし）</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>部分的にチェックすると、クリックしてから一時停止するまでに遅延があります</translation>
     </message>
@@ -3255,10 +3281,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>短いシーク（左、右キー）: </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>秒</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3629,28 +3651,12 @@ Partially checked only if the content has less channels than the specified value
 <context>
     <name>TagEditor</name>
     <message>
-        <source>Year</source>
-        <translation>年</translation>
-    </message>
-    <message>
         <source>None</source>
         <translation>無し</translation>
     </message>
     <message>
-        <source>Album</source>
-        <translation>アルバム</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation>コメント</translation>
-    </message>
-    <message>
         <source>Pictures</source>
         <translation>写真</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>タイトル</translation>
     </message>
     <message>
         <source>Load cover picture</source>
@@ -3665,12 +3671,32 @@ Partially checked only if the content has less channels than the specified value
         <translation>カバー画像</translation>
     </message>
     <message>
-        <source>Artist</source>
-        <translation>アーティスト</translation>
+        <source>Title: </source>
+        <translation>タイトル: </translation>
     </message>
     <message>
-        <source>Track</source>
-        <translation>トラック</translation>
+        <source>Artist: </source>
+        <translation>アーティスト: </translation>
+    </message>
+    <message>
+        <source>Album: </source>
+        <translation>アルバム: </translation>
+    </message>
+    <message>
+        <source>Comment: </source>
+        <translation>コメント: </translation>
+    </message>
+    <message>
+        <source>Genre: </source>
+        <translation>ジャンル: </translation>
+    </message>
+    <message>
+        <source>Year: </source>
+        <translation>年: </translation>
+    </message>
+    <message>
+        <source>Track: </source>
+        <translation>トラック: </translation>
     </message>
     <message>
         <source>Loading cover picture</source>
@@ -3680,16 +3706,19 @@ Partially checked only if the content has less channels than the specified value
         <source>Save cover picture</source>
         <translation>カバー画像を保存</translation>
     </message>
-    <message>
-        <source>Genre</source>
-        <translation>ジャンル</translation>
-    </message>
 </context>
 <context>
     <name>ToneGenerator</name>
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>トーンジェネレーター (%1%2):
+</translation>
     </message>
     <message>
         <source>Tone generator</source>
@@ -3806,6 +3835,11 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Sharpness</source>
         <translation>シャープネス</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

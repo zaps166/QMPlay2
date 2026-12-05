@@ -404,7 +404,7 @@ void PlayClass::loadSubsFile(const QString &fileName, const QList<StreamInfo *> 
     if (demuxThr)
         demuxThr->emitInfo();
     if (subsLoaded)
-        messageAndOSD(tr("Loaded subtitles") + ": " + Functions::fileName(fileName), false);
+        messageAndOSD(tr("Loaded subtitles: ") + Functions::fileName(fileName), false);
 }
 
 void PlayClass::messageAndOSD(const QString &txt, bool onStatusBar, double duration)
@@ -504,7 +504,7 @@ double PlayClass::getZoom() const
 
 void PlayClass::speedMessageAndOSD()
 {
-    messageAndOSD(tr("Play speed") + QString(": %1x").arg(speed));
+    messageAndOSD(tr("Play speed: %1x").arg(speed));
     emit QMPlay2Core.speedChanged(speed);
 }
 
@@ -993,7 +993,7 @@ void PlayClass::aRatio()
     bool custom = false;
     aRatioName = sender->objectName();
     auto setARatio = [&] {
-        QString msgTxt = tr("Aspect ratio") + ": " + sender->text().remove('&');
+        QString msgTxt = tr("Aspect ratio: ") + sender->text().remove('&');
         if (custom)
         {
             msgTxt += QStringLiteral(" (%1)").arg(aRatioName);
@@ -1068,7 +1068,7 @@ void PlayClass::volume(int l, int r)
     if (!muted)
     {
         emit QMPlay2Core.volumeChanged((vol[0] + vol[1]) / 2.0);
-        messageAndOSD(tr("Volume") + ": " + QString::number((l + r) / 2) + "%");
+        messageAndOSD(tr("Volume: ") + QString::number((l + r) / 2) + "%");
     }
 }
 void PlayClass::toggleMute()
@@ -1089,7 +1089,7 @@ void PlayClass::slowDownVideo()
     videoSync -= 0.1;
     if (videoSync < 0.1 && videoSync > -0.1)
         videoSync = 0.0;
-    messageAndOSD(tr("Video delay") + ": " + QString::number(videoSync) + "s");
+    messageAndOSD(tr("Video delay: ") + QString::number(videoSync) + "s");
 }
 void PlayClass::speedUpVideo()
 {
@@ -1098,7 +1098,7 @@ void PlayClass::speedUpVideo()
     videoSync += 0.1;
     if (videoSync < 0.1 && videoSync > -0.1)
         videoSync = 0.0;
-    messageAndOSD(tr("Video delay") + ": " + QString::number(videoSync) + "s");
+    messageAndOSD(tr("Video delay: ") + QString::number(videoSync) + "s");
 }
 void PlayClass::setVideoSync()
 {
@@ -1115,7 +1115,7 @@ void PlayClass::setVideoSync()
             if (!qFuzzyCompare(videoSync, vs))
             {
                 videoSync = vs;
-                messageAndOSD(tr("Video delay") + ": " + QString::number(videoSync) + "s");
+                messageAndOSD(tr("Video delay: ") + QString::number(videoSync) + "s");
             }
         }
     );
@@ -1127,7 +1127,7 @@ void PlayClass::slowDownSubs()
     subtitlesSync -= 0.1;
     if (subtitlesSync < 0.1 && subtitlesSync > -0.1)
         subtitlesSync = 0.;
-    messageAndOSD(tr("Subtitles delay") + ": " + QString::number(subtitlesSync) + "s");
+    messageAndOSD(tr("Subtitles delay: ") + QString::number(subtitlesSync) + "s");
 }
 void PlayClass::speedUpSubs()
 {
@@ -1136,7 +1136,7 @@ void PlayClass::speedUpSubs()
     subtitlesSync += 0.1;
     if (subtitlesSync < 0.1 && subtitlesSync > -0.1)
         subtitlesSync = 0.;
-    messageAndOSD(tr("Subtitles delay") + ": " + QString::number(subtitlesSync) + "s");
+    messageAndOSD(tr("Subtitles delay: ") + QString::number(subtitlesSync) + "s");
 }
 void PlayClass::setSubtitlesSync()
 {
@@ -1158,7 +1158,7 @@ void PlayClass::setSubtitlesSync()
             if (!qFuzzyCompare(subtitlesSync, ss))
             {
                 subtitlesSync = ss;
-                messageAndOSD(tr("Subtitles delay") + ": " + QString::number(subtitlesSync) + "s");
+                messageAndOSD(tr("Subtitles delay: ") + QString::number(subtitlesSync) + "s");
             }
     });
 }
@@ -1170,7 +1170,7 @@ void PlayClass::biggerSubs()
             return;
         subtitlesScale += 0.05;
         ass->setFontScale(subtitlesScale);
-        messageAndOSD(tr("Subtitles size") + ": " + QString::number(subtitlesScale));
+        messageAndOSD(tr("Subtitles size: ") + QString::number(subtitlesScale));
         if (vThr)
         {
             vThr->setSubtitlesScale(subtitlesScale);
@@ -1187,7 +1187,7 @@ void PlayClass::smallerSubs()
             return;
         subtitlesScale -= 0.05;
         ass->setFontScale(subtitlesScale);
-        messageAndOSD(tr("Subtitles size") + ": " + QString::number(subtitlesScale));
+        messageAndOSD(tr("Subtitles size: ") + QString::number(subtitlesScale));
         if (vThr)
         {
             vThr->setSubtitlesScale(subtitlesScale);

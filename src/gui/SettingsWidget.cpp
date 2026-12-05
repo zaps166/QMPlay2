@@ -541,13 +541,6 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
         QWidget *playbackSettingsWidget = new QWidget;
         setupPlaybackUi(playbackSettingsWidget);
 
-        m_shortSeekB->setSuffix(" " + m_shortSeekB->suffix());
-        m_longSeekB->setSuffix(" " + m_longSeekB->suffix());
-        m_bufferNetworkB->setSuffix(" " + m_bufferNetworkB->suffix());
-        m_playIfBufferedB->setSuffix(" " + m_playIfBufferedB->suffix());
-        m_bufferLiveB->setSuffix(" " + m_bufferLiveB->suffix());
-        m_replayGainPreamp->setPrefix(m_replayGainPreamp->prefix() + ": ");
-        m_replayGainPreampNoMetadata->setPrefix(m_replayGainPreampNoMetadata->prefix() + ": ");
 
         tabW->addTab(playbackSettingsWidget, tr("Playback settings"));
 
@@ -651,7 +644,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
         {
             QListWidgetItem *tWI = new QListWidgetItem(module->name());
             tWI->setData(Qt::UserRole, QVariant::fromValue((void *)module));
-            QString toolTip = "<html>" + tr("Contains") + ":";
+            QString toolTip = "<html>" + tr("Contains:");
             for (const Module::Info &mod : module->getModulesInfo(true))
             {
                 const QPixmap moduleIcon = Functions::getPixmapFromIcon(mod.icon, QSize(22, 22), this);
@@ -1331,8 +1324,8 @@ void SettingsWidget::setupPlaybackUi(QWidget *PlaybackSettings)
     m_replayGain->setTitle(tr("Use available replay gain"));
     m_replayGainAlbum->setText(tr("Album mode for replay gain"));
     m_replayGainPreventClipping->setText(tr("Prevent clipping"));
-    m_replayGainPreamp->setPrefix(tr("Amplify"));
-    m_replayGainPreampNoMetadata->setPrefix(tr("Amplify (no metadata)"));
+    m_replayGainPreamp->setPrefix(tr("Amplify: "));
+    m_replayGainPreampNoMetadata->setPrefix(tr("Amplify (no metadata): "));
     m_leftMouseTogglePlay->setToolTip(tr("Partially checked means that there is a delay between click and pausing"));
     m_leftMouseTogglePlay->setText(tr("Primary mouse button on video dock toggles playback"));
     m_middleMouseToggleFullscreen->setText(tr("Middle mouse button on video dock toggles fullscreen"));
@@ -1344,17 +1337,17 @@ void SettingsWidget::setupPlaybackUi(QWidget *PlaybackSettings)
     m_keepSubtitlesDelay->setText(tr("Keep subtitles delay"));
     m_syncVtoA->setText(tr("Video to audio sync (frame skipping)"));
     shortSeekL->setText(tr("Short seeking (left and right arrows): "));
-    m_shortSeekB->setSuffix(tr("sec"));
+    m_shortSeekB->setSuffix(tr(" sec"));
     longSeekL->setText(tr("Long seeking (up and down arrows): "));
-    m_longSeekB->setSuffix(tr("sec"));
+    m_longSeekB->setSuffix(tr(" sec"));
     bufferLocalL->setText(tr("Local buffer size (A/V packages count): "));
     bufferNetworkL->setText(tr("Network buffer length: "));
-    m_bufferNetworkB->setSuffix(tr("sec"));
+    m_bufferNetworkB->setSuffix(tr(" sec"));
     backwardBufferNetworkL->setText(tr("Percent of packages for backwards rewinding: "));
     bufferLiveL->setText(tr("Live stream buffer length: "));
-    m_bufferLiveB->setSuffix(tr("sec"));
+    m_bufferLiveB->setSuffix(tr(" sec"));
     playIfBufferedL->setText(tr("Start playback internet stream if it is buffered: "));
-    m_playIfBufferedB->setSuffix(tr("sec"));
+    m_playIfBufferedB->setSuffix(tr(" sec"));
     desiredVideoHeightL->setText(tr("Desired video stream quality: "));
     m_desiredVideoHeightB->setItemText(0, tr("Default"));
     m_desiredVideoHeightB->setItemText(1, tr("SD"));

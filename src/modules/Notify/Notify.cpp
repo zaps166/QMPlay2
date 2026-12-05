@@ -57,7 +57,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     m_timeoutSB->setRange(0.0, 3600.0);
     m_timeoutSB->setSingleStep(0.1);
     m_timeoutSB->setSpecialValueText(tr("Infinite"));
-    m_timeoutSB->setSuffix(" " + tr("sec"));
+    m_timeoutSB->setSuffix(tr(" sec"));
     m_timeoutSB->setValue(sets().getInt("Timeout") / 1000.0);
 
     m_notifyVolumeB = new QCheckBox(tr("Show notification when volume changes"));
@@ -70,7 +70,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     m_notifyPlayStateB->setChecked(sets().getBool("ShowPlayState"));
 
     QFormLayout *generalL = new QFormLayout;
-    generalL->addRow(tr("Notification timeout") + ":", m_timeoutSB);
+    generalL->addRow(tr("Notification timeout:"), m_timeoutSB);
     generalL->addRow(m_notifyVolumeB);
     generalL->addRow(m_notifyTitleB);
     generalL->addRow(m_notifyPlayStateB);
@@ -88,8 +88,8 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     m_customBody->setPlaceholderText("%album%");
 
     QFormLayout *customMsgL = new QFormLayout(m_customMsgG);
-    customMsgL->addRow(tr("Summary") + ":", m_customSummary);
-    customMsgL->addRow(tr("Body") + ":", m_customBody);
+    customMsgL->addRow(tr("Summary:"), m_customSummary);
+    customMsgL->addRow(tr("Body:"), m_customBody);
 
     /**/
 

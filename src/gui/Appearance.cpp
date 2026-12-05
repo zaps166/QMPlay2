@@ -306,8 +306,8 @@ Appearance::Appearance(QWidget *p) :
         connect(button, &ColorButton::colorChanged, this, &Appearance::showReadOnlyWarning);
         m_colorButtons[role] = button;
     });
-    formLayout->addRow(tr("Slider button color") + ":", m_colorSliderButton = new ColorButton);
-    formLayout->addRow(tr("Slider highlight color") + ":", m_colorSliderHighlight = new ColorButton);
+    formLayout->addRow(tr("Slider button color:"), m_colorSliderButton = new ColorButton);
+    formLayout->addRow(tr("Slider highlight color:"), m_colorSliderHighlight = new ColorButton);
     connect(m_colorSliderButton, &ColorButton::colorChanged, this, &Appearance::showReadOnlyWarning);
     connect(m_colorSliderHighlight, &ColorButton::colorChanged, this, &Appearance::showReadOnlyWarning);
     formLayout->setContentsMargins(3, 3, 3, 3);
@@ -323,9 +323,9 @@ Appearance::Appearance(QWidget *p) :
     gradientB = new QGroupBox(tr("Gradient in the video window"));
 
     formLayout = new QFormLayout(gradientB);
-    formLayout->addRow(tr("The color on the top and bottom") + ":", grad1C = new ColorButton);
-    formLayout->addRow(tr("Color in the middle") + ":", grad2C = new ColorButton);
-    formLayout->addRow(tr("Text color") + ":", qmpTxtC = new ColorButton);
+    formLayout->addRow(tr("The color on the top and bottom:"), grad1C = new ColorButton);
+    formLayout->addRow(tr("Color in the middle:"), grad2C = new ColorButton);
+    formLayout->addRow(tr("Text color:"), qmpTxtC = new ColorButton);
 
 
     useWallpaperB = new QGroupBox(tr("Wallpaper in the main window"));
@@ -334,7 +334,7 @@ Appearance::Appearance(QWidget *p) :
     wallpaperW = new WallpaperW;
 
     alphaB = new QDoubleSpinBox;
-    alphaB->setPrefix(tr("Transparency") + ": ");
+    alphaB->setPrefix(tr("Transparency: "));
     alphaB->setRange(0.0, 1.0);
     alphaB->setSingleStep(0.1);
     alphaB->setDecimals(1);
@@ -477,7 +477,7 @@ void Appearance::saveScheme()
 }
 void Appearance::deleteScheme()
 {
-    if (schemesB->currentIndex() > 1 && QMessageBox::question(this, tr("Removing"), tr("Do you want to remove") + ": \"" + schemesB->currentText() + "\"?", QMessageBox::Yes, QMessageBox::No) == QMessageBox::Yes)
+    if (schemesB->currentIndex() > 1 && QMessageBox::question(this, tr("Removing"), tr("Do you want to remove: \"%1\"?").arg(schemesB->currentText()), QMessageBox::Yes, QMessageBox::No) == QMessageBox::Yes)
     {
         QFile::remove(colorsDir + schemesB->currentText() + QMPlay2ColorExtension);
         schemesB->removeItem(schemesB->currentIndex());

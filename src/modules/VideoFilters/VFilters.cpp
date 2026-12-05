@@ -88,8 +88,8 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module)
     m_minFpsSpinBox->setRange(10.0, 100.0);
     m_maxFpsSpinBox->setRange(20.0, 200.0);
 
-    m_minFpsSpinBox->setSuffix(" " + tr("FPS"));
-    m_maxFpsSpinBox->setSuffix(" " + tr("FPS"));
+    m_minFpsSpinBox->setSuffix(tr(" FPS"));
+    m_maxFpsSpinBox->setSuffix(tr(" FPS"));
 
     m_minFpsSpinBox->setToolTip(tr("Minimum video FPS to double the frame rate"));
     m_maxFpsSpinBox->setToolTip(tr("Maximum video FPS to double the frame rate"));

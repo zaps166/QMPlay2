@@ -101,9 +101,9 @@ FFmpeg::FFmpeg() :
     if (m_vaapiDeintMethodB->currentIndex() < 0)
         m_vaapiDeintMethodB->setCurrentIndex(1);
     if (QMPlay2Core.isVulkanRenderer())
-        m_vaapiDeintMethodB->setProperty("text", QString(tr("Deinterlacing method") + " (VA-API, Intel only): "));
+        m_vaapiDeintMethodB->setProperty("text", QString(tr("Deinterlacing method (VA-API, Intel only): ")));
     else
-        m_vaapiDeintMethodB->setProperty("text", QString(tr("Deinterlacing method") + " (VA-API): "));
+        m_vaapiDeintMethodB->setProperty("text", QString(tr("Deinterlacing method (VA-API): ")));
     m_vaapiDeintMethodB->setProperty("module", self);
     QMPlay2Core.addVideoDeintMethod(m_vaapiDeintMethodB);
 #   endif
@@ -336,9 +336,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module, bool vkVideo, bool dx
     demuxerLayout->addRow(nullptr, allowExperimentalB);
 
     QFormLayout *decoderLayout = new QFormLayout(decoderB);
-    decoderLayout->addRow(tr("Number of threads used to decode video") + ": ", threadsB);
-    decoderLayout->addRow(tr("Low resolution decoding (only some codecs)") + ": ", lowresB);
-    decoderLayout->addRow(tr("Method of multithreaded decoding") + ": ", thrTypeB);
+    decoderLayout->addRow(tr("Number of threads used to decode video: "), threadsB);
+    decoderLayout->addRow(tr("Low resolution decoding (only some codecs): "), lowresB);
+    decoderLayout->addRow(tr("Method of multithreaded decoding: "), thrTypeB);
     if (m_teletextPageB)
         decoderLayout->addRow(tr("Teletext page: "), m_teletextPageB);
     if (m_teletextTransparentB)

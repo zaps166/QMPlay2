@@ -42,12 +42,12 @@
         <translation>reprodutor de vídeo e áudio</translation>
     </message>
     <message>
-        <source>Programmer</source>
-        <translation>Programador</translation>
+        <source>Programmer:</source>
+        <translation>Programador:</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Versão</translation>
+        <source>Version:</source>
+        <translation>Versão:</translation>
     </message>
     <message>
         <source>Logs</source>
@@ -104,11 +104,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Channel count</source>
+        <source>Channel count: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Sample rate</source>
+        <source>Sample rate: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -165,32 +165,40 @@
         <translation>Usar cores customizadas</translation>
     </message>
     <message>
-        <source>Text color</source>
-        <translation>Cor do texto</translation>
+        <source>Slider button color:</source>
+        <translation>Cor do botão do slider:</translation>
     </message>
     <message>
-        <source>Slider button color</source>
-        <translation>Cor do botão do slider</translation>
+        <source>Slider highlight color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The color on the top and bottom:</source>
+        <translation>A cor na parte superior e inferior:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>Cor do meio:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Cor do texto:</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Transparência: </translation>
+    </message>
+    <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>Você deseja remover: &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Gradient in the video window</source>
         <translation>Gradiente na janela de vídeo</translation>
     </message>
     <message>
-        <source>The color on the top and bottom</source>
-        <translation>A cor na parte superior e inferior</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>Cor do meio</translation>
-    </message>
-    <message>
         <source>Wallpaper in the main window</source>
         <translation>Papel de parede na janela principal</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Transparência</translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -211,10 +219,6 @@
     <message>
         <source>Removing</source>
         <translation>Removendo</translation>
-    </message>
-    <message>
-        <source>Do you want to remove</source>
-        <translation>Você deseja remover</translation>
     </message>
     <message>
         <source>Loading wallpaper</source>
@@ -239,10 +243,6 @@
     <message>
         <source>Default color scheme</source>
         <translation>Esquema de cores padrão</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -280,8 +280,8 @@
         <translation>Escolha o dispositivo</translation>
     </message>
     <message>
-        <source>Path</source>
-        <translation>Caminho</translation>
+        <source>Path:</source>
+        <translation>Caminho:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -353,10 +353,6 @@
         <translation>Módulo</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>Definir os parâmetros para</translation>
-    </message>
-    <message>
         <source>channels</source>
         <translation>canais</translation>
     </message>
@@ -365,12 +361,16 @@
         <translation>Hz</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>Definir os parâmetros para: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Error during initialization</source>
-        <translation>Erro durante a inicialização</translation>
+        <source>Error during initialization: </source>
+        <translation>Erro durante a inicialização: </translation>
     </message>
 </context>
 <context>
@@ -380,7 +380,7 @@
         <translation>Adaptativo</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
+        <source>Deinterlacing method (CUVID): </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -407,16 +407,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parity (if not detected automatically): </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>software decoding</source>
         <translation>decodificação de software</translation>
-    </message>
-    <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Bottom field first</source>
@@ -435,6 +436,103 @@
         <translation>Buscando</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Não foi possível abrir: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>título:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>formato:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Título:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Endereço:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Caminho do arquivo: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Nome do arquivo: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Bitrate:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Formato:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Programas:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Capítulos:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>codec:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>tamanho:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>proporção da tela:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>FPS:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>bitrate:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>artista:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>canais:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Stream de vídeo:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Stream de áudio:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Arquivos anexados:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translatorcomment>É o status da reprodução (exibido na parte inferior do programa), não um botão para reproduzir, por isso a diferença na tradução com outras strings.</translatorcomment>
         <translation>Reproduzindo</translation>
@@ -442,10 +540,6 @@
     <message>
         <source>Opening</source>
         <translation>Abrindo</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Não foi possível abrir</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -456,88 +550,20 @@
         <translation>Stream</translation>
     </message>
     <message>
-        <source>title</source>
-        <translation>título</translation>
-    </message>
-    <message>
         <source>loaded from file</source>
         <translation>carregado do arquivo</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>formato</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Título</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>Endereço</translation>
-    </message>
-    <message>
-        <source>File path</source>
-        <translation>Caminho do arquivo</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Nome do arquivo</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Bitrate</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Formato</translation>
     </message>
     <message>
         <source>Save cover picture</source>
         <translation>Savar foto de capa</translation>
     </message>
     <message>
-        <source>Programs</source>
-        <translation>Programas</translation>
-    </message>
-    <message>
         <source>Program</source>
         <translation>Programa</translation>
     </message>
     <message>
-        <source>Chapters</source>
-        <translation>Capítulos</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Capítulo</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>codec</translation>
-    </message>
-    <message>
-        <source>size</source>
-        <translation>tamanho</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>proporção da tela</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>bitrate</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>artista</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>mono</source>
@@ -546,26 +572,6 @@
     <message>
         <source>stereo</source>
         <translation>Estéreo</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>canais</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Stream de vídeo</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Stream de áudio</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Arquivos anexados</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -615,8 +621,8 @@
         <translation>Parar download</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Tamanho do arquivo</translation>
+        <source>File size: </source>
+        <translation>Tamanho do arquivo: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -734,8 +740,8 @@
         <translation>Abrir URL ou diretório que contém o arquivo escolhido</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Tamanho do arquivo</translation>
+        <source>File size: </source>
+        <translation>Tamanho do arquivo: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -826,7 +832,11 @@
         <translation>Nenhuma</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Método de desentrelaçamento (VA-API, apenas Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -973,23 +983,23 @@
         <translation>Informação</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Bitrate do áudio</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Bitrate do áudio: %1%2</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Bitrate do vídeo</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Bitrate do vídeo: %1%2</translation>
     </message>
     <message>
-        <source>visible</source>
-        <translation>visível</translation>
+        <source>visible: </source>
+        <translation>visível: </translation>
     </message>
     <message>
-        <source>interlaced</source>
+        <source>Buffer: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Buffer</source>
+        <source>interlaced</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1112,10 +1122,6 @@
         <translation>Selecionar legendas</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Posição apontada</translation>
-    </message>
-    <message>
         <source>Error while saving playlist</source>
         <translation>Erro ao salvar a playlist</translation>
     </message>
@@ -1142,6 +1148,10 @@
     <message>
         <source>Next audio stream</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Posição apontada: </translation>
     </message>
     <message>
         <source>Next subtitles stream</source>
@@ -1212,16 +1222,16 @@
         <translation>Procura automática de dispositivo multi-canal</translation>
     </message>
     <message>
-        <source>sec</source>
-        <translation>seg</translation>
+        <source> sec</source>
+        <translation> seg</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>Latência máxima</translation>
+        <source>Maximum latency: </source>
+        <translation>Latência máxima: </translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Dispositivo de reprodução</translation>
+        <source>Playback device: </source>
+        <translation>Dispositivo de reprodução: </translation>
     </message>
     <message>
         <source>AudioCD</source>
@@ -1233,14 +1243,6 @@
     </message>
     <message>
         <source>Use CD-TEXT</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Feed level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1268,52 +1270,16 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Dynamic range compression</source>
         <translation>Compressão de range dinâmica</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Equalizer</source>
         <translation>Equalizador</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Qualidade do equalizador de som</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Baixa</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>tamanho do filtro</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1328,18 +1294,6 @@
         <translation>Muito alta</translation>
     </message>
     <message>
-        <source>Slider count in sound equalizer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>Frequência mínima</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>Frequência máxima</translation>
-    </message>
-    <message>
         <source>Default settings</source>
         <translation>Restaurar configurações padrões</translation>
     </message>
@@ -1348,8 +1302,8 @@
         <translation>ativado</translation>
     </message>
     <message>
-        <source>Default length</source>
-        <translation>Comprimento padrão</translation>
+        <source>Default length: </source>
+        <translation>Comprimento padrão: </translation>
     </message>
     <message>
         <source>Decoder enabled</source>
@@ -1384,8 +1338,12 @@
         <translation>Exibir legendas do YouTube. Segue o idioma padrão das legendas e do QMPlay2.</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Qualidade preferida</translation>
+        <source>Preferred video codec: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Qualidade preferida: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1472,18 +1430,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Número de threads usado para decodificar o vídeo</translation>
-    </message>
-    <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Decodificação de baixa resolução (somente alguns codecs)</translation>
-    </message>
-    <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Método de decodificação multithreaded</translation>
-    </message>
-    <message>
         <source>Associate files with QMPlay2</source>
         <translation>Associar arquivos com o QMPlay2</translation>
     </message>
@@ -1516,23 +1462,23 @@
         <translation>Som PCM sem compressão</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Extensões dos arquivos (separadas por ponto e vírgula)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Formato</translation>
     </message>
     <message>
-        <source>Channel count</source>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Extensões dos arquivos (separadas por ponto e vírgula): </translation>
+    </message>
+    <message>
+        <source>Channel count: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Sample rate</source>
+        <source>Sample rate: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Offset</source>
+        <source>Offset: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1564,20 +1510,20 @@
         <translation>Exibir notificação quando o estado da reprodução alterar</translation>
     </message>
     <message>
-        <source>Notification timeout</source>
-        <translation>Tempo limite da notificação</translation>
+        <source>Notification timeout:</source>
+        <translation>Tempo limite da notificação:</translation>
+    </message>
+    <message>
+        <source>Summary:</source>
+        <translation>Resumo:</translation>
+    </message>
+    <message>
+        <source>Body:</source>
+        <translation>Corpo:</translation>
     </message>
     <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Utilizar uma mensagem customizada para notificações de alterações na mídia</translation>
-    </message>
-    <message>
-        <source>Summary</source>
-        <translation>Resumo</translation>
-    </message>
-    <message>
-        <source>Body</source>
-        <translation>Corpo</translation>
     </message>
     <message>
         <source>M3U support</source>
@@ -1688,39 +1634,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>Duração máxima de uma legenda sem um comprimento específicado</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>ms</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Tempo de atualização</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Comprimeto do som exibido</translation>
-    </message>
-    <message>
-        <source>FFT spectrum size</source>
-        <translation>Tamanho do spectro FFT</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>Duração máxima de uma legenda sem um comprimento específicado: </translation>
     </message>
     <message>
         <source>Use shared memory</source>
         <translation>Utilizar memória compartilhada</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preferred video codec</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Delay</source>
+        <source>XVideo outputs: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1728,8 +1650,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
+        <source> FPS</source>
+        <translation> FPS</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1756,6 +1678,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1768,6 +1694,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Tempo de atualização: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Comprimeto do som exibido: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>Tamanho do spectro FFT: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1778,6 +1716,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Número de threads usado para decodificar o vídeo: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Decodificação de baixa resolução (somente alguns codecs): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Método de decodificação multithreaded: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1808,7 +1758,67 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Qualidade do equalizador de som: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>tamanho do filtro: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>Frequência mínima: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>Frequência máxima: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delay: </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2060,16 +2070,20 @@
 <context>
     <name>PlayClass</name>
     <message>
-        <source>Loaded subtitles</source>
-        <translation>Carregar legendas</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Velocidade de reprodução</translation>
     </message>
     <message>
         <source>No image rotation</source>
         <translation>Desabilitar rotação de imagem</translation>
+    </message>
+    <message>
+        <source>Loaded subtitles: </source>
+        <translation>Carregar legendas: </translation>
+    </message>
+    <message>
+        <source>Play speed: %1x</source>
+        <translation>Velocidade de reprodução: %1x</translation>
     </message>
     <message>
         <source>Horizontal flip</source>
@@ -2116,16 +2130,20 @@
         <translation>Definir velocidade de reprodução</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>Proporção da tela</translation>
+        <source>Volume: </source>
+        <translation>Volume: </translation>
     </message>
     <message>
-        <source>Volume</source>
-        <translation>Volume</translation>
+        <source>Subtitles size: </source>
+        <translation>Tamanho das legendas: </translation>
     </message>
     <message>
         <source>Muted sound</source>
         <translation>Som mutado</translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Atraso do vídeo: </translation>
     </message>
     <message>
         <source>Video delay</source>
@@ -2136,16 +2154,16 @@
         <translation>Definir atraso do vídeo (seg)</translation>
     </message>
     <message>
+        <source>Subtitles delay: </source>
+        <translation>Atraso das legendas: </translation>
+    </message>
+    <message>
         <source>Subtitles delay</source>
         <translation>Atraso das legendas</translation>
     </message>
     <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>Definir atraso dsa legendas (seg)</translation>
-    </message>
-    <message>
-        <source>Subtitles size</source>
-        <translation>Tamanho das legendas</translation>
     </message>
     <message>
         <source>Audio off</source>
@@ -2202,6 +2220,10 @@
     <message>
         <source>Zoom: %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>Proporção da tela: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2540,8 +2562,8 @@
         <translation>A playlist está sendo carregada agora...</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Itens visíveis</translation>
+        <source>Visible entries: </source>
+        <translation>Itens visíveis: </translation>
     </message>
     <message>
         <source>Failed to delete one or more selected entries.</source>
@@ -2902,10 +2924,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Módulos</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>Contém</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Legendas</translation>
     </message>
@@ -3038,12 +3056,28 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Sempre exibir somente o nome dos arquivos na playlist</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Amplificar: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> seg</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Lembrar modo de repetição</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Utilizar servidor proxy</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>Contém:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3158,14 +3192,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Amplificar</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation></translation>
     </message>
@@ -3208,10 +3234,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Avanço/recuo curto (setas esqueda e direita): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>seg</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3649,32 +3671,32 @@ Partially checked only if the content has less channels than the specified value
         <translation>Savar foto de capa</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Título</translation>
+        <source>Title: </source>
+        <translation>Título: </translation>
     </message>
     <message>
-        <source>Artist</source>
-        <translation>Artista</translation>
+        <source>Artist: </source>
+        <translation>Artista: </translation>
     </message>
     <message>
-        <source>Album</source>
-        <translation>Álbum</translation>
+        <source>Album: </source>
+        <translation>Álbum: </translation>
     </message>
     <message>
-        <source>Comment</source>
-        <translation>Comentário</translation>
+        <source>Comment: </source>
+        <translation>Comentário: </translation>
     </message>
     <message>
-        <source>Genre</source>
-        <translation>Gênero</translation>
+        <source>Genre: </source>
+        <translation>Gênero: </translation>
     </message>
     <message>
-        <source>Year</source>
-        <translation>Ano</translation>
+        <source>Year: </source>
+        <translation>Ano: </translation>
     </message>
     <message>
-        <source>Track</source>
-        <translation>Faixa</translation>
+        <source>Track: </source>
+        <translation>Faixa: </translation>
     </message>
     <message>
         <source>Loading cover picture</source>
@@ -3694,6 +3716,12 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3802,6 +3830,11 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Sharpness</source>
         <translation>Nitidez</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

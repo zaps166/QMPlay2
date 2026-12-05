@@ -38,6 +38,14 @@
         <translation>Про QMPlay2</translation>
     </message>
     <message>
+        <source>Programmer:</source>
+        <translation>Розробник:</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>Версія:</translation>
+    </message>
+    <message>
         <source>Logs</source>
         <translation>Журнал</translation>
     </message>
@@ -58,16 +66,8 @@
         <translation>Журнал змін</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Версія</translation>
-    </message>
-    <message>
         <source>video and audio player</source>
         <translation>аудіо- та відеопрогравач</translation>
-    </message>
-    <message>
-        <source>Programmer</source>
-        <translation>Розробник</translation>
     </message>
     <message>
         <source>Contributors</source>
@@ -104,12 +104,12 @@
         <translation>Тональний генератор</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Кількість каналів</translation>
+        <source>Channel count: </source>
+        <translation>Кількість каналів: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Частота дискретизації</translation>
+        <source>Sample rate: </source>
+        <translation>Частота дискретизації: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -161,12 +161,36 @@
         <translation>Використовувати власні кольори</translation>
     </message>
     <message>
+        <source>Slider button color:</source>
+        <translation>Колір кнопки повзунка:</translation>
+    </message>
+    <message>
+        <source>Slider highlight color:</source>
+        <translation>Колір заливки повзунка:</translation>
+    </message>
+    <message>
         <source>Gradient in the video window</source>
         <translation>Градієнт у вікні відео</translation>
     </message>
     <message>
+        <source>The color on the top and bottom:</source>
+        <translation>Колір зверху і знизу:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>Колір в середині:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Колір тексту:</translation>
+    </message>
+    <message>
         <source>Wallpaper in the main window</source>
         <translation>Шпалери в головному вікні</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Прозорість: </translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -189,10 +213,6 @@
         <translation>Видалення</translation>
     </message>
     <message>
-        <source>Do you want to remove</source>
-        <translation>Дійсно видалити</translation>
-    </message>
-    <message>
         <source>Loading wallpaper</source>
         <translation>Завантаження шпалер</translation>
     </message>
@@ -209,28 +229,12 @@
         <translation>Створити</translation>
     </message>
     <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>Дійсно видалити: &quot;%1&quot;?</translation>
+    </message>
+    <message>
         <source>Default color scheme</source>
         <translation>Колірна схема за замовчуванням</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Прозорість</translation>
-    </message>
-    <message>
-        <source>Text color</source>
-        <translation>Колір тексту</translation>
-    </message>
-    <message>
-        <source>Slider button color</source>
-        <translation>Колір кнопки повзунка</translation>
-    </message>
-    <message>
-        <source>The color on the top and bottom</source>
-        <translation>Колір зверху і знизу</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>Колір в середині</translation>
     </message>
     <message>
         <source>Volatile settings</source>
@@ -239,10 +243,6 @@
     <message>
         <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
         <translation>недоступний для запису, параметри будуть втрачені після перезавантаження. Створіть нову колірну схему!</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation>Колір заливки повзунка</translation>
     </message>
 </context>
 <context>
@@ -271,12 +271,12 @@
 <context>
     <name>AudioCD</name>
     <message>
-        <source>Path</source>
-        <translation>Шлях</translation>
-    </message>
-    <message>
         <source>AudioCD</source>
         <translation>Аудіодиск</translation>
+    </message>
+    <message>
+        <source>Path:</source>
+        <translation>Шлях:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -348,10 +348,6 @@
 <context>
     <name>AudioThr</name>
     <message>
-        <source>Error during initialization</source>
-        <translation>Помилка при ініціалізації</translation>
-    </message>
-    <message>
         <source>Module</source>
         <translation>Модуль</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>Гц</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>встановити параметри для: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>потрібна зміна одного з примусових параметрів, звук вимкнено...</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>встановити параметри для</translation>
+        <source>Error during initialization: </source>
+        <translation>Помилка при ініціалізації: </translation>
     </message>
 </context>
 <context>
@@ -379,8 +379,8 @@
         <translation>Адаптивний</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Метод усунення черезрядковості</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>Метод усунення черезрядковості (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -402,12 +402,13 @@
         <translation>Автоматичне визначення парності</translation>
     </message>
     <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>Парність (якщо не визначається автоматично)</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>Метод усунення черезрядковості (%1): </translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Метод усунення черезрядковості</translation>
+        <source>Parity (if not detected automatically): </source>
+        <translation>Парність (якщо не визначається автоматично): </translation>
     </message>
     <message>
         <source>software decoding</source>
@@ -433,6 +434,103 @@
         <translation>Відкриття</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Неможливо відкрити: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>назва:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>формат:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Назва:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Адреса:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Шлях до файлу: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Файл: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Бітрейт:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Формат:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Програми:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Розділи:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>кодек:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>розмір:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>співвідношення сторін:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>частота кадрів:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>бітрейт:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>виконавець:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>частота дискретизації:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>канали:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Відеопотоки:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Аудіопотоки:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>Потоки субтитрів:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Прикріплені файли:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Відтворення</translation>
     </message>
@@ -445,96 +543,16 @@
         <translation>Пауза</translation>
     </message>
     <message>
-        <source>Address</source>
-        <translation>Адреса</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Бітрейт</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Формат</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Розділ</translation>
-    </message>
-    <message>
-        <source>title</source>
-        <translation>назва</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>кодек</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>співвідношення сторін</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>частота кадрів</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>частота дискретизації</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>формат</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Назва</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>виконавець</translation>
     </message>
     <message>
         <source>loaded from file</source>
         <translation>завантажені з файлу</translation>
     </message>
     <message>
-        <source>File path</source>
-        <translation>Шлях до файлу</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Файл</translation>
-    </message>
-    <message>
         <source>Stream</source>
         <translation>Потік</translation>
-    </message>
-    <message>
-        <source>Chapters</source>
-        <translation>Розділи</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Відеопотоки</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Аудіопотоки</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>Потоки субтитрів</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Прикріплені файли</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>бітрейт</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>канали</translation>
     </message>
     <message>
         <source>mono</source>
@@ -545,20 +563,8 @@
         <translation>стерео</translation>
     </message>
     <message>
-        <source>size</source>
-        <translation>розмір</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Неможливо відкрити</translation>
-    </message>
-    <message>
         <source>Save cover picture</source>
         <translation>Зберегти обкладинку</translation>
-    </message>
-    <message>
-        <source>Programs</source>
-        <translation>Програми</translation>
     </message>
     <message>
         <source>Program</source>
@@ -584,16 +590,16 @@
         <translation>Зупинка завантаження</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Розмір файлу</translation>
-    </message>
-    <message>
         <source>Download again</source>
         <translation>Завантажити знову</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>Відтворення</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Розмір файлу: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -719,10 +725,6 @@
         <translation>Некоректний шлях</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Розмір файлу</translation>
-    </message>
-    <message>
         <source>Error while writing tags, please check if you have permission to modify the file!</source>
         <translation>Помилка запису тегів, переконайтеся що у вас є права на зміну файлу!</translation>
     </message>
@@ -741,6 +743,10 @@
     <message>
         <source>Browse for a file that contains more than one track</source>
         <translation>Огляд файлу, що містить більш ніж одну доріжку</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Розмір файлу: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>Немає</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Метод усунення черезрядковості</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Метод усунення черезрядковості (VA-API, лише Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>Метод усунення черезрядковості (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -970,24 +980,24 @@
         <translation>Відомості</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Бітрейт відео</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Бітрейт аудіо: %1%2</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Бітрейт аудіо</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Бітрейт відео: %1%2</translation>
     </message>
     <message>
-        <source>Buffer</source>
-        <translation>Буфер</translation>
+        <source>visible: </source>
+        <translation>видимий: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>Буфер: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>черезрядковий</translation>
-    </message>
-    <message>
-        <source>visible</source>
-        <translation>видимий</translation>
     </message>
 </context>
 <context>
@@ -1064,10 +1074,6 @@
         <translation>Вибрати каталог</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Зазначена позиція</translation>
-    </message>
-    <message>
         <source>&amp;Hide</source>
         <translation>&amp;Приховати</translation>
     </message>
@@ -1098,6 +1104,10 @@
     <message>
         <source>Save playlist</source>
         <translation>Зберегти список</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Зазначена позиція: </translation>
     </message>
     <message>
         <source>Are you sure you want to quit?</source>
@@ -1204,6 +1214,10 @@
         <translation>увімкнено</translation>
     </message>
     <message>
+        <source>Default length: </source>
+        <translation>Тривалість за замовчуванням: </translation>
+    </message>
+    <message>
         <source>M3U support</source>
         <translation>Підтримка формату M3U</translation>
     </message>
@@ -1220,20 +1234,32 @@
         <translation>Використовувати зазначену частоту кадрів в субтитрах MicroDVD (якщо є)</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>Максимальна тривалість субтитрів без зазначеної довжини</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>Максимальна тривалість субтитрів без зазначеної довжини: </translation>
     </message>
     <message>
         <source>Enabled</source>
         <translation>Увімкнено</translation>
     </message>
     <message>
+        <source> sec</source>
+        <translation> сек</translation>
+    </message>
+    <message>
+        <source>Maximum latency: </source>
+        <translation>Максимальна затримка: </translation>
+    </message>
+    <message>
+        <source>Playback device: </source>
+        <translation>Пристрій відтворення: </translation>
+    </message>
+    <message>
         <source>Use shared memory</source>
         <translation>Використовувати розділювану пам&apos;ять</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>Виведення XVideo</translation>
+        <source>XVideo outputs: </source>
+        <translation>Виведення XVideo: </translation>
     </message>
     <message>
         <source>OpenMPT enabled</source>
@@ -1316,10 +1342,6 @@
         <translation>Автоматичний пошук багатоканального пристрою</translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Пристрій відтворення</translation>
-    </message>
-    <message>
         <source>Autodetect</source>
         <translation>Автовиявлення</translation>
     </message>
@@ -1336,10 +1358,6 @@
         <translation>Зменшення 16x</translation>
     </message>
     <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Метод багатопотокового декодування</translation>
-    </message>
-    <message>
         <source>Frames</source>
         <translation>Кадри</translation>
     </message>
@@ -1348,36 +1366,12 @@
         <translation>Фрагменти</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>Максимальна затримка</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Час оновлення</translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>сек</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>мс</translation>
-    </message>
-    <message>
         <source>Voice removal</source>
         <translation>Видалення голосу</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Якість звуку еквалайзера</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Низька</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>розмір</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1396,24 +1390,24 @@
         <translation>Нестиснутий звук PCM</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Розширення файлів (крапкою з комою)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Формат</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Кількість каналів</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Розширення файлів (крапкою з комою): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Частота дискретизації</translation>
+        <source>Channel count: </source>
+        <translation>Кількість каналів: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>Зсув</translation>
+        <source>Sample rate: </source>
+        <translation>Частота дискретизації: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>Зсув: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1448,14 +1442,6 @@
         <translation>Відтворити в QMPlay2</translation>
     </message>
     <message>
-        <source>FFT spectrum size</source>
-        <translation>Розмір спектра FFT</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Виводити на екран тривалість звуку</translation>
-    </message>
-    <message>
         <source>Set as default AudioCD player</source>
         <translation>Встановити як програвач аудіодисків за замовчуванням</translation>
     </message>
@@ -1468,16 +1454,8 @@
         <translation>Примусово пропускати кадри</translation>
     </message>
     <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Декодування низької роздатності (лише деякі кодеки)</translation>
-    </message>
-    <message>
         <source>Hurry up</source>
         <translation>Швидше</translation>
-    </message>
-    <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Число потоків для декодування відео</translation>
     </message>
     <message>
         <source>Demuxer</source>
@@ -1498,6 +1476,14 @@
     <message>
         <source>Reverse the right channel phase</source>
         <translation>Реверс фази в правому каналі</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>Бажаний відеокодек: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Бажана якість: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1544,40 +1530,12 @@
         <translation>Відлуння</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>Затримка відлуння</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation>Гучність відлуння</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>Повторення відлуння</translation>
-    </message>
-    <message>
         <source>Echo surround</source>
         <translation>Відлуння звуку оточення</translation>
     </message>
     <message>
         <source>Use the program via MPRIS2 interface</source>
         <translation>Використання програми через інтерфейс MPRIS2</translation>
-    </message>
-    <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>Кількість повзунків в еквалайзері звуку</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>Мінімальна частота</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>Максимальна частота</translation>
-    </message>
-    <message>
-        <source>Default length</source>
-        <translation>Тривалість за замовчуванням</translation>
     </message>
     <message>
         <source>Display available subtitles</source>
@@ -1612,48 +1570,24 @@
         <translation>Показувати сповіщення при зміні статусу відтворення</translation>
     </message>
     <message>
+        <source>Notification timeout:</source>
+        <translation>Час відображення сповіщень:</translation>
+    </message>
+    <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Власне повідомлення для сповіщення при зміні носія</translation>
     </message>
     <message>
-        <source>Summary</source>
-        <translation>Опис</translation>
+        <source>Summary:</source>
+        <translation>Опис:</translation>
     </message>
     <message>
-        <source>Body</source>
-        <translation>Зміст</translation>
-    </message>
-    <message>
-        <source>Notification timeout</source>
-        <translation>Час відображення сповіщень</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>Обмеження піків</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>Час повернення</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>Коефіцієнт швидкого стиснення</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>Загальний коефіцієнт стиснення</translation>
+        <source>Body:</source>
+        <translation>Зміст:</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
         <translation>Стиснення динамічного діапазону</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>Гранична частота</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>Рівень подачі</translation>
     </message>
     <message>
         <source>Equalizer</source>
@@ -1696,10 +1630,6 @@
         <translation>Показувати ім&apos;я користувача в результатах пошуку</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Бажана якість</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translation>Декодувати без копіювання для чіпів Intel (експериментально)</translation>
     </message>
@@ -1712,20 +1642,12 @@
         <translation>Монопольний режим</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>Бажаний відеокодек</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>Затримка</translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation>Лише при повноекранному режимі</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>частота кадрів</translation>
+        <source> FPS</source>
+        <translation> частота кадрів</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1752,6 +1674,10 @@
         <translation>Намагатися автоматично відновити підключення до мережі</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> мс</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 кГц</translation>
     </message>
@@ -1764,6 +1690,18 @@
         <translation>Лінійна шкала гучності для спектра ШПФ</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Час оновлення: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Виводити на екран тривалість звуку: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>Розмір спектра FFT: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>Обмеження частоти для спектра ШПФ</translation>
     </message>
@@ -1774,6 +1712,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>Корисно для ввімкнення субтитрів HLS</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Число потоків для декодування відео: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Декодування низької роздатності (лише деякі кодеки): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Метод багатопотокового декодування: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1804,8 +1754,68 @@
         <translation>Аудіофільтри FFmpeg, наприклад: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>Гранична частота: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>Рівень подачі: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>Затримка відлуння: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>Гучність відлуння: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>Повторення відлуння: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>Обмеження піків: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>Час повернення: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>Коефіцієнт швидкого стиснення: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>Загальний коефіцієнт стиснення: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Якість звуку еквалайзера: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>розмір: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>Кількість повзунків в еквалайзері звуку: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>Мінімальна частота: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>Максимальна частота: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>У QMPlay2 підтримуються не всі аудіофільтри. Щоб використовувати деякі фільтри, як-от &apos;%4&apos;, потрібно увімкнути &quot;примусову конверсію каналів&quot; і &quot;задіяти конверсію каналів перед фільтрами&quot; в налаштуваннях відтворення. Зверніться до %1документації FFmpeg%2.%3Доступні аудіофільтри:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>Затримка: </translation>
     </message>
 </context>
 <context>
@@ -2060,16 +2070,8 @@
         <translation>Зупинено</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>Співвідношення сторін</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Швидкість відтворення</translation>
-    </message>
-    <message>
-        <source>Volume</source>
-        <translation>Гучність</translation>
     </message>
     <message>
         <source>Muted sound</source>
@@ -2084,16 +2086,8 @@
         <translation>Затримка субтитрів</translation>
     </message>
     <message>
-        <source>Subtitles size</source>
-        <translation>Розмір субтитрів</translation>
-    </message>
-    <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>Встановити затримку субтитрів (сек.)</translation>
-    </message>
-    <message>
-        <source>Loaded subtitles</source>
-        <translation>Завантажені субтитри</translation>
     </message>
     <message>
         <source>Subtitles off</source>
@@ -2148,6 +2142,22 @@
         <translation>Обертати на 90°</translation>
     </message>
     <message>
+        <source>Volume: </source>
+        <translation>Гучність: </translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Затримка відео: </translation>
+    </message>
+    <message>
+        <source>Subtitles delay: </source>
+        <translation>Затримка субтитрів: </translation>
+    </message>
+    <message>
+        <source>Subtitles size: </source>
+        <translation>Розмір субтитрів: </translation>
+    </message>
+    <message>
         <source>Rotation is not supported by this video output module</source>
         <translation>Обертання не підтримується цим модулем виведення відео</translation>
     </message>
@@ -2188,6 +2198,10 @@
         <translation>Запис зупинено</translation>
     </message>
     <message>
+        <source>Loaded subtitles: </source>
+        <translation>Завантажені субтитри: </translation>
+    </message>
+    <message>
         <source>Integer scaling: enabled</source>
         <translation>Цілочисельне масштабування: увімкнено</translation>
     </message>
@@ -2196,8 +2210,16 @@
         <translation>Цілочисельне масштабування: вимкнено</translation>
     </message>
     <message>
+        <source>Play speed: %1x</source>
+        <translation>Швидкість відтворення: %1x</translation>
+    </message>
+    <message>
         <source>Zoom: %1</source>
         <translation>Масштабування: %1</translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>Співвідношення сторін: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2524,8 +2546,8 @@
         <translation>Список завантажується...</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Видимі елементи</translation>
+        <source>Visible entries: </source>
+        <translation>Видимі елементи: </translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list?</source>
@@ -2862,10 +2884,6 @@ QMPlay2 не масштабуватиме іконки!</translation>
         <translation>Модулі</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>Зміст</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Субтитри</translation>
     </message>
@@ -3084,12 +3102,28 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Завжди відображати тільки імена файлів в списку відтворення</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Посилення: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>Посилення (без метаданих): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> сек</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Пам&apos;ятати режим повтору</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Використовувати проксі-сервер</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>Зміст:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3204,14 +3238,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>Приглушувати шипіння/тріск</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Посилення</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>Посилення (без метаданих)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>Частково позначене означає, що є затримка між натисканням та паузою</translation>
     </message>
@@ -3254,10 +3280,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Короткий пошук (ліві і праві стрілки): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>сек</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3631,36 +3653,8 @@ Partially checked only if the content has less channels than the specified value
         <translation>Додати теги</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Назва</translation>
-    </message>
-    <message>
-        <source>Artist</source>
-        <translation>Виконавець</translation>
-    </message>
-    <message>
-        <source>Album</source>
-        <translation>Альбом</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation>Коментар</translation>
-    </message>
-    <message>
-        <source>Genre</source>
-        <translation>Жанр</translation>
-    </message>
-    <message>
-        <source>Year</source>
-        <translation>Рік</translation>
-    </message>
-    <message>
         <source>None</source>
         <translation>Немає</translation>
-    </message>
-    <message>
-        <source>Track</source>
-        <translation>Доріжка</translation>
     </message>
     <message>
         <source>Cover</source>
@@ -3673,6 +3667,34 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Save cover picture</source>
         <translation>Зберегти обкладинку</translation>
+    </message>
+    <message>
+        <source>Title: </source>
+        <translation>Назва: </translation>
+    </message>
+    <message>
+        <source>Artist: </source>
+        <translation>Виконавець: </translation>
+    </message>
+    <message>
+        <source>Album: </source>
+        <translation>Альбом: </translation>
+    </message>
+    <message>
+        <source>Comment: </source>
+        <translation>Коментар: </translation>
+    </message>
+    <message>
+        <source>Genre: </source>
+        <translation>Жанр: </translation>
+    </message>
+    <message>
+        <source>Year: </source>
+        <translation>Рік: </translation>
+    </message>
+    <message>
+        <source>Track: </source>
+        <translation>Доріжка: </translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -3692,6 +3714,13 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Hz</source>
         <translation>Гц</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>Тональний генератор (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3804,6 +3833,11 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Sharpness</source>
         <translation>Чіткість</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

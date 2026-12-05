@@ -45,12 +45,12 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     delayB = new QDoubleSpinBox;
     delayB->setRange(0.01, 1.0);
     delayB->setSingleStep(0.01);
-    delayB->setSuffix(" " + tr("sec"));
+    delayB->setSuffix(tr(" sec"));
     delayB->setValue(sets().getDouble("Delay"));
 
     QFormLayout *layout = new QFormLayout(this);
     layout->addRow(enabledB);
-    layout->addRow(tr("Maximum latency") + ": ", delayB);
+    layout->addRow(tr("Maximum latency: "), delayB);
 }
 
 bool ModuleSettingsWidget::saveSettings()

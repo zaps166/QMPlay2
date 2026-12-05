@@ -52,7 +52,8 @@ QString ToneGenerator::title() const
     for (quint32 hz : freqs)
         t += "   - " + QString::number(hz) + tr("Hz") + "\n";
     t.chop(1);
-    return tr("Tone generator") + " (" + QString::number(srate) + tr("Hz") + "):\n" + t;
+    //: %1 is the sample rate, %2 is the translated "Hz" unit
+    return tr("Tone generator (%1%2):\n").arg(srate).arg(tr("Hz")) + t;
 }
 double ToneGenerator::length() const
 {

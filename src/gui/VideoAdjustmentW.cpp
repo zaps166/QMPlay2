@@ -42,7 +42,8 @@ VideoAdjustmentW::VideoAdjustmentW()
 
     for (int i = 0; i < CONTROLS_COUNT; ++i)
     {
-        QLabel *titleL = new QLabel(tr(g_controlsNames[i]) + ": ");
+        //: %1 is a translated control name (e.g. "Brightness", "Contrast")
+        QLabel *titleL = new QLabel(tr("%1: ").arg(tr(g_controlsNames[i])));
         titleL->setAlignment(Qt::AlignRight);
 
         QLabel *valueL = new QLabel("0");

@@ -60,7 +60,7 @@ void AudioCD::add()
         QDialog chooseCD(parent);
         chooseCD.setWindowIcon(m_icon);
         chooseCD.setWindowTitle(tr("Choose the drive"));
-        QLabel drvL(tr("Path") + ":");
+        QLabel drvL(tr("Path:"));
         drvL.setSizePolicy(QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred));
         QComboBox drvB;
         QLineEdit drvE;

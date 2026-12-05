@@ -56,13 +56,13 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     mEB = new QCheckBox(tr("Use the specified FPS in MicroDVD subtitles (if exists)"));
     mEB->setChecked(sets().getBool("Use_mDVD_FPS"));
 
-    QLabel *maxLenL = new QLabel(tr("The maximum duration of subtitles without a specified length") + ": ");
+    QLabel *maxLenL = new QLabel(tr("The maximum duration of subtitles without a specified length: "));
 
     maxLenB = new QDoubleSpinBox;
     maxLenB->setRange(0.5, 9.5);
     maxLenB->setDecimals(1);
     maxLenB->setSingleStep(0.1);
-    maxLenB->setSuffix(" " + tr("sec"));
+    maxLenB->setSuffix(tr(" sec"));
     maxLenB->setValue(sets().getDouble("Sub_max_s"));
 
     QGridLayout *layout = new QGridLayout(this);

@@ -51,13 +51,13 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     {
         refTimeB = new QSpinBox;
         refTimeB->setRange(1, 500);
-        refTimeB->setSuffix(" " + tr("ms"));
+        refTimeB->setSuffix(tr(" ms"));
         refTimeB->setValue(sets().getInt("RefreshTime"));
     }
 
     sndLenB = new QSpinBox;
     sndLenB->setRange(1, 500);
-    sndLenB->setSuffix(" " + tr("ms"));
+    sndLenB->setSuffix(tr(" ms"));
     sndLenB->setValue(sets().getInt("SimpleVis/SoundLength"));
 
     fftSizeB = new QSpinBox;
@@ -101,9 +101,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 
     QFormLayout *layout = new QFormLayout(this);
     if (refTimeB)
-        layout->addRow(tr("Refresh time") + ": ", refTimeB);
-    layout->addRow(tr("Displayed sound length") + ": ", sndLenB);
-    layout->addRow(tr("FFT spectrum size") + ": ", fftSizeB);
+        layout->addRow(tr("Refresh time: "), refTimeB);
+    layout->addRow(tr("Displayed sound length: "), sndLenB);
+    layout->addRow(tr("FFT spectrum size: "), fftSizeB);
     layout->addRow(tr("Limit frequency in FFT spectrum"), m_fftLimitFreqB);
     layout->addRow(m_fftLinearScaleB);
 

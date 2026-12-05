@@ -159,7 +159,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     bs2bFcutB = new QSpinBox;
     bs2bFcutB->setRange(BS2B_MINFCUT, BS2B_MAXFCUT);
     bs2bFcutB->setValue(sets().getInt("BS2B/Fcut"));
-    bs2bFcutB->setPrefix(tr("Cut frequency") + ": ");
+    bs2bFcutB->setPrefix(tr("Cut frequency: "));
     bs2bFcutB->setSuffix(" Hz");
     connect(bs2bFcutB, qOverload<int>(&QSpinBox::valueChanged), this, &ModuleSettingsWidget::bs2b);
 
@@ -168,7 +168,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     bs2bFeedB->setValue(sets().getDouble("BS2B/Feed"));
     bs2bFeedB->setSingleStep(0.1);
     bs2bFeedB->setDecimals(1);
-    bs2bFeedB->setPrefix(tr("Feed level") + ": ");
+    bs2bFeedB->setPrefix(tr("Feed level: "));
     bs2bFeedB->setSuffix(" dB");
     connect(bs2bFeedB, qOverload<double>(&QDoubleSpinBox::valueChanged), this, &ModuleSettingsWidget::bs2b);
 
@@ -226,9 +226,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 
     QFormLayout *echoBLayout = new QFormLayout(echoB);
     echoBLayout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
-    echoBLayout->addRow(tr("Echo delay") + ": ", echoDelayS);
-    echoBLayout->addRow(tr("Echo volume") + ": ", echoVolumeS);
-    echoBLayout->addRow(tr("Echo repeat") + ": ", echoFeedbackS);
+    echoBLayout->addRow(tr("Echo delay: "), echoDelayS);
+    echoBLayout->addRow(tr("Echo volume: "), echoVolumeS);
+    echoBLayout->addRow(tr("Echo repeat: "), echoFeedbackS);
     echoBLayout->addRow(echoSurroundB);
 
     compressorB = new QGroupBox(tr("Dynamic range compression"));
@@ -258,43 +258,43 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 
     QFormLayout *compressorBLayout = new QFormLayout(compressorB);
     compressorBLayout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
-    compressorBLayout->addRow(tr("Peak limit") + ": ", compressorPeakS); //[%]
-    compressorBLayout->addRow(tr("Release time") + ": ", compressorReleaseTimeS); //[s]
-    compressorBLayout->addRow(tr("Fast compression ratio") + ": ", compressorFastRatioS);
-    compressorBLayout->addRow(tr("Overall compression ratio") + ": ", compressorRatioS);
+    compressorBLayout->addRow(tr("Peak limit: "), compressorPeakS); //[%]
+    compressorBLayout->addRow(tr("Release time: "), compressorReleaseTimeS); //[s]
+    compressorBLayout->addRow(tr("Fast compression ratio: "), compressorFastRatioS);
+    compressorBLayout->addRow(tr("Overall compression ratio: "), compressorRatioS);
 
     QGroupBox *eqGroupB = new QGroupBox(tr("Equalizer"));
 
-    QLabel *eqQualityL = new QLabel(tr("Sound equalizer quality") + ": ");
+    QLabel *eqQualityL = new QLabel(tr("Sound equalizer quality: "));
 
     eqQualityB = new QComboBox;
     eqQualityB->addItems({
-        tr("Low") + ", " + tr("filter size") + ": 256",
-        tr("Low") + ", " + tr("filter size") + ": 512",
-        tr("Medium") + ", " + tr("filter size") + ": 1024",
-        tr("Medium") + ", " + tr("filter size") + ": 2048",
-        tr("High") + ", " + tr("filter size") + ": 4096",
-        tr("Very high") + ", " + tr("filter size") + ": 8192",
-        tr("Very high") + ", " + tr("filter size") + ": 16384",
-        tr("Very high") + ", " + tr("filter size") + ": 32768",
-        tr("Very high") + ", " + tr("filter size") + ": 65536"
+        tr("Low") + ", " + tr("filter size: %1").arg(256),
+        tr("Low") + ", " + tr("filter size: %1").arg(512),
+        tr("Medium") + ", " + tr("filter size: %1").arg(1024),
+        tr("Medium") + ", " + tr("filter size: %1").arg(2048),
+        tr("High") + ", " + tr("filter size: %1").arg(4096),
+        tr("Very high") + ", " + tr("filter size: %1").arg(8192),
+        tr("Very high") + ", " + tr("filter size: %1").arg(16384),
+        tr("Very high") + ", " + tr("filter size: %1").arg(32768),
+        tr("Very high") + ", " + tr("filter size: %1").arg(65536)
     });
     eqQualityB->setCurrentIndex(sets().getInt("Equalizer/nbits") - 8);
 
-    QLabel *eqSlidersL = new QLabel(tr("Slider count in sound equalizer") + ": ");
+    QLabel *eqSlidersL = new QLabel(tr("Slider count in sound equalizer: "));
 
     eqSlidersB = new QSpinBox;
     eqSlidersB->setRange(2, 20);
     eqSlidersB->setValue(sets().getInt("Equalizer/count"));
 
     eqMinFreqB = new QSpinBox;
-    eqMinFreqB->setPrefix(tr("Minimum frequency") + ": ");
+    eqMinFreqB->setPrefix(tr("Minimum frequency: "));
     eqMinFreqB->setSuffix(" Hz");
     eqMinFreqB->setRange(10, 300);
     eqMinFreqB->setValue(sets().getInt("Equalizer/minFreq"));
 
     eqMaxFreqB = new QSpinBox;
-    eqMaxFreqB->setPrefix(tr("Maximum frequency") + ": ");
+    eqMaxFreqB->setPrefix(tr("Maximum frequency: "));
     eqMaxFreqB->setSuffix(" Hz");
     eqMaxFreqB->setRange(10000, 96000);
     eqMaxFreqB->setValue(sets().getInt("Equalizer/maxFreq"));

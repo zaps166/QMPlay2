@@ -38,6 +38,14 @@
         <translation>عن QMPlay2</translation>
     </message>
     <message>
+        <source>Programmer:</source>
+        <translation>المبرمج:</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>النسخة:</translation>
+    </message>
+    <message>
         <source>Logs</source>
         <translation>السجلات</translation>
     </message>
@@ -58,16 +66,8 @@
         <translation>سجل التغيرات</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>النسخة</translation>
-    </message>
-    <message>
         <source>video and audio player</source>
         <translation>مشغل الفيديو والصوت</translation>
-    </message>
-    <message>
-        <source>Programmer</source>
-        <translation>المبرمج</translation>
     </message>
     <message>
         <source>Contributors</source>
@@ -104,12 +104,12 @@
         <translation>مولد نغمة</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>عدد القنوات</translation>
+        <source>Channel count: </source>
+        <translation>عدد القنوات: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>معدل العينة</translation>
+        <source>Sample rate: </source>
+        <translation>معدل العينة: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -165,32 +165,12 @@
         <translation>استخدام ألوان مخصصة</translation>
     </message>
     <message>
-        <source>Text color</source>
-        <translation>لون النص</translation>
-    </message>
-    <message>
-        <source>Slider button color</source>
-        <translation>لون زر التمرير</translation>
-    </message>
-    <message>
         <source>Gradient in the video window</source>
         <translation>التدرج في نافذة الفيديو</translation>
     </message>
     <message>
-        <source>The color on the top and bottom</source>
-        <translation>اللون في الأعلى والأسفل</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>اللون في الوسط</translation>
-    </message>
-    <message>
         <source>Wallpaper in the main window</source>
         <translation>خلفية في النافذة الرئيسية</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>الشفافية</translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -213,10 +193,6 @@
         <translation>إزالة</translation>
     </message>
     <message>
-        <source>Do you want to remove</source>
-        <translation>هل تريد إزالة</translation>
-    </message>
-    <message>
         <source>Loading wallpaper</source>
         <translation>تحميل الخلفية</translation>
     </message>
@@ -237,12 +213,36 @@
         <translation>إعدادات مؤقتة</translation>
     </message>
     <message>
-        <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
-        <translation>لا يمكن الحفظ، سيتم فقدان التعديلات بعد إعادة التشغيل. ضع في الحسبان إنشاء مخطط ألوان جديد!</translation>
+        <source>Slider button color:</source>
+        <translation>لون زر التمرير:</translation>
     </message>
     <message>
-        <source>Slider highlight color</source>
-        <translation>لون زر التمرير المميز</translation>
+        <source>Slider highlight color:</source>
+        <translation>لون زر التمرير المميز:</translation>
+    </message>
+    <message>
+        <source>The color on the top and bottom:</source>
+        <translation>اللون في الأعلى والأسفل:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>اللون في الوسط:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>لون النص:</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>الشفافية: </translation>
+    </message>
+    <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>هل تريد إزالة: &quot;%1&quot;؟</translation>
+    </message>
+    <message>
+        <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
+        <translation>لا يمكن الحفظ، سيتم فقدان التعديلات بعد إعادة التشغيل. ضع في الحسبان إنشاء مخطط ألوان جديد!</translation>
     </message>
 </context>
 <context>
@@ -271,12 +271,12 @@
 <context>
     <name>AudioCD</name>
     <message>
-        <source>Path</source>
-        <translation>المسار</translation>
-    </message>
-    <message>
         <source>AudioCD</source>
         <translation>قرص صوتي</translation>
+    </message>
+    <message>
+        <source>Path:</source>
+        <translation>المسار:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -348,10 +348,6 @@
 <context>
     <name>AudioThr</name>
     <message>
-        <source>Error during initialization</source>
-        <translation>خطأ أثناء التهيئة</translation>
-    </message>
-    <message>
         <source>Module</source>
         <translation>وحدة</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>هرتز</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>تعيين المعاملات على: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>يتطلب التغيير في إحدى المعاملات القسرية، تعطيل الصوت ...</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>تعيين المعاملات على</translation>
+        <source>Error during initialization: </source>
+        <translation>خطأ أثناء التهيئة: </translation>
     </message>
 </context>
 <context>
@@ -379,8 +379,8 @@
         <translation>التكيف</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>طريقة إلغاء التشابك</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>طريقة إلغاء التشابك (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -402,12 +402,13 @@
         <translation>اكتشاف التكافؤ تلقائيا</translation>
     </message>
     <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>التكافؤ (إذا لم يتم الكشف تلقائيا)</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>طريقة إلغاء التشابك (%1): </translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>طريقة إلغاء التشابك</translation>
+        <source>Parity (if not detected automatically): </source>
+        <translation>التكافؤ (إذا لم يتم الكشف تلقائيا): </translation>
     </message>
     <message>
         <source>software decoding</source>
@@ -433,6 +434,103 @@
         <translation>فتح</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>لا يمكن فتح: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>الصيغة:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>الرابط:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>مسار الملف: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>اسم الملف: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>معدل البت:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>الصيغة:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>البرامج:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>الفصول:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>الترميز:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>الحجم:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>أبعاد الشاشة:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>إطار في الثانية:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>معدل البت:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>الفنان:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>معدل العينة:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>القنوات:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>مسارات الفيديو:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>مسارات الصوت:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>مسارات الترجمات:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>الملفات المرفقة:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>قيد التشغيل</translation>
     </message>
@@ -445,96 +543,16 @@
         <translation>توقف مؤقت</translation>
     </message>
     <message>
-        <source>Address</source>
-        <translation>الرابط</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>معدل البت</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>الصيغة</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>الفصل</translation>
-    </message>
-    <message>
-        <source>title</source>
-        <translation>الاسم</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>الترميز</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>أبعاد الشاشة</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>إطار في الثانية</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>معدل العينة</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>الصيغة</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>الاسم</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>الفنان</translation>
     </message>
     <message>
         <source>loaded from file</source>
         <translation>تحميل من ملف</translation>
     </message>
     <message>
-        <source>File path</source>
-        <translation>مسار الملف</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>اسم الملف</translation>
-    </message>
-    <message>
         <source>Stream</source>
         <translation>المسار</translation>
-    </message>
-    <message>
-        <source>Chapters</source>
-        <translation>الفصول</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>مسارات الفيديو</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>مسارات الصوت</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>مسارات الترجمات</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>الملفات المرفقة</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>معدل البت</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>القنوات</translation>
     </message>
     <message>
         <source>mono</source>
@@ -545,20 +563,8 @@
         <translation>ثنائية</translation>
     </message>
     <message>
-        <source>size</source>
-        <translation>الحجم</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>لا يمكن فتح</translation>
-    </message>
-    <message>
         <source>Save cover picture</source>
         <translation>حفظ صورة الألبوم</translation>
-    </message>
-    <message>
-        <source>Programs</source>
-        <translation>البرامج</translation>
     </message>
     <message>
         <source>Program</source>
@@ -582,10 +588,6 @@
     <message>
         <source>Stop downloading</source>
         <translation>إيقاف التنزيل</translation>
-    </message>
-    <message>
-        <source>File size</source>
-        <translation>حجم الملف</translation>
     </message>
     <message>
         <source>Download complete</source>
@@ -614,6 +616,10 @@
     <message>
         <source>Conversion error</source>
         <translation>خطأ في التحويل</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>حجم الملف: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -719,10 +725,6 @@
         <translation>مسار غير صحيح</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>حجم الملف</translation>
-    </message>
-    <message>
         <source>Error while writing tags, please check if you have permission to modify the file!</source>
         <translation>خطأ أثناء كتابة المعلومات الرجاء التحقق إذا كان لديك الصلاحية لتعديل الملف!</translation>
     </message>
@@ -741,6 +743,10 @@
     <message>
         <source>Browse for a file that contains more than one track</source>
         <translation>البحث عن ملف يحتوي على أكثر من مسار</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>حجم الملف: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>لا شئ</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>طريقة إلغاء التشابك</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>طريقة إلغاء التشابك (VA-API, Intel فقط): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>طريقة إلغاء التشابك (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -970,24 +980,24 @@
         <translation>المعلومات</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>معدل بت الفيديو</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>معدل بت الصوت: %1%2</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>معدل بت الصوت</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>معدل بت الفيديو: %1%2</translation>
     </message>
     <message>
-        <source>Buffer</source>
-        <translation>التخزين المؤقت</translation>
+        <source>visible: </source>
+        <translation>مرئي: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>التخزين المؤقت: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>متشابك</translation>
-    </message>
-    <message>
-        <source>visible</source>
-        <translation>مرئي</translation>
     </message>
 </context>
 <context>
@@ -1064,10 +1074,6 @@
         <translation>اختيار المجلد</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>المكان المشار إليه</translation>
-    </message>
-    <message>
         <source>&amp;Hide</source>
         <translation>إخفاء</translation>
     </message>
@@ -1098,6 +1104,10 @@
     <message>
         <source>Save playlist</source>
         <translation>حفظ لائحة تشغيل</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>المكان المشار إليه: </translation>
     </message>
     <message>
         <source>Are you sure you want to quit?</source>
@@ -1204,6 +1214,10 @@
         <translation>تفعيل</translation>
     </message>
     <message>
+        <source>Default length: </source>
+        <translation>الطول الإفتراضي: </translation>
+    </message>
+    <message>
         <source>M3U support</source>
         <translation>دعم M3U</translation>
     </message>
@@ -1220,20 +1234,32 @@
         <translation>استخدام الإطارات المحددة في ترجمات MicroDVD (إن وجدت)</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>المدة القصوى للترجمة بدون تحديد الطول</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>المدة القصوى للترجمة بدون تحديد الطول: </translation>
     </message>
     <message>
         <source>Enabled</source>
         <translation>تفعيل</translation>
     </message>
     <message>
+        <source> sec</source>
+        <translation> ثانية</translation>
+    </message>
+    <message>
+        <source>Maximum latency: </source>
+        <translation>أقصى وقت للإستجابة: </translation>
+    </message>
+    <message>
+        <source>Playback device: </source>
+        <translation>جهاز التشغيل: </translation>
+    </message>
+    <message>
         <source>Use shared memory</source>
         <translation>استخدام الذاكرة المشتركة</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>مخرجات إكس-فيديو</translation>
+        <source>XVideo outputs: </source>
+        <translation>مخرجات إكس-فيديو: </translation>
     </message>
     <message>
         <source>OpenMPT enabled</source>
@@ -1316,10 +1342,6 @@
         <translation>البحث التلقائي عن جهاز متعدد القنوات</translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>جهاز التشغيل</translation>
-    </message>
-    <message>
         <source>Autodetect</source>
         <translation>اكتشاف تلقائي</translation>
     </message>
@@ -1336,10 +1358,6 @@
         <translation>أصغر x١٦</translation>
     </message>
     <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>طريقة فك الترميز متعددة المعالجات</translation>
-    </message>
-    <message>
         <source>Frames</source>
         <translation>الإطارات</translation>
     </message>
@@ -1348,36 +1366,12 @@
         <translation>الشرائح</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>أقصى وقت للإستجابة</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>وقت التنشيط</translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>ثانية</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>ميلي ثانية</translation>
-    </message>
-    <message>
         <source>Voice removal</source>
         <translation>إزالة الصوت</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>جودة معادل الصوت</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>منخفضة</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>حجم المرشح</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1396,24 +1390,24 @@
         <translation>صوت PCM غير مضغوط</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>إمتدادات الملف (مفصولة بفاصلة منقوطة)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>الصيغة</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>عدد القنوات</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>إمتدادات الملف (مفصولة بفاصلة منقوطة): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>نسبة العينة</translation>
+        <source>Channel count: </source>
+        <translation>عدد القنوات: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>تعويض</translation>
+        <source>Sample rate: </source>
+        <translation>نسبة العينة: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>تعويض: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1448,14 +1442,6 @@
         <translation>تشغيل في QMPlay2</translation>
     </message>
     <message>
-        <source>FFT spectrum size</source>
-        <translation>حجم طيف FFT</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>مدة الصوت المعروض</translation>
-    </message>
-    <message>
         <source>Set as default AudioCD player</source>
         <translation>تعيين كمشغل الأقراص الصوتية الافتراضي</translation>
     </message>
@@ -1468,16 +1454,8 @@
         <translation>إجبار تجاوز الإطارات</translation>
     </message>
     <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>فك تشفير منخفض الدقة (بعض أنواع الترميز)</translation>
-    </message>
-    <message>
         <source>Hurry up</source>
         <translation>خيارات تخطي الإطارات</translation>
-    </message>
-    <message>
-        <source>Number of threads used to decode video</source>
-        <translation>عدد المعالجات المستخدمة لفك تشفير الفيديو</translation>
     </message>
     <message>
         <source>Demuxer</source>
@@ -1498,6 +1476,14 @@
     <message>
         <source>Reverse the right channel phase</source>
         <translation>عكس حالة القناة اليمنى</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>ترميز الفيديو المفضل: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>الجودة المفضلة: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1544,40 +1530,12 @@
         <translation>صدى</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>تأخير الصدى</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation>مستوى الصدى</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>تكرار الصدى</translation>
-    </message>
-    <message>
         <source>Echo surround</source>
         <translation>الصدى المحيطي</translation>
     </message>
     <message>
         <source>Use the program via MPRIS2 interface</source>
         <translation>استخدام البرنامج بواسطة واجهة MPRIS2</translation>
-    </message>
-    <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>عدد قنوات معادل الصوت</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>الحد الأدنى للتردد</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>الحد الأعلى للتردد</translation>
-    </message>
-    <message>
-        <source>Default length</source>
-        <translation>الطول الإفتراضي</translation>
     </message>
     <message>
         <source>Display available subtitles</source>
@@ -1612,48 +1570,24 @@
         <translation>إظهار التنبيهات عند تغير حالة التشغيل</translation>
     </message>
     <message>
+        <source>Notification timeout:</source>
+        <translation>مهلة التنبيهات:</translation>
+    </message>
+    <message>
         <source>Use a custom message for media change notifications</source>
         <translation>استخدام رسالة مخصصة للتنبيه بتغير الوسائط</translation>
     </message>
     <message>
-        <source>Summary</source>
-        <translation>نبذة</translation>
+        <source>Summary:</source>
+        <translation>نبذة:</translation>
     </message>
     <message>
-        <source>Body</source>
-        <translation>المحتوى</translation>
-    </message>
-    <message>
-        <source>Notification timeout</source>
-        <translation>مهلة التنبيهات</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>حد الذروة</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>وقت الإطلاق</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>نسبة ضغط سريعة</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>نسبة الضغط الإجمالية</translation>
+        <source>Body:</source>
+        <translation>المحتوى:</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
         <translation>نطاق ضغط حركي</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>قطع التردد</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>مستوى التغذية</translation>
     </message>
     <message>
         <source>Equalizer</source>
@@ -1696,10 +1630,6 @@
         <translation>إظهار اسم المستخدم في نتائج البحث</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>الجودة المفضلة</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translation>فك تشفير الفيديو بدون نسخ على أجهزة إنتل (تجريبي)</translation>
     </message>
@@ -1712,20 +1642,12 @@
         <translation>الوضع الحصري</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>ترميز الفيديو المفضل</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>تأخير</translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation>فقط في الشاشة الكاملة</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>إطار في الثانية</translation>
+        <source> FPS</source>
+        <translation> إطار في الثانية</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1752,6 +1674,10 @@
         <translation>محاولة إعادة إتصال الشبكة تلقائيا</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ميلي ثانية</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 كيلوهرتز</translation>
     </message>
@@ -1764,6 +1690,18 @@
         <translation>مقياس حجم خطي في طيف FFT</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>وقت التنشيط: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>مدة الصوت المعروض: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>حجم طيف FFT: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>تحديد التردد في طيف FFT</translation>
     </message>
@@ -1774,6 +1712,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>مفيد عند تفعيل ترجمات HLS</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>عدد المعالجات المستخدمة لفك تشفير الفيديو: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>فك تشفير منخفض الدقة (بعض أنواع الترميز): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>طريقة فك الترميز متعددة المعالجات: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1804,8 +1754,68 @@
         <translation>مرشحات صوت FFmpeg، مثال: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>قطع التردد: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>مستوى التغذية: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>تأخير الصدى: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>مستوى الصدى: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>تكرار الصدى: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>حد الذروة: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>وقت الإطلاق: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>نسبة ضغط سريعة: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>نسبة الضغط الإجمالية: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>جودة معادل الصوت: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>حجم المرشح: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>عدد قنوات معادل الصوت: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>الحد الأدنى للتردد: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>الحد الأعلى للتردد: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>ليست كل مرشحات الصوت مدعومة في QMPlay2. لاستخدام بعض المرشحات مثل &apos;%4&apos;، أنت بحاجة إلى تفعيل &quot;إجبار تحويل القنوات&quot; و&quot;استخدام تحويل القنوات قبل المرشحات&quot; في إعدادات التشغيل. الرجاء الرجوع إلى %1وثائق FFmpeg%2. %3مرشحات الصوت المتوفرة:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>تأخير: </translation>
     </message>
 </context>
 <context>
@@ -2060,16 +2070,8 @@
         <translation>متوقف</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>أبعاد الشاشة</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>سرعة التشغيل</translation>
-    </message>
-    <message>
-        <source>Volume</source>
-        <translation>مستوى الصوت</translation>
     </message>
     <message>
         <source>Muted sound</source>
@@ -2084,16 +2086,8 @@
         <translation>تأخير الترجمة</translation>
     </message>
     <message>
-        <source>Subtitles size</source>
-        <translation>حجم الترجمة</translation>
-    </message>
-    <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>تعيين وقت الترجمة (ثانية.)</translation>
-    </message>
-    <message>
-        <source>Loaded subtitles</source>
-        <translation>تم تحميل الترجمة</translation>
     </message>
     <message>
         <source>Subtitles off</source>
@@ -2148,6 +2142,22 @@
         <translation>التدوير ٩٠°</translation>
     </message>
     <message>
+        <source>Volume: </source>
+        <translation>مستوى الصوت: </translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>تأخير الفيديو: </translation>
+    </message>
+    <message>
+        <source>Subtitles delay: </source>
+        <translation>تأخير الترجمة: </translation>
+    </message>
+    <message>
+        <source>Subtitles size: </source>
+        <translation>حجم الترجمة: </translation>
+    </message>
+    <message>
         <source>Rotation is not supported by this video output module</source>
         <translation>الدوران غير مدعوم بواسطة وحدة إخراج الفيديو هذه</translation>
     </message>
@@ -2188,6 +2198,10 @@
         <translation>التسجيل متوقف</translation>
     </message>
     <message>
+        <source>Loaded subtitles: </source>
+        <translation>تم تحميل الترجمة: </translation>
+    </message>
+    <message>
         <source>Integer scaling: enabled</source>
         <translation>رفع دقة أبعاد الشاشة: تفعيل</translation>
     </message>
@@ -2196,8 +2210,16 @@
         <translation>رفع دقة أبعاد الشاشة: تعطيل</translation>
     </message>
     <message>
+        <source>Play speed: %1x</source>
+        <translation>سرعة التشغيل: %1x</translation>
+    </message>
+    <message>
         <source>Zoom: %1</source>
         <translation>تكبير: %1</translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>أبعاد الشاشة: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2524,8 +2546,8 @@
         <translation>الآن يتم تحميل لائحة التشغيل...</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>لائحة التشغيل</translation>
+        <source>Visible entries: </source>
+        <translation>لائحة التشغيل: </translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list?</source>
@@ -2862,10 +2884,6 @@ QMPlay2 لن يقوم بتكبير الأيقونات!</translation>
         <translation>الوحدات</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>يحتوي</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>الترجمات</translation>
     </message>
@@ -3084,12 +3102,28 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>السماح بإظهار أسماء الملفات في لائحة التشغيل فقط</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>تضخيم: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>تضخيم (بدون بيانات وصفية): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> ثانية</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>تذكر وضع التكرار</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>استخدام الخادم الوكيل</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>يحتوي:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3204,14 +3238,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
         <translation>منع التقطيع</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>تضخيم</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>تضخيم (بدون بيانات وصفية)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>التحقق الجزئي يعني أن هناك تأخير بين الضغط والتوقف</translation>
     </message>
@@ -3254,10 +3280,6 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>سعي قصير المدى (الأسهم يمين ويسار): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>ثانية</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3631,36 +3653,8 @@ Partially checked only if the content has less channels than the specified value
         <translation>إضافة معلومات</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>العنوان</translation>
-    </message>
-    <message>
-        <source>Artist</source>
-        <translation>الفنان</translation>
-    </message>
-    <message>
-        <source>Album</source>
-        <translation>الألبوم</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation>التعليق</translation>
-    </message>
-    <message>
-        <source>Genre</source>
-        <translation>النوع</translation>
-    </message>
-    <message>
-        <source>Year</source>
-        <translation>السنة</translation>
-    </message>
-    <message>
         <source>None</source>
         <translation>لا شئ</translation>
-    </message>
-    <message>
-        <source>Track</source>
-        <translation>المسار</translation>
     </message>
     <message>
         <source>Cover</source>
@@ -3673,6 +3667,34 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Save cover picture</source>
         <translation>حفظ صورة ألألبوم</translation>
+    </message>
+    <message>
+        <source>Title: </source>
+        <translation>العنوان: </translation>
+    </message>
+    <message>
+        <source>Artist: </source>
+        <translation>الفنان: </translation>
+    </message>
+    <message>
+        <source>Album: </source>
+        <translation>الألبوم: </translation>
+    </message>
+    <message>
+        <source>Comment: </source>
+        <translation>التعليق: </translation>
+    </message>
+    <message>
+        <source>Genre: </source>
+        <translation>النوع: </translation>
+    </message>
+    <message>
+        <source>Year: </source>
+        <translation>السنة: </translation>
+    </message>
+    <message>
+        <source>Track: </source>
+        <translation>المسار: </translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -3692,6 +3714,13 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Hz</source>
         <translation>هرتز</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>مولد نغمة (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3804,6 +3833,11 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Sharpness</source>
         <translation>الحدة</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

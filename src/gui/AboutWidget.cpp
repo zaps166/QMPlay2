@@ -15,8 +15,8 @@ AboutWidget::AboutWidget()
 
     QString labelText;
     labelText += "<b>QMPlay2:</b> " + tr("video and audio player");
-    labelText += "<br/><b>" + tr("Programmer") + ":</b> <a href='mailto:mumei6102@gmail.com'>Błażej Szczygieł</a>";
-    labelText += "<br/><b>" + tr("Version") + ":</b> " + Version::get() + " (" + QSysInfo::buildCpuArchitecture();
+    labelText += "<br/><b>" + tr("Programmer:") + "</b> <a href='mailto:mumei6102@gmail.com'>Błażej Szczygieł</a>";
+    labelText += "<br/><b>" + tr("Version:") + "</b> " + Version::get() + " (" + QSysInfo::buildCpuArchitecture();
 #if !defined(Q_OS_MACOS) && !defined(Q_OS_WIN)
     labelText += ", " + QGuiApplication::platformName();
 #endif

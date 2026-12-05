@@ -74,8 +74,8 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 
     lengthB = new QSpinBox;
     lengthB->setRange(30, 600);
-    lengthB->setPrefix(tr("Default length") + ": ");
-    lengthB->setSuffix(" " + tr("sec"));
+    lengthB->setPrefix(tr("Default length: "));
+    lengthB->setSuffix(tr(" sec"));
     lengthB->setValue(sets().getInt("DefaultLength"));
 
     QGridLayout *layout = new QGridLayout(this);

@@ -54,7 +54,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     QFormLayout *layout = new QFormLayout(this);
     layout->addRow(enabledB);
     layout->addRow(useSHMB);
-    layout->addRow(tr("XVideo outputs") + ": ", adaptorsB);
+    layout->addRow(tr("XVideo outputs: "), adaptorsB);
 }
 
 bool ModuleSettingsWidget::saveSettings()

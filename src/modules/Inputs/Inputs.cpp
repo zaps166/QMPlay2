@@ -124,12 +124,12 @@ AddD::AddD(Settings &sets, QWidget *parent, ModuleSettingsWidget *moduleSetsW) :
     else
         gB = new QGroupBox(tr("Tone generator"));
 
-    QLabel *channelsL = new QLabel(tr("Channel count") + ": ");
+    QLabel *channelsL = new QLabel(tr("Channel count: "));
 
     QSpinBox *channelsB = new QSpinBox;
     connect(channelsB, qOverload<int>(&QSpinBox::valueChanged), this, &AddD::channelsChanged);
 
-    QLabel *srateL = new QLabel(tr("Sample rate") + ": ");
+    QLabel *srateL = new QLabel(tr("Sample rate: "));
 
     srateB = new QSpinBox;
     srateB->setRange(4, 384000);
@@ -212,7 +212,7 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     pcmB->setCheckable(true);
     pcmB->setChecked(sets().getBool("PCM"));
 
-    QLabel *pcmExtsL = new QLabel(tr("File extensions (semicolon separated)") + ": ");
+    QLabel *pcmExtsL = new QLabel(tr("File extensions (semicolon separated): "));
 
     pcmExtsE = new QLineEdit;
     QString exts;
@@ -232,20 +232,20 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
         formatB.append(rB);
     }
 
-    QLabel *chnL = new QLabel(tr("Channel count") + ": ");
+    QLabel *chnL = new QLabel(tr("Channel count: "));
 
     chnB = new QSpinBox;
     chnB->setRange(1, 8);
     chnB->setValue(sets().getInt("PCM/chn"));
 
-    QLabel *srateL = new QLabel(tr("Sample rate") + ": ");
+    QLabel *srateL = new QLabel(tr("Sample rate: "));
 
     srateB = new QSpinBox;
     srateB->setSuffix(" Hz");
     srateB->setRange(2, 1000000000);
     srateB->setValue(sets().getInt("PCM/srate"));
 
-    QLabel *offsetL = new QLabel(tr("Offset") + ": ");
+    QLabel *offsetL = new QLabel(tr("Offset: "));
 
     offsetB = new QSpinBox;
     offsetB->setSuffix(" B");

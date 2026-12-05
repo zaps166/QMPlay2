@@ -42,12 +42,12 @@
         <translation>video- en audiospeler</translation>
     </message>
     <message>
-        <source>Programmer</source>
-        <translation>Ontwikkelaar</translation>
+        <source>Programmer:</source>
+        <translation>Ontwikkelaar:</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Versie</translation>
+        <source>Version:</source>
+        <translation>Versie:</translation>
     </message>
     <message>
         <source>Logs</source>
@@ -104,12 +104,12 @@
         <translation>Toongenerator</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Aantal kanalen</translation>
+        <source>Channel count: </source>
+        <translation>Aantal kanalen: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Samplesnelheid</translation>
+        <source>Sample rate: </source>
+        <translation>Samplesnelheid: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -165,32 +165,40 @@
         <translation>Eigen kleuren gebruiken</translation>
     </message>
     <message>
-        <source>Text color</source>
-        <translation>Tekstkleur</translation>
+        <source>Slider button color:</source>
+        <translation>Schuifknopkleur:</translation>
     </message>
     <message>
-        <source>Slider button color</source>
-        <translation>Schuifknopkleur</translation>
+        <source>Slider highlight color:</source>
+        <translation>Kleur van schuifknop:</translation>
+    </message>
+    <message>
+        <source>The color on the top and bottom:</source>
+        <translation>De bovenste en onderste kleur:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>De middelste kleur:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Tekstkleur:</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Doorzichtigheid: </translation>
+    </message>
+    <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>Wilt u het volgende verwijderen: &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Gradient in the video window</source>
         <translation>Kleurverloop op videovenster</translation>
     </message>
     <message>
-        <source>The color on the top and bottom</source>
-        <translation>De bovenste en onderste kleur</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>De middelste kleur</translation>
-    </message>
-    <message>
         <source>Wallpaper in the main window</source>
         <translation>Achtergrond van hoofdvenster</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Doorzichtigheid</translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -211,10 +219,6 @@
     <message>
         <source>Removing</source>
         <translation>Bezig met verwijderen…</translation>
-    </message>
-    <message>
-        <source>Do you want to remove</source>
-        <translation>Wilt u het volgende verwijderen:</translation>
     </message>
     <message>
         <source>Loading wallpaper</source>
@@ -239,10 +243,6 @@
     <message>
         <source>Default color scheme</source>
         <translation>Standaardthema</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation>Kleur van schuifknop</translation>
     </message>
 </context>
 <context>
@@ -279,8 +279,8 @@
         <translation>Kies een speler</translation>
     </message>
     <message>
-        <source>Path</source>
-        <translation>Locatie</translation>
+        <source>Path:</source>
+        <translation>Locatie:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -352,10 +352,6 @@
         <translation>Module</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>stelt de aanvullende opties in op</translation>
-    </message>
-    <message>
         <source>channels</source>
         <translation>kanalen</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>Hz</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>stelt de aanvullende opties in op: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>vereist aanpassingen aan één van de ingestelde aanvullende opties - geluid is uitgeschakeld </translation>
     </message>
     <message>
-        <source>Error during initialization</source>
-        <translation>Het initialiseren is mislukt</translation>
+        <source>Error during initialization: </source>
+        <translation>Het initialiseren is mislukt: </translation>
     </message>
 </context>
 <context>
@@ -379,8 +379,8 @@
         <translation>Aanpasbaar</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Interliniëringsmethode</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>Interliniëringsmethode (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -406,16 +406,17 @@
         <translation>Vulkan Yadif spatieel controleren</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Interliniëringsmethode</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>Interliniëringsmethode (%1): </translation>
+    </message>
+    <message>
+        <source>Parity (if not detected automatically): </source>
+        <translation>Paren (indien niet automatisch gedetecteerd): </translation>
     </message>
     <message>
         <source>software decoding</source>
         <translation>softwarematige decodering</translation>
-    </message>
-    <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>Paren (indien niet automatisch gedetecteerd)</translation>
     </message>
     <message>
         <source>Bottom field first</source>
@@ -433,16 +434,109 @@
         <translation>Bezig met doorspoelen…</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Het openen is mislukt: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>titel:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>formaat:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Naam:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adres:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Bestandslocatie: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Bestandsnaam: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Bitsnelheid:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Formaat:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Programma&apos;s:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Hoofdstukken:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>codec:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>grootte:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>beeldverhouding:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>FPS:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>bitsnelheid:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>artiest:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>samplesnelheid:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>aantal kanalen:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Videostreams:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Audiostreams:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>Ondertitelstreams:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Bijgevoegde bestanden:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Afspelen</translation>
     </message>
     <message>
         <source>Opening</source>
         <translation>Bezig met openen…</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Het openen is mislukt</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -453,88 +547,20 @@
         <translation>Stream</translation>
     </message>
     <message>
-        <source>title</source>
-        <translation>titel</translation>
-    </message>
-    <message>
         <source>loaded from file</source>
         <translation>geladen uit bestand</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>formaat</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Naam</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>Adres</translation>
-    </message>
-    <message>
-        <source>File path</source>
-        <translation>Bestandslocatie</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Bestandsnaam</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Bitsnelheid</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Formaat</translation>
     </message>
     <message>
         <source>Save cover picture</source>
         <translation>Hoes opslaan</translation>
     </message>
     <message>
-        <source>Programs</source>
-        <translation>Programma&apos;s</translation>
-    </message>
-    <message>
         <source>Program</source>
         <translation>Programma</translation>
     </message>
     <message>
-        <source>Chapters</source>
-        <translation>Hoofdstukken</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Hoofdstuk</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>codec</translation>
-    </message>
-    <message>
-        <source>size</source>
-        <translation>grootte</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>beeldverhouding</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>bitsnelheid</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>artiest</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>samplesnelheid</translation>
     </message>
     <message>
         <source>mono</source>
@@ -543,26 +569,6 @@
     <message>
         <source>stereo</source>
         <translation>stereo</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>aantal kanalen</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Videostreams</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Audiostreams</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>Ondertitelstreams</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Bijgevoegde bestanden</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -612,8 +618,8 @@
         <translation>Downloaden afbreken</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Bestandsgrootte</translation>
+        <source>File size: </source>
+        <translation>Bestandsgrootte: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -731,8 +737,8 @@
         <translation>URL of map openen met gekozen bestand</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Bestandsgrootte</translation>
+        <source>File size: </source>
+        <translation>Bestandsgrootte: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>Geen</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Interliniëringsmethode</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Interliniëringsmethode (VA-API, alleen Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>Interliniëringsmethode (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -970,24 +980,24 @@
         <translation>Informatie</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Audio-bitsnelheid</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Audio-bitsnelheid: %1%2</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Video-bitsnelheid</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Video-bitsnelheid: %1%2</translation>
     </message>
     <message>
-        <source>visible</source>
-        <translation>zichtbaar</translation>
+        <source>visible: </source>
+        <translation>zichtbaar: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>Bufferen: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>geïnterlinieerd</translation>
-    </message>
-    <message>
-        <source>Buffer</source>
-        <translation>Bufferen</translation>
     </message>
 </context>
 <context>
@@ -1108,10 +1118,6 @@
         <translation>Kies ondertiteling</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Aangewezen positie</translation>
-    </message>
-    <message>
         <source>Error while saving playlist</source>
         <translation>De afspeellijst kan niet worden opgeslagen</translation>
     </message>
@@ -1138,6 +1144,10 @@
     <message>
         <source>Next audio stream</source>
         <translation>Volgende audiostream</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Aangewezen positie: </translation>
     </message>
     <message>
         <source>Next subtitles stream</source>
@@ -1208,16 +1218,16 @@
         <translation>Automatisch zoeken naar multi-kanaalapparaat</translation>
     </message>
     <message>
-        <source>sec</source>
-        <translation>sec.</translation>
+        <source> sec</source>
+        <translation> sec.</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>Maximale vertraging</translation>
+        <source>Maximum latency: </source>
+        <translation>Maximale vertraging: </translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Afspeelapparaat</translation>
+        <source>Playback device: </source>
+        <translation>Afspeelapparaat: </translation>
     </message>
     <message>
         <source>AudioCD</source>
@@ -1230,14 +1240,6 @@
     <message>
         <source>Use CD-TEXT</source>
         <translation>Cd-tekst gebruiken</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>Knipfrequentie</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>Invoerniveau</translation>
     </message>
     <message>
         <source>Voice removal</source>
@@ -1264,52 +1266,16 @@
         <translation>Echo-surround</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>Echovertraging</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation>Echovolume</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>Echoherhaling</translation>
-    </message>
-    <message>
         <source>Dynamic range compression</source>
         <translation>Dynamische bereikcompressie</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>Pieklimiet</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>Vrijgavetijd</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>Snelle compressieverhouding</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>Gehele compressieverhouding</translation>
     </message>
     <message>
         <source>Equalizer</source>
         <translation>Equalizer</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Geluidskwaliteit van equalizer</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Laag</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>Filterbereik</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1324,18 +1290,6 @@
         <translation>Erg hoog</translation>
     </message>
     <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>Schuifknoptelling op equalizer</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>Minimumfrequentie</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>Maximumfrequentie</translation>
-    </message>
-    <message>
         <source>Default settings</source>
         <translation>Standaardinstellingen</translation>
     </message>
@@ -1344,8 +1298,8 @@
         <translation>Ingeschakeld</translation>
     </message>
     <message>
-        <source>Default length</source>
-        <translation>Standaardduur</translation>
+        <source>Default length: </source>
+        <translation>Standaardduur: </translation>
     </message>
     <message>
         <source>Decoder enabled</source>
@@ -1380,8 +1334,12 @@
         <translation>Toon ondertiteling van YouTube. Hierbij wordt de standaard ondertiteltaal en QMPlay2-taal gevolgd.</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Voorkeurskwaliteit</translation>
+        <source>Preferred video codec: </source>
+        <translation>Voorkeursvideocodec: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Voorkeurskwaliteit: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1468,18 +1426,6 @@
         <translation>Delen</translation>
     </message>
     <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Aantal processen tijdens decoderen van video&apos;s</translation>
-    </message>
-    <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Decoderen op lage resoluties (enkele codecs vereisen dit)</translation>
-    </message>
-    <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Meerdereprocessenmethode van decodering</translation>
-    </message>
-    <message>
         <source>Associate files with QMPlay2</source>
         <translation>Bestanden toewijzen aan QMPlay2</translation>
     </message>
@@ -1512,24 +1458,24 @@
         <translation>Pcm-geluid niet comprimeren</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Bestandsextensies (puntkommagescheiden)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Formaat</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Aantal kanalen</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Bestandsextensies (puntkommagescheiden): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Samplesnelheid</translation>
+        <source>Channel count: </source>
+        <translation>Aantal kanalen: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>Verschuiving</translation>
+        <source>Sample rate: </source>
+        <translation>Samplesnelheid: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>Verschuiving: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1560,20 +1506,20 @@
         <translation>Melding tonen als afspeelstatus verandert</translation>
     </message>
     <message>
-        <source>Notification timeout</source>
-        <translation>Meldingen verbergen na</translation>
+        <source>Notification timeout:</source>
+        <translation>Meldingen verbergen na:</translation>
+    </message>
+    <message>
+        <source>Summary:</source>
+        <translation>Samenvatting:</translation>
+    </message>
+    <message>
+        <source>Body:</source>
+        <translation>Inhoud:</translation>
     </message>
     <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Aangepast bericht tonen bij mediawijzigingen</translation>
-    </message>
-    <message>
-        <source>Summary</source>
-        <translation>Samenvatting</translation>
-    </message>
-    <message>
-        <source>Body</source>
-        <translation>Inhoud</translation>
     </message>
     <message>
         <source>M3U support</source>
@@ -1684,48 +1630,24 @@
         <translation>Opgegeven fps-waarde uit MicroDVD-ondertiteling gebruiken (indien beschikbaar)</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>De maximale duur van onderteling zonder vooraf opgegeven duur</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>ms</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Ververstijd</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Getoonde geluidsduur</translation>
-    </message>
-    <message>
-        <source>FFT spectrum size</source>
-        <translation>FFT-spectrumomvang</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>De maximale duur van onderteling zonder vooraf opgegeven duur: </translation>
     </message>
     <message>
         <source>Use shared memory</source>
         <translation>Gedeeld geheugen gebruiken</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>XVideo-uitvoer</translation>
-    </message>
-    <message>
-        <source>Preferred video codec</source>
-        <translation>Voorkeursvideocodec</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>Vertraging</translation>
+        <source>XVideo outputs: </source>
+        <translation>XVideo-uitvoer: </translation>
     </message>
     <message>
         <source>Only in full screen</source>
         <translation>Alleen in schermvullende weergave</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
+        <source> FPS</source>
+        <translation> FPS</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1752,6 +1674,10 @@
         <translation>Automatisch opnieuw verbinden</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 kHz</translation>
     </message>
@@ -1764,6 +1690,18 @@
         <translation>Lineaire volumeschaal in FFT-spectrum</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Ververstijd: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Getoonde geluidsduur: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>FFT-spectrumomvang: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>Frequentie beperken in FFT-spectrum</translation>
     </message>
@@ -1774,6 +1712,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>Handig bij gebruik van hls-ondertiteling</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Aantal processen tijdens decoderen van video&apos;s: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Decoderen op lage resoluties (enkele codecs vereisen dit): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Meerdereprocessenmethode van decodering: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1804,8 +1754,68 @@
         <translation>FFmpeg-audio filters, bijvoorbeeld: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>Knipfrequentie: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>Invoerniveau: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>Echovertraging: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>Echovolume: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>Echoherhaling: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>Pieklimiet: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>Vrijgavetijd: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>Snelle compressieverhouding: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>Gehele compressieverhouding: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Geluidskwaliteit van equalizer: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>Filterbereik: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>Schuifknoptelling op equalizer: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>Minimumfrequentie: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>Maximumfrequentie: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>Let op: niet alle audiofilters worden ondersteund door QMPlay2. Filters als ‘%4’ zijn alleen beschikbaar als ‘Kanalen converteren’ en ‘Kanaalconversie toepassen voorafgaand aan filters’ zijn ingeschakeld in de afspeelinstellingen. Bekijk voor meer informatie de %1FFmpeg-documentatie%2.%3Beschikbare audiofilters:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>Vertraging: </translation>
     </message>
 </context>
 <context>
@@ -2056,16 +2066,20 @@
 <context>
     <name>PlayClass</name>
     <message>
-        <source>Loaded subtitles</source>
-        <translation>De ondertiteling is geladen</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Afspeelsnelheid</translation>
     </message>
     <message>
         <source>No image rotation</source>
         <translation>Beeld niet draaien</translation>
+    </message>
+    <message>
+        <source>Loaded subtitles: </source>
+        <translation>De ondertiteling is geladen: </translation>
+    </message>
+    <message>
+        <source>Play speed: %1x</source>
+        <translation>Afspeelsnelheid: %1x</translation>
     </message>
     <message>
         <source>Horizontal flip</source>
@@ -2112,16 +2126,20 @@
         <translation>Afspeelsnelheid</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>Beeldverhouding</translation>
+        <source>Volume: </source>
+        <translation>Volumeniveau: </translation>
     </message>
     <message>
-        <source>Volume</source>
-        <translation>Volumeniveau</translation>
+        <source>Subtitles size: </source>
+        <translation>Ondertitelgrootte: </translation>
     </message>
     <message>
         <source>Muted sound</source>
         <translation>Het geluid is gedempt</translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Videovertraging: </translation>
     </message>
     <message>
         <source>Video delay</source>
@@ -2132,16 +2150,16 @@
         <translation>Videovertraging instellen (in sec.)</translation>
     </message>
     <message>
+        <source>Subtitles delay: </source>
+        <translation>Ondertitelvertraging: </translation>
+    </message>
+    <message>
         <source>Subtitles delay</source>
         <translation>Ondertitelvertraging</translation>
     </message>
     <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>Ondertitelvertraging instellen (in sec.)</translation>
-    </message>
-    <message>
-        <source>Subtitles size</source>
-        <translation>Ondertitelgrootte</translation>
     </message>
     <message>
         <source>Audio off</source>
@@ -2198,6 +2216,10 @@
     <message>
         <source>Zoom: %1</source>
         <translation>Zoomniveau: %1</translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>Beeldverhouding: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2532,8 +2554,8 @@
         <translation>Bezig met laden van afspeellijst…</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Getoonde items</translation>
+        <source>Visible entries: </source>
+        <translation>Getoonde items: </translation>
     </message>
     <message>
         <source>Failed to delete one or more selected entries.</source>
@@ -2896,10 +2918,6 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
         <translation>Modules</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>Bevat</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Ondertiteling</translation>
     </message>
@@ -3032,12 +3050,28 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
         <translation>Bestandsnamen alleen op afspeellijsten tonen</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Versterken: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>Versterken (geen metagegevens): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> sec.</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Herhaalmodus onthouden</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Proxyserver gebruiken</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>Bevat:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3152,14 +3186,6 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
         <translation>Krakend geluid voorkomen</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Versterken</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>Versterken (geen metagegevens)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>Deels aangekruist betekent dar er een vertraging is tussen aanklikken en pauzeren</translation>
     </message>
@@ -3202,10 +3228,6 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Snel terug-/vooruitspoelen (pijltjestoetsen): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>sec.</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3647,32 +3669,32 @@ Deels aankruisen = minder kanalen dan de opgegeven waarde
         <translation>Hoesafbeelding opslaan</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Titel</translation>
+        <source>Title: </source>
+        <translation>Titel: </translation>
     </message>
     <message>
-        <source>Artist</source>
-        <translation>Artiest</translation>
+        <source>Artist: </source>
+        <translation>Artiest: </translation>
     </message>
     <message>
-        <source>Album</source>
-        <translation>Album</translation>
+        <source>Album: </source>
+        <translation>Album: </translation>
     </message>
     <message>
-        <source>Comment</source>
-        <translation>Opmerking</translation>
+        <source>Comment: </source>
+        <translation>Opmerking: </translation>
     </message>
     <message>
-        <source>Genre</source>
-        <translation>Genre</translation>
+        <source>Genre: </source>
+        <translation>Genre: </translation>
     </message>
     <message>
-        <source>Year</source>
-        <translation>Jaar</translation>
+        <source>Year: </source>
+        <translation>Jaar: </translation>
     </message>
     <message>
-        <source>Track</source>
-        <translation>Volgnummer</translation>
+        <source>Track: </source>
+        <translation>Volgnummer: </translation>
     </message>
     <message>
         <source>Loading cover picture</source>
@@ -3692,6 +3714,13 @@ Deels aankruisen = minder kanalen dan de opgegeven waarde
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>Toongenerator (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3800,6 +3829,11 @@ Deels aankruisen = minder kanalen dan de opgegeven waarde
     <message>
         <source>Sharpness</source>
         <translation>Scherpte</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

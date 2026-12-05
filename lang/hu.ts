@@ -42,12 +42,12 @@
         <translation>videó és audió lejátszó</translation>
     </message>
     <message>
-        <source>Programmer</source>
-        <translation>Programozó</translation>
+        <source>Programmer:</source>
+        <translation>Programozó:</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Verzió</translation>
+        <source>Version:</source>
+        <translation>Verzió:</translation>
     </message>
     <message>
         <source>Logs</source>
@@ -104,12 +104,12 @@
         <translation>Hang generátor</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Csatornák száma</translation>
+        <source>Channel count: </source>
+        <translation>Csatornák száma: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Mintavételezési sebesség</translation>
+        <source>Sample rate: </source>
+        <translation>Mintavételezési sebesség: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -165,32 +165,40 @@
         <translation>Saját színek használata</translation>
     </message>
     <message>
-        <source>Text color</source>
-        <translation>Szöveg színe</translation>
+        <source>Slider button color:</source>
+        <translation>Csúszka gomb színe:</translation>
     </message>
     <message>
-        <source>Slider button color</source>
-        <translation>Csúszka gomb színe</translation>
+        <source>Slider highlight color:</source>
+        <translation>Csúszka kiemelő színe:</translation>
+    </message>
+    <message>
+        <source>The color on the top and bottom:</source>
+        <translation>Szín a tetején és az alján:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>Szín középen:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Szöveg színe:</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Átlátszóság: </translation>
+    </message>
+    <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>El szeretnéd távolítani: &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Gradient in the video window</source>
         <translation>Színátmenet a videóablakban</translation>
     </message>
     <message>
-        <source>The color on the top and bottom</source>
-        <translation>Szín a tetején és az alján</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>Szín középen</translation>
-    </message>
-    <message>
         <source>Wallpaper in the main window</source>
         <translation>Háttérkép a főablakban</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Átlátszóság</translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -211,10 +219,6 @@
     <message>
         <source>Removing</source>
         <translation>Eltávolítás</translation>
-    </message>
-    <message>
-        <source>Do you want to remove</source>
-        <translation>El szeretnéd távolítani</translation>
     </message>
     <message>
         <source>Loading wallpaper</source>
@@ -239,10 +243,6 @@
     <message>
         <source>Default color scheme</source>
         <translation>Alapértelmezett színséma</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation>Csúszka kiemelő színe</translation>
     </message>
 </context>
 <context>
@@ -279,8 +279,8 @@
         <translation>Válassz meghajtót</translation>
     </message>
     <message>
-        <source>Path</source>
-        <translation>Útvonal</translation>
+        <source>Path:</source>
+        <translation>Útvonal:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -352,10 +352,6 @@
         <translation>Modul</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>paraméterek beállítása erre</translation>
-    </message>
-    <message>
         <source>channels</source>
         <translation>csatornák</translation>
     </message>
@@ -364,12 +360,16 @@
         <translation>Hz</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>paraméterek beállítása erre: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>valamelyik kényszerített paraméter megváltoztatását igényli, a hang letiltva ...</translation>
     </message>
     <message>
-        <source>Error during initialization</source>
-        <translation>Hiba az inicializáció közben</translation>
+        <source>Error during initialization: </source>
+        <translation>Hiba az inicializáció közben: </translation>
     </message>
 </context>
 <context>
@@ -379,8 +379,8 @@
         <translation>Alkalmazkodó</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Váltottsorosság-megszüntetési mód</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>Váltottsorosság-megszüntetési mód (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -402,16 +402,17 @@
         <translation>Párosítottság automatikus észlelése</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Váltottsorosság-megszüntetési mód</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>Váltottsorosság-megszüntetési mód (%1): </translation>
+    </message>
+    <message>
+        <source>Parity (if not detected automatically): </source>
+        <translation>Párosítottság (ha nem észlelhető automatikusan): </translation>
     </message>
     <message>
         <source>software decoding</source>
         <translation>szoftveres dekódolás</translation>
-    </message>
-    <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>Párosítottság (ha nem észlelhető automatikusan)</translation>
     </message>
     <message>
         <source>Vulkan Yadif spatial check</source>
@@ -433,16 +434,109 @@
         <translation>Tekerés</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Nem sikerült megnyitni: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>cím:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>formátum:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Cím:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Útvonal:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Elérési útvonal: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Fájlnév: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Bitsebesség:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Formátum:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Programok:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Fejezet:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>kodek:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>méret:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>oldalarány:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>FPS:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>bitsebesség:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>előadó:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>mintavételezési sebesség:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>csatornák:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Videó adatfolyamok:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Hang adatfolyamok:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>Felirat adatfolyamok:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Csatolt fájlok:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Lejátszás</translation>
     </message>
     <message>
         <source>Opening</source>
         <translation>Megnyitás</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Nem sikerült megnyitni</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -453,88 +547,20 @@
         <translation>Adatfolyam</translation>
     </message>
     <message>
-        <source>title</source>
-        <translation>cím</translation>
-    </message>
-    <message>
         <source>loaded from file</source>
         <translation>fájlból betöltve</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>formátum</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Cím</translation>
-    </message>
-    <message>
-        <source>Address</source>
-        <translation>Útvonal</translation>
-    </message>
-    <message>
-        <source>File path</source>
-        <translation>Elérési útvonal</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Fájlnév</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Bitsebesség</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Formátum</translation>
     </message>
     <message>
         <source>Save cover picture</source>
         <translation>Borítókép mentése</translation>
     </message>
     <message>
-        <source>Programs</source>
-        <translation>Programok</translation>
-    </message>
-    <message>
         <source>Program</source>
         <translation>Program</translation>
     </message>
     <message>
-        <source>Chapters</source>
-        <translation>Fejezet</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Fejezet</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>kodek</translation>
-    </message>
-    <message>
-        <source>size</source>
-        <translation>méret</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>oldalarány</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>bitsebesség</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>előadó</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>mintavételezési sebesség</translation>
     </message>
     <message>
         <source>mono</source>
@@ -543,26 +569,6 @@
     <message>
         <source>stereo</source>
         <translation>sztereo</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>csatornák</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Videó adatfolyamok</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Hang adatfolyamok</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>Felirat adatfolyamok</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Csatolt fájlok</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -604,16 +610,16 @@
         <translation>Letöltés megállítása</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Fájlméret</translation>
-    </message>
-    <message>
         <source>Conversion aborted</source>
         <translation>A konvertálás megszakítva</translation>
     </message>
     <message>
         <source>Conversion error</source>
         <translation>Hiba a konvertálás közben</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Fájlméret: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -727,8 +733,8 @@
         <translation>Több számot tartalmazó file keresése</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Fájlméret</translation>
+        <source>File size: </source>
+        <translation>Fájlméret: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -823,8 +829,12 @@
         <translation>Nincs</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Váltottsorosság megszüntetési módszer</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Váltottsorosság megszüntetési módszer (VA-API, csak Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>Váltottsorosság megszüntetési módszer (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -970,24 +980,24 @@
         <translation>Információ</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Hang bitsebessége</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Hang bitsebessége: %1%2</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Videó bitsebessége</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Videó bitsebessége: %1%2</translation>
     </message>
     <message>
-        <source>visible</source>
-        <translation>látható</translation>
+        <source>visible: </source>
+        <translation>látható: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>Buffer: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>váltottsoros</translation>
-    </message>
-    <message>
-        <source>Buffer</source>
-        <translation>Buffer</translation>
     </message>
 </context>
 <context>
@@ -1108,10 +1118,6 @@
         <translation>Feliratok választása</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Mutatott pozíció</translation>
-    </message>
-    <message>
         <source>Error while saving playlist</source>
         <translation>Hiba a lejátszási lista mentése közben</translation>
     </message>
@@ -1138,6 +1144,10 @@
     <message>
         <source>Next audio stream</source>
         <translation>Következő hang adatfolyam</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Mutatott pozíció: </translation>
     </message>
     <message>
         <source>Next subtitles stream</source>
@@ -1208,16 +1218,16 @@
         <translation>Többcsatornás eszköz automatikus megkeresése</translation>
     </message>
     <message>
-        <source>sec</source>
-        <translation>sec</translation>
+        <source> sec</source>
+        <translation> sec</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>Maximális késleltetés</translation>
+        <source>Maximum latency: </source>
+        <translation>Maximális késleltetés: </translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Lejátszási eszköz</translation>
+        <source>Playback device: </source>
+        <translation>Lejátszási eszköz: </translation>
     </message>
     <message>
         <source>AudioCD</source>
@@ -1230,14 +1240,6 @@
     <message>
         <source>Use CD-TEXT</source>
         <translation>CD-TEXT használata</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>Frekvenciavágás</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>Jel szint</translation>
     </message>
     <message>
         <source>Voice removal</source>
@@ -1260,52 +1262,16 @@
         <translation>Sztereo visszhang</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>Visszhang késleltetése</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translation>Visszhang ereje</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>Visszhang ismétlése</translation>
-    </message>
-    <message>
         <source>Dynamic range compression</source>
         <translation>Dinamikus tartomány-kompresszió</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>Csúcs határ</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>Kiadási idő</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>Gyors tömörítési arány</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>Teljes tömörítési arány</translation>
     </message>
     <message>
         <source>Equalizer</source>
         <translation>Equalizer</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Hang equalizer minősége</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Alacsony</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>szűrő mérete</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1320,18 +1286,6 @@
         <translation>Nagyon magas</translation>
     </message>
     <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>Csúszkák száma a hangszínszabályzóban</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>Minimum frekvencia</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>Maximum frekvencia</translation>
-    </message>
-    <message>
         <source>Default settings</source>
         <translation>Alapértelmezett beállítások</translation>
     </message>
@@ -1340,8 +1294,8 @@
         <translation>engedélyezve</translation>
     </message>
     <message>
-        <source>Default length</source>
-        <translation>Alapértelmezett hossz</translation>
+        <source>Default length: </source>
+        <translation>Alapértelmezett hossz: </translation>
     </message>
     <message>
         <source>Decoder enabled</source>
@@ -1370,6 +1324,14 @@
     <message>
         <source>Display subtitles from YouTube. Follow default subtitles language and QMPlay2 language.</source>
         <translation>Feliratok megjelenítése a YouTube-ról, az alapértelmezett feliratnyelv és a QMPlay2 nyelve szerint.</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>Előnyben részesített videokodek: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Előnyben részesített minőség: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1448,18 +1410,6 @@
         <translation>Vágások</translation>
     </message>
     <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Videó dekódolásához használt szálak</translation>
-    </message>
-    <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Alacsony felbontású dekódolás (csak néhány kodek)</translation>
-    </message>
-    <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Többszálas dekódolás módszere</translation>
-    </message>
-    <message>
         <source>Associate files with QMPlay2</source>
         <translation>Fájltípusok hozzárendelése a QMPlay2-hoz</translation>
     </message>
@@ -1492,24 +1442,24 @@
         <translation>Tömörítetlen PCM hang</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Fájlnév kiterjesztések (pontosvesszövel elválasztva)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Formátum</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Csatornák száma</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Fájlnév kiterjesztések (pontosvesszövel elválasztva): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Mintavételezési sebesség</translation>
+        <source>Channel count: </source>
+        <translation>Csatornák száma: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>Eltolás</translation>
+        <source>Sample rate: </source>
+        <translation>Mintavételezési sebesség: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>Eltolás: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1540,20 +1490,20 @@
         <translation>Értesítés megjelenítése a lejátszási állapot</translation>
     </message>
     <message>
-        <source>Notification timeout</source>
-        <translation>Értesítés időtartama</translation>
+        <source>Notification timeout:</source>
+        <translation>Értesítés időtartama:</translation>
+    </message>
+    <message>
+        <source>Summary:</source>
+        <translation>Összegzés:</translation>
+    </message>
+    <message>
+        <source>Body:</source>
+        <translation>Test:</translation>
     </message>
     <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Saját üzenet használata médiaváltás értesítéseknél</translation>
-    </message>
-    <message>
-        <source>Summary</source>
-        <translation>Összegzés</translation>
-    </message>
-    <message>
-        <source>Body</source>
-        <translation>Test</translation>
     </message>
     <message>
         <source>M3U support</source>
@@ -1652,32 +1602,16 @@
         <translation>Használja a megadott FPS-t a MicroDVD feliratokban (ha létezik)</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>Meghatározott hosszúság nélkül feliratok maximális időtartama</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>ms</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Frissítési idő</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Kijelzett hang hossz</translation>
-    </message>
-    <message>
-        <source>FFT spectrum size</source>
-        <translation>FFT spektrum mérete</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>Meghatározott hosszúság nélkül feliratok maximális időtartama: </translation>
     </message>
     <message>
         <source>Use shared memory</source>
         <translation>Megosztott memória használata</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>XVideo kimenetek</translation>
+        <source>XVideo outputs: </source>
+        <translation>XVideo kimenetek: </translation>
     </message>
     <message>
         <source>Bit-perfect audio</source>
@@ -1696,10 +1630,6 @@
         <translation>Felhasználónév megjelenítése a keresési eredményekben</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Előnyben részesített minőség</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translation>Nulla másolásos dekódolás Intel hardveren (kísérleti)</translation>
     </message>
@@ -1712,20 +1642,12 @@
         <translation>Luxus mód</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>Előnyben részesített videokodek</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>Késleltetés</translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation>Csak teljes képernyő</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
+        <source> FPS</source>
+        <translation> FPS</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1752,6 +1674,10 @@
         <translation>Próbálja meg automatikusan újracsatlakoztatni a hálózati kapcsolatot</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 kHz</translation>
     </message>
@@ -1764,6 +1690,18 @@
         <translation>Lineáris hangerőskála az FFT spektrumban</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Frissítési idő: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Kijelzett hang hossz: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>FFT spektrum mérete: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>Határérték frekvencia az FFT spektrumban</translation>
     </message>
@@ -1774,6 +1712,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>Hasznos a HLS feliratok bekapcsolásakor</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Videó dekódolásához használt szálak: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Alacsony felbontású dekódolás (csak néhány kodek): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Többszálas dekódolás módszere: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1804,8 +1754,68 @@
         <translation>FFmpeg hangszűrők, például: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>Frekvenciavágás: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>Jel szint: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>Visszhang késleltetése: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>Visszhang ereje: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>Visszhang ismétlése: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>Csúcs határ: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>Kiadási idő: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>Gyors tömörítési arány: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>Teljes tömörítési arány: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Hang equalizer minősége: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>szűrő mérete: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>Csúszkák száma a hangszínszabályzóban: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>Minimum frekvencia: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>Maximum frekvencia: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>A QMPlay2 nem minden audio szűrőt támogat. Az olyan szűrők használatához, mint a „%4”, engedélyeznie kell a „csatornák kényszerű konvertálása” és a „szűrők előtti csatornák konvertálása” opciókat a lejátszási beállításokban. Kérjük, olvassa el a %1FFmpeg dokumentációt%2.%3Elérhető audio szűrők:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>Késleltetés: </translation>
     </message>
 </context>
 <context>
@@ -2056,16 +2066,20 @@
 <context>
     <name>PlayClass</name>
     <message>
-        <source>Loaded subtitles</source>
-        <translation>Betöltött feliratok</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Lejátszási sebesség</translation>
     </message>
     <message>
         <source>No image rotation</source>
         <translation>Nincs képelforgatás</translation>
+    </message>
+    <message>
+        <source>Loaded subtitles: </source>
+        <translation>Betöltött feliratok: </translation>
+    </message>
+    <message>
+        <source>Play speed: %1x</source>
+        <translation>Lejátszási sebesség: %1x</translation>
     </message>
     <message>
         <source>Horizontal flip</source>
@@ -2112,16 +2126,20 @@
         <translation>Lejátszási sebesség beállítása</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>Oldalarány</translation>
+        <source>Volume: </source>
+        <translation>Hangerő: </translation>
     </message>
     <message>
-        <source>Volume</source>
-        <translation>Hangerő</translation>
+        <source>Subtitles size: </source>
+        <translation>Felirat méret: </translation>
     </message>
     <message>
         <source>Muted sound</source>
         <translation>Némítva</translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Video késleltetés: </translation>
     </message>
     <message>
         <source>Video delay</source>
@@ -2132,16 +2150,16 @@
         <translation>Video késleltetés beállítása (sec.)</translation>
     </message>
     <message>
+        <source>Subtitles delay: </source>
+        <translation>Felirat késleltetés: </translation>
+    </message>
+    <message>
         <source>Subtitles delay</source>
         <translation>Felirat késleltetés</translation>
     </message>
     <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>Felirat késleltetés beállítása (sec.)</translation>
-    </message>
-    <message>
-        <source>Subtitles size</source>
-        <translation>Felirat méret</translation>
     </message>
     <message>
         <source>Audio off</source>
@@ -2198,6 +2216,10 @@
     <message>
         <source>Zoom: %1</source>
         <translation>Nagyítás: %1</translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>Oldalarány: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2532,8 +2554,8 @@
         <translation>A lejátszási lista betöltése folyamatban...</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Látható elemek</translation>
+        <source>Visible entries: </source>
+        <translation>Látható elemek: </translation>
     </message>
     <message>
         <source>Failed to delete one or more selected entries.</source>
@@ -2892,10 +2914,6 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
         <translation>Modulok</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translation>Tartalmazza</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Feliratok</translation>
     </message>
@@ -3024,12 +3042,28 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
         <translation>Csak fájlnevek megjelenítése a lejátszási listában</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Erősítés: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>Amplify (metaadatok nélkül): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> sec</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Ismétlési mód megjegyzése</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Proxy szerver használata</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>Tartalmazza:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3144,14 +3178,6 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
         <translation>Levágás megelőzése</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Erősítés</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>Amplify (metaadatok nélkül)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>Ha félig van bejelölve, akkor egy kis késleltetés van a kattintás és a szüneteltetés között</translation>
     </message>
@@ -3194,10 +3220,6 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Rövid tekerés (bal és jobb iránybillentyűk): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>sec</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3647,32 +3669,32 @@ Csak részben ellenőrzött, ha a tartalom a megadott értéknél kevesebb csato
         <translation>Borítókép mentése</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Cím</translation>
+        <source>Title: </source>
+        <translation>Cím: </translation>
     </message>
     <message>
-        <source>Artist</source>
-        <translation>Előadó</translation>
+        <source>Artist: </source>
+        <translation>Előadó: </translation>
     </message>
     <message>
-        <source>Album</source>
-        <translation>Album</translation>
+        <source>Album: </source>
+        <translation>Album: </translation>
     </message>
     <message>
-        <source>Comment</source>
-        <translation>Megjegyzés</translation>
+        <source>Comment: </source>
+        <translation>Megjegyzés: </translation>
     </message>
     <message>
-        <source>Genre</source>
-        <translation>Műfaj</translation>
+        <source>Genre: </source>
+        <translation>Műfaj: </translation>
     </message>
     <message>
-        <source>Year</source>
-        <translation>Év</translation>
+        <source>Year: </source>
+        <translation>Év: </translation>
     </message>
     <message>
-        <source>Track</source>
-        <translation>Szám</translation>
+        <source>Track: </source>
+        <translation>Szám: </translation>
     </message>
     <message>
         <source>Loading cover picture</source>
@@ -3692,6 +3714,13 @@ Csak részben ellenőrzött, ha a tartalom a megadott értéknél kevesebb csato
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>Hang generátor (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3804,6 +3833,11 @@ Csak részben ellenőrzött, ha a tartalom a megadott értéknél kevesebb csato
     <message>
         <source>Sharpness</source>
         <translation>Élesség</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

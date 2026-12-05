@@ -38,6 +38,14 @@
         <translation>QMPlay2 Hakkında</translation>
     </message>
     <message>
+        <source>Programmer:</source>
+        <translation>Programlayan:</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>Sürüm:</translation>
+    </message>
+    <message>
         <source>Logs</source>
         <translation>Günlükler</translation>
     </message>
@@ -58,16 +66,8 @@
         <translation>Değişiklik günlüğü</translation>
     </message>
     <message>
-        <source>Version</source>
-        <translation>Sürüm</translation>
-    </message>
-    <message>
         <source>video and audio player</source>
         <translation>Video ve ses oynatıcısı</translation>
-    </message>
-    <message>
-        <source>Programmer</source>
-        <translation>Programlayan</translation>
     </message>
     <message>
         <source>Contributors</source>
@@ -104,12 +104,12 @@
         <translation>Ton üreteci</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Кanal sayısı</translation>
+        <source>Channel count: </source>
+        <translation>Кanal sayısı: </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Örnekleme hızı</translation>
+        <source>Sample rate: </source>
+        <translation>Örnekleme hızı: </translation>
     </message>
     <message>
         <source>Play</source>
@@ -161,12 +161,36 @@
         <translation>Özel renkler kullan</translation>
     </message>
     <message>
+        <source>Slider button color:</source>
+        <translation>Sürgü düğmesi rengi:</translation>
+    </message>
+    <message>
+        <source>Slider highlight color:</source>
+        <translation>Sürgü vurgusu rengi:</translation>
+    </message>
+    <message>
         <source>Gradient in the video window</source>
         <translation>Video penceresindeki renk geçişi</translation>
     </message>
     <message>
+        <source>The color on the top and bottom:</source>
+        <translation>Üstteki ve alttaki renk:</translation>
+    </message>
+    <message>
+        <source>Color in the middle:</source>
+        <translation>Ortadaki renk:</translation>
+    </message>
+    <message>
+        <source>Text color:</source>
+        <translation>Metin rengi:</translation>
+    </message>
+    <message>
         <source>Wallpaper in the main window</source>
         <translation>Ana penceredeki duvar kağıdı</translation>
+    </message>
+    <message>
+        <source>Transparency: </source>
+        <translation>Saydamlık: </translation>
     </message>
     <message>
         <source>Select wallpaper</source>
@@ -189,10 +213,6 @@
         <translation>Kaldırılıyor</translation>
     </message>
     <message>
-        <source>Do you want to remove</source>
-        <translation>Kaldırmak istiyor musunuz</translation>
-    </message>
-    <message>
         <source>Loading wallpaper</source>
         <translatorcomment>Onay kutusu başlığı</translatorcomment>
         <translation>Duvar kağıdı yükleniyor</translation>
@@ -210,28 +230,12 @@
         <translation>Yeni</translation>
     </message>
     <message>
+        <source>Do you want to remove: &quot;%1&quot;?</source>
+        <translation>Kaldırmak istiyor musunuz: &quot;%1&quot;?</translation>
+    </message>
+    <message>
         <source>Default color scheme</source>
         <translation>Öntanıml renk şeması</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Saydamlık</translation>
-    </message>
-    <message>
-        <source>Text color</source>
-        <translation>Metin rengi</translation>
-    </message>
-    <message>
-        <source>Slider button color</source>
-        <translation>Sürgü düğmesi rengi</translation>
-    </message>
-    <message>
-        <source>The color on the top and bottom</source>
-        <translation>Üstteki ve alttaki renk</translation>
-    </message>
-    <message>
-        <source>Color in the middle</source>
-        <translation>Ortadaki renk</translation>
     </message>
     <message>
         <source>Volatile settings</source>
@@ -240,10 +244,6 @@
     <message>
         <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
         <translation>yazılabilir değil, yeniden başlatmanın ardından ayarlar yitecek. Yeni bir renk şeması oluşturmayı düşünün!</translation>
-    </message>
-    <message>
-        <source>Slider highlight color</source>
-        <translation>Sürgü vurgusu rengi</translation>
     </message>
 </context>
 <context>
@@ -272,12 +272,12 @@
 <context>
     <name>AudioCD</name>
     <message>
-        <source>Path</source>
-        <translation>Yol</translation>
-    </message>
-    <message>
         <source>AudioCD</source>
         <translation>Ses CD’si</translation>
+    </message>
+    <message>
+        <source>Path:</source>
+        <translation>Yol:</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -349,10 +349,6 @@
 <context>
     <name>AudioThr</name>
     <message>
-        <source>Error during initialization</source>
-        <translation>Başlatma sırasında hata</translation>
-    </message>
-    <message>
         <source>Module</source>
         <translation>Моdül</translation>
     </message>
@@ -365,12 +361,16 @@
         <translation>Hz</translation>
     </message>
     <message>
+        <source>sets the parameters to: </source>
+        <translation>parametreleri şu şekilde ayarlar: </translation>
+    </message>
+    <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
         <translation>zorunlu parametrelerden birinde değişiklik gerektirir, ses devre dışı bırakıldı …</translation>
     </message>
     <message>
-        <source>sets the parameters to</source>
-        <translation>parametreleri şu şekilde ayarlar</translation>
+        <source>Error during initialization: </source>
+        <translation>Başlatma sırasında hata: </translation>
     </message>
 </context>
 <context>
@@ -380,8 +380,8 @@
         <translation>Uyarlanır</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Taramasızlaştırma yöntemi</translation>
+        <source>Deinterlacing method (CUVID): </source>
+        <translation>Taramasızlaştırma yöntemi (CUVID): </translation>
     </message>
 </context>
 <context>
@@ -403,12 +403,13 @@
         <translation>Pariteyi kendiliğinden algıla</translation>
     </message>
     <message>
-        <source>Parity (if not detected automatically)</source>
-        <translation>Parite (kendiliğinden algılanmazsa)</translation>
+        <source>Deinterlacing method (%1): </source>
+        <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
+        <translation>Taramasızlaştırma yöntemi (%1): </translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Taramasızlaştırma yöntemi</translation>
+        <source>Parity (if not detected automatically): </source>
+        <translation>Parite (kendiliğinden algılanmazsa): </translation>
     </message>
     <message>
         <source>software decoding</source>
@@ -434,6 +435,103 @@
         <translation>Açılıyor</translation>
     </message>
     <message>
+        <source>Cannot open: </source>
+        <translation>Açılamadı: </translation>
+    </message>
+    <message>
+        <source>title:</source>
+        <translation>başlık:</translation>
+    </message>
+    <message>
+        <source>format:</source>
+        <translation>biçim:</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Başlık:</translation>
+    </message>
+    <message>
+        <source>%1:</source>
+        <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Аdres:</translation>
+    </message>
+    <message>
+        <source>File path: </source>
+        <translation>Dosya yolu: </translation>
+    </message>
+    <message>
+        <source>File name: </source>
+        <translation>Dosya adı: </translation>
+    </message>
+    <message>
+        <source>Bitrate:</source>
+        <translation>Bit hızı:</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Biçim:</translation>
+    </message>
+    <message>
+        <source>Programs:</source>
+        <translation>Programlar:</translation>
+    </message>
+    <message>
+        <source>Chapters:</source>
+        <translation>Fasıllar:</translation>
+    </message>
+    <message>
+        <source>codec:</source>
+        <translation>kodlayıcı:</translation>
+    </message>
+    <message>
+        <source>size:</source>
+        <translation>boyut:</translation>
+    </message>
+    <message>
+        <source>aspect ratio:</source>
+        <translation>en–boy oranı:</translation>
+    </message>
+    <message>
+        <source>FPS:</source>
+        <translation>FPS:</translation>
+    </message>
+    <message>
+        <source>bitrate:</source>
+        <translation>bit hızı:</translation>
+    </message>
+    <message>
+        <source>artist:</source>
+        <translation>sanatçı:</translation>
+    </message>
+    <message>
+        <source>sample rate:</source>
+        <translation>örnekleme hızı:</translation>
+    </message>
+    <message>
+        <source>channels:</source>
+        <translation>kanallar:</translation>
+    </message>
+    <message>
+        <source>Video streams:</source>
+        <translation>Video akışları:</translation>
+    </message>
+    <message>
+        <source>Audio streams:</source>
+        <translation>Ses akışları:</translation>
+    </message>
+    <message>
+        <source>Subtitles streams:</source>
+        <translation>Altyazı akışları:</translation>
+    </message>
+    <message>
+        <source>Attached files:</source>
+        <translation>Ekli dosyalar:</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Oynatma</translation>
     </message>
@@ -446,96 +544,16 @@
         <translation>Duraklatıldı</translation>
     </message>
     <message>
-        <source>Address</source>
-        <translation>Аdres</translation>
-    </message>
-    <message>
-        <source>Bitrate</source>
-        <translation>Bit hızı</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Biçim</translation>
-    </message>
-    <message>
         <source>Chapter</source>
         <translation>Fasıl</translation>
-    </message>
-    <message>
-        <source>title</source>
-        <translation>başlık</translation>
-    </message>
-    <message>
-        <source>codec</source>
-        <translation>kodlayıcı</translation>
-    </message>
-    <message>
-        <source>aspect ratio</source>
-        <translation>en–boy oranı</translation>
-    </message>
-    <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
-    </message>
-    <message>
-        <source>sample rate</source>
-        <translation>örnekleme hızı</translation>
-    </message>
-    <message>
-        <source>format</source>
-        <translation>biçim</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>Başlık</translation>
-    </message>
-    <message>
-        <source>artist</source>
-        <translation>sanatçı</translation>
     </message>
     <message>
         <source>loaded from file</source>
         <translation>dosyadan yüklendi</translation>
     </message>
     <message>
-        <source>File path</source>
-        <translation>Dosya yolu</translation>
-    </message>
-    <message>
-        <source>File name</source>
-        <translation>Dosya adı</translation>
-    </message>
-    <message>
         <source>Stream</source>
         <translation>Akış</translation>
-    </message>
-    <message>
-        <source>Chapters</source>
-        <translation>Fasıllar</translation>
-    </message>
-    <message>
-        <source>Video streams</source>
-        <translation>Video akışları</translation>
-    </message>
-    <message>
-        <source>Audio streams</source>
-        <translation>Ses akışları</translation>
-    </message>
-    <message>
-        <source>Subtitles streams</source>
-        <translation>Altyazı akışları</translation>
-    </message>
-    <message>
-        <source>Attached files</source>
-        <translation>Ekli dosyalar</translation>
-    </message>
-    <message>
-        <source>bitrate</source>
-        <translation>bit hızı</translation>
-    </message>
-    <message>
-        <source>channels</source>
-        <translation>kanallar</translation>
     </message>
     <message>
         <source>mono</source>
@@ -546,20 +564,8 @@
         <translation>stereo</translation>
     </message>
     <message>
-        <source>size</source>
-        <translation>boyut</translation>
-    </message>
-    <message>
-        <source>Cannot open</source>
-        <translation>Açılamadı</translation>
-    </message>
-    <message>
         <source>Save cover picture</source>
         <translation>Kapak resmini kaydet</translation>
-    </message>
-    <message>
-        <source>Programs</source>
-        <translation>Programlar</translation>
     </message>
     <message>
         <source>Program</source>
@@ -585,16 +591,16 @@
         <translation>İndirmeyi durdur</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Dosya boyutu</translation>
-    </message>
-    <message>
         <source>Download again</source>
         <translation>Yeniden indir</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>Oynat</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Dosya boyutu: </translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -720,10 +726,6 @@
         <translation>Yanlış yol</translation>
     </message>
     <message>
-        <source>File size</source>
-        <translation>Dosya boyutu</translation>
-    </message>
-    <message>
         <source>Error while writing tags, please check if you have permission to modify the file!</source>
         <translation>Etiketler yazılırken hata oluştu, lütfen dosyayı değiştirme izniniz olup olmadığını denetleyin!</translation>
     </message>
@@ -742,6 +744,10 @@
     <message>
         <source>Browse for a file that contains more than one track</source>
         <translation>Birden fazla parça içeren bir dosyaya göz at</translation>
+    </message>
+    <message>
+        <source>File size: </source>
+        <translation>Dosya boyutu: </translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -824,8 +830,12 @@
         <translation>Yok</translation>
     </message>
     <message>
-        <source>Deinterlacing method</source>
-        <translation>Taramasızlaştırma yöntemi</translation>
+        <source>Deinterlacing method (VA-API, Intel only): </source>
+        <translation>Taramasızlaştırma yöntemi (VA-API, yalnızca Intel): </translation>
+    </message>
+    <message>
+        <source>Deinterlacing method (VA-API): </source>
+        <translation>Taramasızlaştırma yöntemi (VA-API): </translation>
     </message>
 </context>
 <context>
@@ -971,24 +981,24 @@
         <translation>Віlgi</translation>
     </message>
     <message>
-        <source>Video bitrate</source>
-        <translation>Video bit hızı</translation>
+        <source>Audio bitrate: %1%2</source>
+        <translation>Ses bit hızı: %1%2</translation>
     </message>
     <message>
-        <source>Audio bitrate</source>
-        <translation>Ses bit hızı</translation>
+        <source>Video bitrate: %1%2</source>
+        <translation>Video bit hızı: %1%2</translation>
     </message>
     <message>
-        <source>Buffer</source>
-        <translation>Arabellek</translation>
+        <source>visible: </source>
+        <translation>görünür: </translation>
+    </message>
+    <message>
+        <source>Buffer: </source>
+        <translation>Arabellek: </translation>
     </message>
     <message>
         <source>interlaced</source>
         <translation>taramalı</translation>
-    </message>
-    <message>
-        <source>visible</source>
-        <translation>görünür</translation>
     </message>
 </context>
 <context>
@@ -1065,10 +1075,6 @@
         <translation>Dizin seç</translation>
     </message>
     <message>
-        <source>Pointed position</source>
-        <translation>Belirtilen konum</translation>
-    </message>
-    <message>
         <source>&amp;Hide</source>
         <translation>G&amp;izle</translation>
     </message>
@@ -1099,6 +1105,10 @@
     <message>
         <source>Save playlist</source>
         <translation>Oynatma listesini kaydet</translation>
+    </message>
+    <message>
+        <source>Pointed position: </source>
+        <translation>Belirtilen konum: </translation>
     </message>
     <message>
         <source>Are you sure you want to quit?</source>
@@ -1205,6 +1215,10 @@
         <translation>etkin</translation>
     </message>
     <message>
+        <source>Default length: </source>
+        <translation>Öntanımlı uzunluk: </translation>
+    </message>
+    <message>
         <source>M3U support</source>
         <translation>M3U desteği</translation>
     </message>
@@ -1221,20 +1235,32 @@
         <translation>MicroDVD altyazılarında (varsa) belirtilen FPS’yi kullan</translation>
     </message>
     <message>
-        <source>The maximum duration of subtitles without a specified length</source>
-        <translation>Belirli bir uzunluk olmadan altyazıların en yüksek süresi</translation>
+        <source>The maximum duration of subtitles without a specified length: </source>
+        <translation>Belirli bir uzunluk olmadan altyazıların en yüksek süresi: </translation>
     </message>
     <message>
         <source>Enabled</source>
         <translation>Etkin</translation>
     </message>
     <message>
+        <source> sec</source>
+        <translation> sn</translation>
+    </message>
+    <message>
+        <source>Maximum latency: </source>
+        <translation>En yüksek gecikme: </translation>
+    </message>
+    <message>
+        <source>Playback device: </source>
+        <translation>Oynatma aygıtı: </translation>
+    </message>
+    <message>
         <source>Use shared memory</source>
         <translation>Paylaşılan bellek kullan</translation>
     </message>
     <message>
-        <source>XVideo outputs</source>
-        <translation>XVideo çıktıları</translation>
+        <source>XVideo outputs: </source>
+        <translation>XVideo çıktıları: </translation>
     </message>
     <message>
         <source>OpenMPT enabled</source>
@@ -1317,10 +1343,6 @@
         <translation>Çok kanallı aygıt için kendiliğinden arama</translation>
     </message>
     <message>
-        <source>Playback device</source>
-        <translation>Oynatma aygıtı</translation>
-    </message>
-    <message>
         <source>Autodetect</source>
         <translation>Kendiliğinden algıla</translation>
     </message>
@@ -1337,10 +1359,6 @@
         <translation>16× daha küçük</translation>
     </message>
     <message>
-        <source>Method of multithreaded decoding</source>
-        <translation>Çok iş parçacıklı kod çözme yöntemi</translation>
-    </message>
-    <message>
         <source>Frames</source>
         <translation>Kareler</translation>
     </message>
@@ -1349,36 +1367,12 @@
         <translation>Dilimler</translation>
     </message>
     <message>
-        <source>Maximum latency</source>
-        <translation>En yüksek gecikme</translation>
-    </message>
-    <message>
-        <source>Refresh time</source>
-        <translation>Yenileme zamanı</translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>sn</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation>ms</translation>
-    </message>
-    <message>
         <source>Voice removal</source>
         <translation>Ses silme</translation>
     </message>
     <message>
-        <source>Sound equalizer quality</source>
-        <translation>Ses dengeleyicisi kalitesi</translation>
-    </message>
-    <message>
         <source>Low</source>
         <translation>Düşük</translation>
-    </message>
-    <message>
-        <source>filter size</source>
-        <translation>süzgeç boyutu</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -1398,24 +1392,24 @@
         <translation>Sıkıştırılmamış PCM sesi</translation>
     </message>
     <message>
-        <source>File extensions (semicolon separated)</source>
-        <translation>Dosya uzantıları (noktalı virgülle ayrılmış)</translation>
-    </message>
-    <message>
         <source>Format</source>
         <translation>Biçim</translation>
     </message>
     <message>
-        <source>Channel count</source>
-        <translation>Кanal sayısı</translation>
+        <source>File extensions (semicolon separated): </source>
+        <translation>Dosya uzantıları (noktalı virgülle ayrılmış): </translation>
     </message>
     <message>
-        <source>Sample rate</source>
-        <translation>Örnekleme hızı</translation>
+        <source>Channel count: </source>
+        <translation>Кanal sayısı: </translation>
     </message>
     <message>
-        <source>Offset</source>
-        <translation>Ofset</translation>
+        <source>Sample rate: </source>
+        <translation>Örnekleme hızı: </translation>
+    </message>
+    <message>
+        <source>Offset: </source>
+        <translation>Ofset: </translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1450,15 +1444,6 @@
         <translation>QMPlay2 ile oynat</translation>
     </message>
     <message>
-        <source>FFT spectrum size</source>
-        <translatorcomment>spectrum KDE içinde tayf diye çevrilmiş. Uymuyorsa uyarlamak gerekebilir.</translatorcomment>
-        <translation>FFT tayfı boyutu</translation>
-    </message>
-    <message>
-        <source>Displayed sound length</source>
-        <translation>Görüntülenen ses uzunluğu</translation>
-    </message>
-    <message>
         <source>Set as default AudioCD player</source>
         <translation>Öntanımlı Ses CD’si oynatıcısı olarak ayarla</translation>
     </message>
@@ -1471,16 +1456,8 @@
         <translation>Kare atlamayı zorla</translation>
     </message>
     <message>
-        <source>Low resolution decoding (only some codecs)</source>
-        <translation>Düşük çözünürlüklü kod çözme (yalnızca bazı kodlayıcılar)</translation>
-    </message>
-    <message>
         <source>Hurry up</source>
         <translation>Acele et</translation>
-    </message>
-    <message>
-        <source>Number of threads used to decode video</source>
-        <translation>Videonun kodunu çözmek için kullanılacak iş parçacığı sayısı</translation>
     </message>
     <message>
         <source>Demuxer</source>
@@ -1502,6 +1479,14 @@
     <message>
         <source>Reverse the right channel phase</source>
         <translation>Sağ kanal evresini tersine çevir</translation>
+    </message>
+    <message>
+        <source>Preferred video codec: </source>
+        <translation>Tercih edilen video kodlayıcısı: </translation>
+    </message>
+    <message>
+        <source>Preferred quality: </source>
+        <translation>Tercih edilen kalite: </translation>
     </message>
     <message>
         <source>Download covers</source>
@@ -1549,41 +1534,12 @@
         <translation>Yankı</translation>
     </message>
     <message>
-        <source>Echo delay</source>
-        <translation>Yankı gecikmesi</translation>
-    </message>
-    <message>
-        <source>Echo volume</source>
-        <translatorcomment>Ses oranı da diyebilirdik</translatorcomment>
-        <translation>Yankı sesi düzeyi</translation>
-    </message>
-    <message>
-        <source>Echo repeat</source>
-        <translation>Yankı yinelemesi</translation>
-    </message>
-    <message>
         <source>Echo surround</source>
         <translation>Yankı çevresi</translation>
     </message>
     <message>
         <source>Use the program via MPRIS2 interface</source>
         <translation>Programı MPRIS2 arayüzü üzerinden kullan</translation>
-    </message>
-    <message>
-        <source>Slider count in sound equalizer</source>
-        <translation>Ses dengeleyicisindeki sürgü sayısı</translation>
-    </message>
-    <message>
-        <source>Minimum frequency</source>
-        <translation>En düşük frekans</translation>
-    </message>
-    <message>
-        <source>Maximum frequency</source>
-        <translation>En yüksek frekans</translation>
-    </message>
-    <message>
-        <source>Default length</source>
-        <translation>Öntanımlı uzunluk</translation>
     </message>
     <message>
         <source>Display available subtitles</source>
@@ -1619,48 +1575,24 @@
         <translation>Oynatma durumu değiştiğinde bildirim göster</translation>
     </message>
     <message>
+        <source>Notification timeout:</source>
+        <translation>Bildirim zaman aşımı:</translation>
+    </message>
+    <message>
         <source>Use a custom message for media change notifications</source>
         <translation>Ortam değişikliği bildirimleri için özel ileti kullan</translation>
     </message>
     <message>
-        <source>Summary</source>
-        <translation>Özet</translation>
+        <source>Summary:</source>
+        <translation>Özet:</translation>
     </message>
     <message>
-        <source>Body</source>
-        <translation>Gövde</translation>
-    </message>
-    <message>
-        <source>Notification timeout</source>
-        <translation>Bildirim zaman aşımı</translation>
-    </message>
-    <message>
-        <source>Peak limit</source>
-        <translation>Tepe sınırı</translation>
-    </message>
-    <message>
-        <source>Release time</source>
-        <translation>Yayım zamanı</translation>
-    </message>
-    <message>
-        <source>Fast compression ratio</source>
-        <translation>Hızlı sıkıştırma oranı</translation>
-    </message>
-    <message>
-        <source>Overall compression ratio</source>
-        <translation>Genel sıkıştırma oranı</translation>
+        <source>Body:</source>
+        <translation>Gövde:</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
         <translation>Devingen erim sıkıştırması</translation>
-    </message>
-    <message>
-        <source>Cut frequency</source>
-        <translation>Kesme sıklığı</translation>
-    </message>
-    <message>
-        <source>Feed level</source>
-        <translation>Besleme düzeyi</translation>
     </message>
     <message>
         <source>Equalizer</source>
@@ -1703,10 +1635,6 @@
         <translation>Arama sonuçlarında kullanıcı adını göster</translation>
     </message>
     <message>
-        <source>Preferred quality</source>
-        <translation>Tercih edilen kalite</translation>
-    </message>
-    <message>
         <source>Zero-copy decoding on Intel hardware (experimental)</source>
         <translatorcomment>Zero-copy için yerleşik bir çeviri henüz yok.</translatorcomment>
         <translation>Intel donanımında sıfır kopyalı kod çözme (deneysel)</translation>
@@ -1720,20 +1648,12 @@
         <translation>Özel kip</translation>
     </message>
     <message>
-        <source>Preferred video codec</source>
-        <translation>Tercih edilen video kodlayıcısı</translation>
-    </message>
-    <message>
-        <source>Delay</source>
-        <translation>Gecikme</translation>
-    </message>
-    <message>
         <source>Only in full screen</source>
         <translation>Yalnızca tam ekranda</translation>
     </message>
     <message>
-        <source>FPS</source>
-        <translation>FPS</translation>
+        <source> FPS</source>
+        <translation> FPS</translation>
     </message>
     <message>
         <source>Minimum video FPS to double the frame rate</source>
@@ -1760,6 +1680,10 @@
         <translation>Ağ bağlantısını kendiliğinden yeniden kurmayı deneyin</translation>
     </message>
     <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
         <source>%1 kHz</source>
         <translation>%1 kHz</translation>
     </message>
@@ -1772,6 +1696,18 @@
         <translation>FFT tayfında doğrusal ses düzeyi ölçeği</translation>
     </message>
     <message>
+        <source>Refresh time: </source>
+        <translation>Yenileme zamanı: </translation>
+    </message>
+    <message>
+        <source>Displayed sound length: </source>
+        <translation>Görüntülenen ses uzunluğu: </translation>
+    </message>
+    <message>
+        <source>FFT spectrum size: </source>
+        <translation>FFT tayfı boyutu: </translation>
+    </message>
+    <message>
         <source>Limit frequency in FFT spectrum</source>
         <translation>FFT tayfındaki frekansı sınırla</translation>
     </message>
@@ -1782,6 +1718,18 @@
     <message>
         <source>Useful for turning on HLS subtitles</source>
         <translation>HLS altyazılarını açarken kullanışlıdır</translation>
+    </message>
+    <message>
+        <source>Number of threads used to decode video: </source>
+        <translation>Videonun kodunu çözmek için kullanılacak iş parçacığı sayısı: </translation>
+    </message>
+    <message>
+        <source>Low resolution decoding (only some codecs): </source>
+        <translation>Düşük çözünürlüklü kod çözme (yalnızca bazı kodlayıcılar): </translation>
+    </message>
+    <message>
+        <source>Method of multithreaded decoding: </source>
+        <translation>Çok iş parçacıklı kod çözme yöntemi: </translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1812,8 +1760,68 @@
         <translation>FFmpeg ses süzgeçleri, örnek: %1</translation>
     </message>
     <message>
+        <source>Cut frequency: </source>
+        <translation>Kesme sıklığı: </translation>
+    </message>
+    <message>
+        <source>Feed level: </source>
+        <translation>Besleme düzeyi: </translation>
+    </message>
+    <message>
+        <source>Echo delay: </source>
+        <translation>Yankı gecikmesi: </translation>
+    </message>
+    <message>
+        <source>Echo volume: </source>
+        <translation>Yankı sesi düzeyi: </translation>
+    </message>
+    <message>
+        <source>Echo repeat: </source>
+        <translation>Yankı yinelemesi: </translation>
+    </message>
+    <message>
+        <source>Peak limit: </source>
+        <translation>Tepe sınırı: </translation>
+    </message>
+    <message>
+        <source>Release time: </source>
+        <translation>Yayım zamanı: </translation>
+    </message>
+    <message>
+        <source>Fast compression ratio: </source>
+        <translation>Hızlı sıkıştırma oranı: </translation>
+    </message>
+    <message>
+        <source>Overall compression ratio: </source>
+        <translation>Genel sıkıştırma oranı: </translation>
+    </message>
+    <message>
+        <source>Sound equalizer quality: </source>
+        <translation>Ses dengeleyicisi kalitesi: </translation>
+    </message>
+    <message>
+        <source>filter size: %1</source>
+        <translation>süzgeç boyutu: %1</translation>
+    </message>
+    <message>
+        <source>Slider count in sound equalizer: </source>
+        <translation>Ses dengeleyicisindeki sürgü sayısı: </translation>
+    </message>
+    <message>
+        <source>Minimum frequency: </source>
+        <translation>En düşük frekans: </translation>
+    </message>
+    <message>
+        <source>Maximum frequency: </source>
+        <translation>En yüksek frekans: </translation>
+    </message>
+    <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
         <translation>QMPlay2’de tüm ses süzgeçleri desteklenmez. “%4” gibi ses süzgeçlerini kullanmak için “kanal dönüşümünü zorla” ve “Süzgeç öncesinde kanal dönüşümünü kullan” ayarlarını etkinleştirmelisiniz. Lütfen %1FFmpeg belgelendirmesine bakın%2.%3Kullanılabilir ses süzgeçleri:</translation>
+    </message>
+    <message>
+        <source>Delay: </source>
+        <translation>Gecikme: </translation>
     </message>
 </context>
 <context>
@@ -2068,16 +2076,8 @@
         <translation>Durduruldu</translation>
     </message>
     <message>
-        <source>Aspect ratio</source>
-        <translation>En–boy oranı</translation>
-    </message>
-    <message>
         <source>Play speed</source>
         <translation>Oynatma hızı</translation>
-    </message>
-    <message>
-        <source>Volume</source>
-        <translation>Ses düzeyi</translation>
     </message>
     <message>
         <source>Muted sound</source>
@@ -2092,16 +2092,8 @@
         <translation>Altyazı gecikmesi</translation>
     </message>
     <message>
-        <source>Subtitles size</source>
-        <translation>Altyazı boyutu</translation>
-    </message>
-    <message>
         <source>Set subtitles delay (sec.)</source>
         <translation>Altyazı gecikmesini ayarla (sn.)</translation>
-    </message>
-    <message>
-        <source>Loaded subtitles</source>
-        <translation>Yüklü altyazılar</translation>
     </message>
     <message>
         <source>Subtitles off</source>
@@ -2156,6 +2148,22 @@
         <translation>90° döndür</translation>
     </message>
     <message>
+        <source>Volume: </source>
+        <translation>Ses düzeyi: </translation>
+    </message>
+    <message>
+        <source>Video delay: </source>
+        <translation>Video gecikmesi: </translation>
+    </message>
+    <message>
+        <source>Subtitles delay: </source>
+        <translation>Altyazı gecikmesi: </translation>
+    </message>
+    <message>
+        <source>Subtitles size: </source>
+        <translation>Altyazı boyutu: </translation>
+    </message>
+    <message>
         <source>Rotation is not supported by this video output module</source>
         <translation>Bu video çıkış modülü döndürmeyi desteklemiyor</translation>
     </message>
@@ -2196,6 +2204,10 @@
         <translation>Kayıt durduruldu</translation>
     </message>
     <message>
+        <source>Loaded subtitles: </source>
+        <translation>Yüklü altyazılar: </translation>
+    </message>
+    <message>
         <source>Integer scaling: enabled</source>
         <translation>Tamsayı ölçeklendirmesi: Etkin</translation>
     </message>
@@ -2204,8 +2216,16 @@
         <translation>Tamsayı ölçeklendirmesi: Devre dışı</translation>
     </message>
     <message>
+        <source>Play speed: %1x</source>
+        <translation>Oynatma hızı: %1x</translation>
+    </message>
+    <message>
         <source>Zoom: %1</source>
         <translation>Yakınlaştırma: %1</translation>
+    </message>
+    <message>
+        <source>Aspect ratio: </source>
+        <translation>En–boy oranı: </translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2534,8 +2554,8 @@
         <translation>Oynatma listesi şimdi yükleniyor…</translation>
     </message>
     <message>
-        <source>Visible entries</source>
-        <translation>Görünür girdiler</translation>
+        <source>Visible entries: </source>
+        <translation>Görünür girdiler: </translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list?</source>
@@ -2873,11 +2893,6 @@ QMPlay2 simgeleri büyütmeyecek!</translation>
         <translation>Моdüller</translation>
     </message>
     <message>
-        <source>Contains</source>
-        <translatorcomment>Modüller listesinde soldaki simgelerin üstünde durunca görünen ipucu ekranında kullanılıyor</translatorcomment>
-        <translation>İçerik</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Altyazılar</translation>
     </message>
@@ -3101,12 +3116,28 @@ Kısmen işaretli, sürgüde aramayı etkilemez.</translation>
         <translation>Çalma listesinde her zaman yalnızca dosya adlarını göster</translation>
     </message>
     <message>
+        <source>Amplify: </source>
+        <translation>Genleştir: </translation>
+    </message>
+    <message>
+        <source>Amplify (no metadata): </source>
+        <translation>Yükselt (üstveri yok): </translation>
+    </message>
+    <message>
+        <source> sec</source>
+        <translation> sn</translation>
+    </message>
+    <message>
         <source>Remember repeat mode</source>
         <translation>Yinelema kipini anımsa</translation>
     </message>
     <message>
         <source>Use proxy server</source>
         <translation>Vekil sunucu kullan</translation>
+    </message>
+    <message>
+        <source>Contains:</source>
+        <translation>İçerik:</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3221,14 +3252,6 @@ Kısmen işaretli, sürgüde aramayı etkilemez.</translation>
         <translation>Kırpmayı önle</translation>
     </message>
     <message>
-        <source>Amplify</source>
-        <translation>Genleştir</translation>
-    </message>
-    <message>
-        <source>Amplify (no metadata)</source>
-        <translation>Yükselt (üstveri yok)</translation>
-    </message>
-    <message>
         <source>Partially checked means that there is a delay between click and pausing</source>
         <translation>Kısmen işaretli, tıklama ve duraklatma arasında gecikme olduğu anlamına gelir</translation>
     </message>
@@ -3271,10 +3294,6 @@ Kısmen işaretli, sürgüde aramayı etkilemez.</translation>
     <message>
         <source>Short seeking (left and right arrows): </source>
         <translation>Kısa arama (sol ve sağ oklar): </translation>
-    </message>
-    <message>
-        <source>sec</source>
-        <translation>sn</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
@@ -3650,36 +3669,8 @@ Yalnızca içeriğin belirtilen değerden daha az kanalı varsa kısmen işaretl
         <translation>Etiket ekle</translation>
     </message>
     <message>
-        <source>Title</source>
-        <translation>Başlık</translation>
-    </message>
-    <message>
-        <source>Artist</source>
-        <translation>Sanatçı</translation>
-    </message>
-    <message>
-        <source>Album</source>
-        <translation>Albüm</translation>
-    </message>
-    <message>
-        <source>Comment</source>
-        <translation>Yorum</translation>
-    </message>
-    <message>
-        <source>Genre</source>
-        <translation>Tür</translation>
-    </message>
-    <message>
-        <source>Year</source>
-        <translation>Yıl</translation>
-    </message>
-    <message>
         <source>None</source>
         <translation>Yok</translation>
-    </message>
-    <message>
-        <source>Track</source>
-        <translation>Parça</translation>
     </message>
     <message>
         <source>Cover</source>
@@ -3692,6 +3683,34 @@ Yalnızca içeriğin belirtilen değerden daha az kanalı varsa kısmen işaretl
     <message>
         <source>Save cover picture</source>
         <translation>Kapak resmini kaydet</translation>
+    </message>
+    <message>
+        <source>Title: </source>
+        <translation>Başlık: </translation>
+    </message>
+    <message>
+        <source>Artist: </source>
+        <translation>Sanatçı: </translation>
+    </message>
+    <message>
+        <source>Album: </source>
+        <translation>Albüm: </translation>
+    </message>
+    <message>
+        <source>Comment: </source>
+        <translation>Yorum: </translation>
+    </message>
+    <message>
+        <source>Genre: </source>
+        <translation>Tür: </translation>
+    </message>
+    <message>
+        <source>Year: </source>
+        <translation>Yıl: </translation>
+    </message>
+    <message>
+        <source>Track: </source>
+        <translation>Parça: </translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -3711,6 +3730,13 @@ Yalnızca içeriğin belirtilen değerden daha az kanalı varsa kısmen işaretl
     <message>
         <source>Hz</source>
         <translation>Hz</translation>
+    </message>
+    <message>
+        <source>Tone generator (%1%2):
+</source>
+        <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
+        <translation>Ton üreteci (%1%2):
+</translation>
     </message>
 </context>
 <context>
@@ -3823,6 +3849,11 @@ Yalnızca içeriğin belirtilen değerden daha az kanalı varsa kısmen işaretl
     <message>
         <source>Sharpness</source>
         <translation>Keskinlik</translation>
+    </message>
+    <message>
+        <source>%1: </source>
+        <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
+        <translation>%1: </translation>
     </message>
     <message>
         <source>Gamma correction: </source>

@@ -177,9 +177,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout = new QGridLayout(youTubeB);
     layout->addWidget(userNameB, 0, 0, 1, 2);
     layout->addWidget(subtitlesB, 1, 0, 1, 2);
-    layout->addWidget(new QLabel(tr("Preferred video codec") + ": "), 2, 0, 1, 1);
+    layout->addWidget(new QLabel(tr("Preferred video codec: ")), 2, 0, 1, 1);
     layout->addWidget(m_preferredCodec, 2, 1, 1, 1);
-    layout->addWidget(new QLabel(tr("Preferred quality") + ": "), 3, 0, 1, 1);
+    layout->addWidget(new QLabel(tr("Preferred quality: ")), 3, 0, 1, 1);
     layout->addWidget(qualityPreset, 3, 1, 1, 1);
     layout->addWidget(m_allowVp9Hdr, 4, 0, 1, 2);
     layout->setContentsMargins(2, 2, 2, 2);

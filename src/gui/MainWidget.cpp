@@ -1532,7 +1532,7 @@ void MainWidget::updatePos(double pos)
 }
 void MainWidget::mousePositionOnSlider(int pos)
 {
-    statusBar->showMessage(tr("Pointed position") + ": " + timeToStr(pos / 10.0, true), 750);
+    statusBar->showMessage(tr("Pointed position: ") + timeToStr(pos / 10.0, true), 750);
 }
 
 void MainWidget::newConnection(IPCSocket *socket)

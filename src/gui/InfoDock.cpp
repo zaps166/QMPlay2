@@ -167,13 +167,13 @@ void InfoDock::setLabelValues()
 {
     QString text;
     if (audioBR > -1)
-        text += tr("Audio bitrate") + QString(": %1%2").arg(audioBR).arg(" kbps");
+        text += tr("Audio bitrate: %1%2").arg(audioBR).arg(" kbps");
     if (videoBR > -1)
     {
         const bool Mbps = (videoBR >= 1024);
         if (!text.isEmpty())
             text += "\n";
-        text += tr("Video bitrate") + QString(": %1%2").arg(Mbps ? videoBR / 1024.0 : videoBR, 0, Mbps ? 'f' : 'g', Mbps ? 3 : -1).arg(videoBR >= 1024 ? " Mbps" : " kbps");
+        text += tr("Video bitrate: %1%2").arg(Mbps ? videoBR / 1024.0 : videoBR, 0, Mbps ? 'f' : 'g', Mbps ? 3 : -1).arg(videoBR >= 1024 ? " Mbps" : " kbps");
     }
     if (videoFPS > -1.0)
     {
@@ -181,7 +181,7 @@ void InfoDock::setLabelValues()
             text += "\n";
         text += QString::number(videoFPS, 'g', 5) + " FPS";
         if (videoRealFPS >= 0.0)
-            text += ", " + tr("visible") + ": " + QString::number(videoRealFPS, 'g', 5) + " FPS";
+            text += ", " + tr("visible: ") + QString::number(videoRealFPS, 'g', 5) + " FPS";
         if (interlacedVideo)
             text += ", " + tr("interlaced");
     }
@@ -189,7 +189,7 @@ void InfoDock::setLabelValues()
 }
 void InfoDock::setBufferLabel()
 {
-    QString txt = tr("Buffer") + ": [" + Functions::sizeString(bytes1) + ", " + Functions::sizeString(bytes2) + "]";
+    QString txt = tr("Buffer: ") + "[" + Functions::sizeString(bytes1) + ", " + Functions::sizeString(bytes2) + "]";
     if (seconds1 >= 0.0 && seconds2 >= 0.0)
         txt += ", [" + QString::number(seconds1, 'f', 1) + " s" + ", " + QString::number(seconds2, 'f', 1) + " s" + "]";
     buffer->setText(txt);

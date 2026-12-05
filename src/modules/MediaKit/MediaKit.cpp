@@ -42,12 +42,12 @@ ModuleSettingsWidget::ModuleSettingsWidget( Module &module ) :
     enabledB = new QCheckBox( tr( "Enabled" ) );
     enabledB->setChecked( sets().getBool( "WriterEnabled" ) );
 
-    QLabel *delayL = new QLabel( tr( "Delay" ) + ": " );
+    QLabel *delayL = new QLabel( tr( "Delay: " ) );
 
     delayB = new QDoubleSpinBox;
     delayB->setRange( 0.01, 1.0 );
     delayB->setSingleStep( 0.01 );
-    delayB->setSuffix( " " + tr( "sec" ) );
+    delayB->setSuffix( tr(" sec") );
     delayB->setValue( sets().getDouble( "Delay" ) );
 
     QGridLayout *layout = new QGridLayout( this );

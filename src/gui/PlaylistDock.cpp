@@ -777,7 +777,7 @@ void PlaylistDock::visibleItemsCount(int count)
     if (count < 0)
         statusL->setText(tr("Playlist is being loaded now..."));
     else
-        statusL->setText(tr("Visible entries") + ": " + QString::number(count));
+        statusL->setText(tr("Visible entries: ") + QString::number(count));
 }
 void PlaylistDock::syncCurrentFolder()
 {

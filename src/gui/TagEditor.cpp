@@ -138,13 +138,13 @@ TagEditor::TagEditor() :
 
     QFormLayout *tagsLayout = new QFormLayout;
     tagsLayout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
-    tagsLayout->addRow(tr("Title") + ": ", titleE = new QLineEdit);
-    tagsLayout->addRow(tr("Artist") + ": ", artistE = new QLineEdit);
-    tagsLayout->addRow(tr("Album") + ": ", albumE = new QLineEdit);
-    tagsLayout->addRow(tr("Comment") + ": ", commentE = new QPlainTextEdit);
-    tagsLayout->addRow(tr("Genre") + ": ", genreE = new QLineEdit);
-    tagsLayout->addRow(tr("Year") + ": ", yearB);
-    tagsLayout->addRow(tr("Track") + ": ", trackB);
+    tagsLayout->addRow(tr("Title: "), titleE = new QLineEdit);
+    tagsLayout->addRow(tr("Artist: "), artistE = new QLineEdit);
+    tagsLayout->addRow(tr("Album: "), albumE = new QLineEdit);
+    tagsLayout->addRow(tr("Comment: "), commentE = new QPlainTextEdit);
+    tagsLayout->addRow(tr("Genre: "), genreE = new QLineEdit);
+    tagsLayout->addRow(tr("Year: "), yearB);
+    tagsLayout->addRow(tr("Track: "), trackB);
 
     QHBoxLayout *layout = new QHBoxLayout(this);
     layout->addLayout(tagsLayout);

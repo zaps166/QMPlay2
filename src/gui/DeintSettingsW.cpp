@@ -63,13 +63,14 @@ DeintSettingsW::DeintSettingsW()
     layout->addRow(autoParityB);
     if (m_vkYadifSpatialCheck)
         layout->addRow(m_vkYadifSpatialCheck);
-    layout->addRow(tr("Deinterlacing method") + " (" + tr("software decoding") + "): ", softwareMethodsCB);
+    //: %1 is the translated "software decoding" name
+    layout->addRow(tr("Deinterlacing method (%1): ").arg(tr("software decoding")), softwareMethodsCB);
     for (QWidget *w : QMPlay2Core.getVideoDeintMethods())
     {
         const QVariant text = w->property("text");
         layout->addRow(text.isNull() ? QString() : text.toString(), w);
     }
-    layout->addRow(tr("Parity (if not detected automatically)") + ": ", parityCB);
+    layout->addRow(tr("Parity (if not detected automatically): "), parityCB);
 }
 DeintSettingsW::~DeintSettingsW()
 {

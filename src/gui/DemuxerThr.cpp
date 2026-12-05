@@ -362,7 +362,7 @@ void DemuxerThr::run()
     {
         if (!demuxer.isAborted() && !demuxer)
         {
-            QMPlay2Core.logError(tr("Cannot open") + ": " + url.remove("file://"));
+            QMPlay2Core.logError(tr("Cannot open: ") + url.remove("file://"));
             emit playC.updateCurrentEntry(QString(), -1.0);
             err = true;
         }
@@ -923,7 +923,8 @@ static void printOtherInfo(const QVector<QMPlay2Tag> &other_info, QString &str, 
                 if (lang)
                     *lang = value;
             }
-            str += "<li><b>" + StreamInfo::getTagName(tag.first).toLower() + ":</b> " + value + "</li>";
+            //: %1 is a translated tag name (e.g. "Title", "Artist", "Album")
+            str += "<li><b>" + DemuxerThr::tr("%1:").arg(StreamInfo::getTagName(tag.first).toLower()) + "</b> " + value + "</li>";
         }
     }
 }
@@ -944,11 +945,11 @@ void DemuxerThr::addSubtitleStream(bool currentPlaying, QString &subtitlesStream
         subtitlesStreams += "</a>";
     subtitlesStreams += "<ul>";
     if (!title.isEmpty())
-        subtitlesStreams += "<li><b>" + tr("title") + ":</b> " + title + "</li>";
+        subtitlesStreams += "<li><b>" + tr("title:") + "</b> " + title + "</li>";
     if (streamName == "fileSubs")
         subtitlesStreams += "<li><b>" + tr("loaded from file") + "</b></li>";
     if (!codecName.isEmpty())
-        subtitlesStreams += "<li><b>" + tr("format") + ":</b> " + codecName + "</li>";
+        subtitlesStreams += "<li><b>" + tr("format:") + "</b> " + codecName + "</li>";
     printOtherInfo(other_info, subtitlesStreams, &lang);
     subtitlesStreams += "</ul></ul>";
 
@@ -967,7 +968,7 @@ void DemuxerThr::emitInfo()
     if (formatTitle.isEmpty())
     {
         if (!name.isEmpty())
-            info += "<b>" + tr("Title") + ":</b> " + name;
+            info += "<b>" + tr("Title:") + "</b> " + name;
         formatTitle = name;
     }
 
@@ -997,11 +998,16 @@ void DemuxerThr::emitInfo()
                     info += "<br/>";
                     nameOrDescr = false;
                 }
-                info += "<b>" + StreamInfo::getTagName(tag.first);
+                const QString tagName = StreamInfo::getTagName(tag.first);
                 if (!txt.isEmpty())
-                    info += ":</b> " + txt;
+                {
+                    //: %1 is a translated tag name (e.g. "Title", "Artist", "Album")
+                    info += "<b>" + tr("%1:").arg(tagName) + "</b> " + txt;
+                }
                 else
-                    info += "</b>";
+                {
+                    info += "<b>" + tagName + "</b>";
+                }
                 info += "<br/>";
             }
         }
@@ -1013,17 +1019,17 @@ void DemuxerThr::emitInfo()
     if (!Functions::splitPrefixAndUrlIfHasPluginPrefix(url, nullptr, &realUrl, nullptr))
         realUrl = url;
     if (!realUrl.startsWith("file://"))
-        info += "<b>" + tr("Address") + ":</b> " + realUrl + "<br>";
+        info += "<b>" + tr("Address:") + "</b> " + realUrl + "<br>";
     else
     {
         const QString pth = realUrl.right(realUrl.length() - 7);
-        info += "<b>" + tr("File path") + ": </b> " + QDir::toNativeSeparators(Functions::filePath(pth)) + "<br/>";
-        info += "<b>" + tr("File name") + ": </b> " + Functions::fileName(pth) + "<br/>";
+        info += "<b>" + tr("File path: ") + "</b> " + QDir::toNativeSeparators(Functions::filePath(pth)) + "<br/>";
+        info += "<b>" + tr("File name: ") + "</b> " + Functions::fileName(pth) + "<br/>";
     }
 
     if (demuxer->bitrate() > 0)
-        info += "<b>" + tr("Bitrate") + ":</b> " + QString::number(demuxer->bitrate()) + "kbps<br/>";
-    info += "<b>" + tr("Format") + ":</b> " + demuxer->name();
+        info += "<b>" + tr("Bitrate:") + "</b> " + QString::number(demuxer->bitrate()) + "kbps<br/>";
+    info += "<b>" + tr("Format:") + "</b> " + demuxer->name();
 
     if (!demuxer->image().isNull())
         info += "<br/><br/><a href='save_cover'>" + tr("Save cover picture") + "</a>";
@@ -1037,7 +1043,7 @@ void DemuxerThr::emitInfo()
 
         if (!once)
         {
-            info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Programs") + ":</big></b></p>";
+            info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Programs:") + "</big></b></p>";
             once = true;
         }
 
@@ -1084,7 +1090,7 @@ void DemuxerThr::emitInfo()
         const QString seekTo = QString::number(chapter.start);
         if (!once)
         {
-            info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Chapters") + ":</big></b></p>";
+            info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Chapters:") + "</big></b></p>";
             once = true;
         }
         info += "<ul style='margin-top: 0px; margin-bottom: 0px;'>";
@@ -1142,16 +1148,16 @@ void DemuxerThr::emitInfo()
                     videoStreams += "</a>";
                 videoStreams += "</li><ul>";
                 if (!streamInfo->title.isEmpty())
-                    videoStreams += "<li><b>" + tr("title") + ":</b> " + streamInfo->title + "</li>";
+                    videoStreams += "<li><b>" + tr("title:") + "</b> " + streamInfo->title + "</li>";
                 if (!streamInfo->codec_name.isEmpty())
-                    videoStreams += "<li><b>" + tr("codec") + ":</b> " + streamInfo->codec_name + "</li>";
-                videoStreams += "<li><b>" + tr("size") + ":</b> " + sizeStr + "</li>";
-                videoStreams += "<li><b>" + tr("aspect ratio") + ":</b> " + QString::number(streamInfo->getAspectRatio()) + "</li>";
+                    videoStreams += "<li><b>" + tr("codec:") + "</b> " + streamInfo->codec_name + "</li>";
+                videoStreams += "<li><b>" + tr("size:") + "</b> " + sizeStr + "</li>";
+                videoStreams += "<li><b>" + tr("aspect ratio:") + "</b> " + QString::number(streamInfo->getAspectRatio()) + "</li>";
                 const double FPS = streamInfo->getFPS();
                 if (FPS)
-                    videoStreams += "<li><b>" + tr("FPS") + ":</b> " + QString::number(FPS) + "</li>";
+                    videoStreams += "<li><b>" + tr("FPS:") + "</b> " + QString::number(FPS) + "</li>";
                 if (!bitrateStr.isEmpty())
-                    videoStreams += "<li><b>" + tr("bitrate") + ":</b> " + bitrateStr + "</li>";
+                    videoStreams += "<li><b>" + tr("bitrate:") + "</b> " + bitrateStr + "</li>";
                 const auto formatName = streamInfo->getFormatName();
                 if (!formatName.isEmpty())
                 {
@@ -1187,7 +1193,7 @@ void DemuxerThr::emitInfo()
                         additionalFormatInfo = " (" + colorRangeName + ")";
                     }
 
-                    videoStreams += "<li><b>" + tr("format") + ":</b> " + formatName + additionalFormatInfo + "</li>";
+                    videoStreams += "<li><b>" + tr("format:") + "</b> " + formatName + additionalFormatInfo + "</li>";
                 }
                 printOtherInfo(streamInfo->other_info, videoStreams);
                 videoStreams += "</ul></ul>";
@@ -1218,12 +1224,12 @@ void DemuxerThr::emitInfo()
                     audioStreams += "</a>";
                 audioStreams += "</li><ul>";
                 if (!streamInfo->title.isEmpty())
-                    audioStreams += "<li><b>" + tr("title") + ":</b> " + streamInfo->title + "</li>";
+                    audioStreams += "<li><b>" + tr("title:") + "</b> " + streamInfo->title + "</li>";
                 if (!streamInfo->artist.isEmpty())
-                    audioStreams += "<li><b>" + tr("artist") + ":</b> " + streamInfo->artist + "</li>";
+                    audioStreams += "<li><b>" + tr("artist:") + "</b> " + streamInfo->artist + "</li>";
                 if (!streamInfo->codec_name.isEmpty())
-                    audioStreams += "<li><b>" + tr("codec") + ":</b> " + streamInfo->codec_name + "</li>";
-                audioStreams += "<li><b>" + tr("sample rate") + ":</b> " + QString::number(streamInfo->params->sample_rate) + " Hz</li>";
+                    audioStreams += "<li><b>" + tr("codec:") + "</b> " + streamInfo->codec_name + "</li>";
+                audioStreams += "<li><b>" + tr("sample rate:") + "</b> " + QString::number(streamInfo->params->sample_rate) + " Hz</li>";
 
                 QString channels;
                 if (streamInfo->params->CODECPAR_NB_CHANNELS == 1)
@@ -1232,13 +1238,13 @@ void DemuxerThr::emitInfo()
                     channels = tr("stereo");
                 else
                     channels = QString::number(streamInfo->params->CODECPAR_NB_CHANNELS);
-                audioStreams += "<li><b>" + tr("channels") + ":</b> " + channels + "</li>";
+                audioStreams += "<li><b>" + tr("channels:") + "</b> " + channels + "</li>";
 
                 if (!bitrateStr.isEmpty())
-                    audioStreams += "<li><b>" + tr("bitrate") + ":</b> " + bitrateStr + "</li>";
+                    audioStreams += "<li><b>" + tr("bitrate:") + "</b> " + bitrateStr + "</li>";
                 const auto formatName = streamInfo->getFormatName();
                 if (!formatName.isEmpty())
-                    audioStreams += "<li><b>" + tr("format") + ":</b> " + formatName + "</li>";
+                    audioStreams += "<li><b>" + tr("format:") + "</b> " + formatName + "</li>";
                 printOtherInfo(streamInfo->other_info, audioStreams, &lang);
                 audioStreams += "</ul></ul>";
 
@@ -1267,13 +1273,13 @@ void DemuxerThr::emitInfo()
         addSubtitleStream(fName == playC.fileSubs, subtitlesStreams, i++, ++subtitlesStreamCount, "fileSubs", QString(), Functions::fileName(fName), subtitlesStreamsMenu);
 
     if (!videoStreams.isEmpty())
-        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Video streams") + ":</big></b></p>" + videoStreams;
+        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Video streams:") + "</big></b></p>" + videoStreams;
     if (!audioStreams.isEmpty())
-        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Audio streams") + ":</big></b></p>" + audioStreams;
+        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Audio streams:") + "</big></b></p>" + audioStreams;
     if (!subtitlesStreams.isEmpty())
-        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Subtitles streams") + ":</big></b></p>" + subtitlesStreams;
+        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Subtitles streams:") + "</big></b></p>" + subtitlesStreams;
     if (!attachmentStreams.isEmpty())
-        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Attached files") + ":</big></b></p>" + attachmentStreams;
+        info += "<p style='margin-bottom: 0px;'><b><big>" + tr("Attached files:") + "</big></b></p>" + attachmentStreams;
 
     emit playC.setInfo(info, videoPlaying, audioPlaying);
     emit playC.updateCurrentEntry(formatTitle, demuxer->length());
