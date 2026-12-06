@@ -81,8 +81,8 @@
         {
           "type": "git",
           "url": "https://github.com/libgme/game-music-emu.git",
-          "tag": "0.6.5",
-          "commit": "9e23d10f9fd2a6a2f33b10912dd8dc7153258995"
+          "tag": "0.6.6",
+          "commit": "e5088858f504c200a65b798fa9553dabff089458"
         }
       ]
     },
@@ -127,9 +127,9 @@
       "sources": [
         {
           "type": "git",
-          "url": "https://git.savannah.gnu.org/git/libcdio.git",
-          "tag": "release-2.1.0",
-          "commit": "9c7a2779846da161279bc1501e83c849cf89a594"
+          "url": "https://github.com/libcdio/libcdio-C.git",
+          "tag": "2.4.0",
+          "commit": "ee2f9e380e346d7a9c46ad71105353940101992a"
         },
         {
           "type": "script",
@@ -146,8 +146,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.0.1/libsidplayfp-3.0.1.tar.gz",
-          "sha256": "6b8ffedc2f631a4ca53258e60468eab3e6a2dc4e1369b2e59e3a5955f99a2143"
+          "url": "https://github.com/libsidplayfp/libsidplayfp/releases/download/v3.2.0/libsidplayfp-3.2.0.tar.gz",
+          "sha256": "20cfe71695718498a726f766dd3686a8b3fc8d2ebb3f1a7b98463777654a6da6"
         }
       ]
     },
@@ -186,8 +186,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.7+release.autotools.tar.gz",
-          "sha256": "275c29ef47be9992f62a35fcc96f7ca05c06d2fd05c9298b8dee9f743f75b089"
+          "url": "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz",
+          "sha256": "976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2"
         }
       ]
     },
