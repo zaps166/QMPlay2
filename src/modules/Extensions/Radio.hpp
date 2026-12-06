@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <ExtensionsHeaders.hpp>
 #include <QMPlay2Extensions.hpp>
 
 class LineEdit;

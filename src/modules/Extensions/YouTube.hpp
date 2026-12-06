@@ -3,8 +3,8 @@
 
 #pragma once
 
+#include <ExtensionsHeaders.hpp>
 #include <QMPlay2Extensions.hpp>
-
 #include <NetworkAccess.hpp>
 
 class NetworkReply;
