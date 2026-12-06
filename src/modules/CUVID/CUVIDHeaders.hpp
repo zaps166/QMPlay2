@@ -20,7 +20,9 @@
 # include <QLabel>
 
 extern "C" {
-#  include <libavcodec/bsf.h>
+#  if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(58, 91, 100)
+#   include <libavcodec/bsf.h>
+#  endif
 }
 
 # ifdef USE_VULKAN
