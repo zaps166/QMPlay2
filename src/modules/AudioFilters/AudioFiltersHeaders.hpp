@@ -35,6 +35,7 @@
 
 #  ifdef USE_AVAUDIOFILTER
 extern "C" {
+#   include <libavutil/opt.h>
 #   include <libavfilter/buffersink.h>
 #   include <libavfilter/buffersrc.h>
 }
