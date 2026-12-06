@@ -111,6 +111,8 @@ void SettingsWidget::InitSettings()
     QMPSettings.init("BlurCovers", true);
     QMPSettings.init("EnlargeCovers", false);
     QMPSettings.init("ShowDirCovers", true);
+    QMPSettings.init("DownloadCovers", true);
+    QMPSettings.init("AllowBigCovers", true);
     QMPSettings.init("AutoOpenVideoWindow", true);
     QMPSettings.init("AutoRestoreMainWindowOnVideo", true);
 #ifdef UPDATES
@@ -389,6 +391,9 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
 #endif
 
         m_showCoversGB->setChecked(QMPSettings.getBool("ShowCovers"));
+        m_downloadCoversB->setChecked(QMPSettings.getBool("DownloadCovers"));
+        m_allowBigCoversB->setChecked(QMPSettings.getBool("AllowBigCovers"));
+        m_allowBigCoversB->setEnabled(m_downloadCoversB->isChecked());
         m_blurCoversB->setChecked(QMPSettings.getBool("BlurCovers"));
         m_showDirCoversB->setChecked(QMPSettings.getBool("ShowDirCovers"));
         m_enlargeSmallCoversB->setChecked(QMPSettings.getBool("EnlargeCovers"));
@@ -910,6 +915,11 @@ void SettingsWidget::setupGeneralUi(QWidget *GeneralSettings)
     showCoversGridLayout->addWidget(m_showDirCoversB, 1, 0, 1, 2);
     m_enlargeSmallCoversB = new QCheckBox(m_showCoversGB);
     showCoversGridLayout->addWidget(m_enlargeSmallCoversB, 2, 0, 1, 2);
+    m_downloadCoversB = new QCheckBox(m_showCoversGB);
+    showCoversGridLayout->addWidget(m_downloadCoversB, 3, 0, 1, 2);
+    m_allowBigCoversB = new QCheckBox(m_showCoversGB);
+    showCoversGridLayout->addWidget(m_allowBigCoversB, 4, 0, 1, 2);
+    connect(m_downloadCoversB, &QCheckBox::toggled, m_allowBigCoversB, &QCheckBox::setEnabled);
 
     QSpacerItem *generalHorizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
 
@@ -1018,6 +1028,8 @@ void SettingsWidget::setupGeneralUi(QWidget *GeneralSettings)
     m_showCoversGB->setTitle(tr("Show covers"));
     m_showDirCoversB->setText(tr("Show covers from directory if they aren't in the music file"));
     m_enlargeSmallCoversB->setText(tr("Enlarge small covers"));
+    m_downloadCoversB->setText(tr("Download covers if they aren't in the music file"));
+    m_allowBigCoversB->setText(tr("Download large covers"));
     m_blurCoversB->setText(tr("Blurred covers as background"));
     m_clearCoversCache->setText(tr("Clear covers cache"));
     m_setKeyBindingsB->setText(tr("Set key bindings"));
@@ -1846,6 +1858,8 @@ void SettingsWidget::applyGeneral(bool languageChanged)
     coversChanged |= QMPSettings.maybeSet("BlurCovers", m_blurCoversB->isChecked());
     coversChanged |= QMPSettings.maybeSet("ShowDirCovers", m_showDirCoversB->isChecked());
     coversChanged |= QMPSettings.maybeSet("EnlargeCovers", m_enlargeSmallCoversB->isChecked());
+    coversChanged |= QMPSettings.maybeSet("DownloadCovers", m_downloadCoversB->isChecked());
+    coversChanged |= QMPSettings.maybeSet("AllowBigCovers", m_allowBigCoversB->isChecked());
     if (coversChanged)
         m_changeFlags |= SettingsChangeFlag::Covers;
 

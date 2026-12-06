@@ -106,6 +106,7 @@ extern "C" {
 # include <QWaitCondition>
 # include <QJsonDocument>
 # include <QLibraryInfo>
+# include <QJsonObject>
 # include <QStringList>
 # include <QTranslator>
 # include <QJsonArray>
@@ -115,6 +116,7 @@ extern "C" {
 # include <QMimeData>
 # include <QResource>
 # include <QSaveFile>
+# include <QUrlQuery>
 # include <QLibrary>
 # include <QProcess>
 # include <QBuffer>

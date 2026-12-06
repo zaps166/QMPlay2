@@ -60,8 +60,7 @@ private:
 #endif
 
 #ifdef USE_LASTFM
-    QGroupBox *downloadCoversGB;
-    QCheckBox *allowBigCovers, *updateNowPlayingAndScrobbleB;
+    QCheckBox *updateNowPlayingAndScrobbleB;
     LineEdit *loginE, *passwordE;
 #endif
 };

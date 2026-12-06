@@ -11,6 +11,7 @@ enum LogFlags {InfoLog = 0x1, ErrorLog = 0x2, SaveLog = 0x4, AddTimeToLog = 0x8,
 
 class GPUInstance;
 class CommonJS;
+class CoverFetcher;
 class Settings;
 class Module;
 
@@ -241,6 +242,7 @@ private:
     std::shared_ptr<GPUInstance> m_gpuInstance;
 
     CommonJS *m_commonJS = nullptr;
+    CoverFetcher *m_coverFetcher = nullptr;
 
     int m_suspend = 0;
 

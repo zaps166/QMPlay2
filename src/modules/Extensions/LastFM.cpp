@@ -13,7 +13,6 @@ Q_DECLARE_METATYPE(LastFM::Scrobble)
 /**/
 
 LastFM::LastFM(Module &module) :
-    coverReply(nullptr),
     loginReply(nullptr),
     dontShowLoginError(false),
     firstTime(true)
@@ -28,13 +27,6 @@ LastFM::LastFM(Module &module) :
 
 bool LastFM::set()
 {
-    downloadCovers = sets().getBool("LastFM/DownloadCovers");
-
-    imageSizes.clear();
-    if (sets().getBool("LastFM/AllowBigCovers"))
-        imageSizes += "mega";
-    imageSizes += {"extralarge", "large", "medium", "small"};
-
     const QString _user = sets().getString("LastFM/Login");
     const QString _md5pass = sets().getString("LastFM/Password");
 
@@ -54,45 +46,6 @@ bool LastFM::set()
     firstTime = false;
 
     return true;
-}
-
-void LastFM::getAlbumCover(const QString &title, const QString &artist, const QString &album, const QString &origTitle, bool titleAsAlbum)
-{
-    /*
-     * Get cover for artist and album.
-     * If album is not specified or cover art for album doesn't exist - get cover art for title and artist.
-     * If title is not specified - do nothing. If cover art for title doesn't exist - set title as album and try again.
-     * In the last mode, LastFM gets artist and album again (possibly with other album name), but QMPlay2 gets only artist and title.
-    */
-    if (!artist.isEmpty() && (!title.isEmpty() || !album.isEmpty()))
-    {
-        const QString titleEncoded  = title.toUtf8().toPercentEncoding();
-        const QString artistEncoded = artist.toUtf8().toPercentEncoding();
-        const QString albumEncoded  = album.toUtf8().toPercentEncoding();
-
-        const QString trackOrAlbum = (albumEncoded.isEmpty() ? "track" : "album");
-
-        QString url = audioScrobbler2URL;
-        url += QString("/?method=%1.getInfo").arg(trackOrAlbum);
-        url += QString("&api_key=%1").arg(api_key);
-        url += QString("&artist=%1").arg(artistEncoded);
-        url += QString("&%1=%2").arg(trackOrAlbum, albumEncoded.isEmpty() ? titleEncoded : albumEncoded);
-
-        if (coverReply)
-        {
-            disconnect(coverReply, &NetworkReply::finished, this, &LastFM::albumFinished);
-            coverReply->deleteLater();
-        }
-        coverReply = net.start(url);
-        coverReply->setProperty("taa", QStringList {
-            titleAsAlbum ? album : title,
-            artist,
-            titleAsAlbum ? QString() : album
-        });
-        coverReply->setProperty("titleAsAlbum", titleAsAlbum);
-        coverReply->setProperty("origTitle", origTitle);
-        connect(coverReply, &NetworkReply::finished, this, &LastFM::albumFinished);
-    }
 }
 
 void LastFM::login()
@@ -202,6 +155,7 @@ void LastFM::updatePlaying(bool play, QString title, QString artist, const QStri
 {
     Q_UNUSED(fileName)
     Q_UNUSED(url)
+    Q_UNUSED(needCover)
     QString origTitle;
     if (!title.isEmpty() && artist.isEmpty())
     {
@@ -242,79 +196,9 @@ void LastFM::updatePlaying(bool play, QString title, QString artist, const QStri
             else if (play && !loginTimer.isActive())
                 login();
         }
-        if (downloadCovers && needCover)
-            getAlbumCover(title, artist, album, origTitle);
     }
 }
 
-void LastFM::albumFinished()
-{
-    const bool isCoverImage = !coverReply->url().contains("api_key");
-    const bool titleAsAlbum = coverReply->property("titleAsAlbum").toBool();
-    const QString origTitle = coverReply->property("origTitle").toString();
-    const QStringList taa = coverReply->property("taa").toStringList();
-    bool coverNotFound = false;
-    if (coverReply->hasError())
-    {
-        if (!isCoverImage && coverReply->error() == NetworkReply::Error::Connection400)
-            coverNotFound = true;
-    }
-    else
-    {
-        const QByteArray reply = coverReply->readAll();
-        if (isCoverImage)
-            emit QMPlay2Core.updateCover(taa[0], taa[1], taa[2], reply);
-        else
-        {
-            for (const QString &size : std::as_const(imageSizes))
-            {
-                int idx = reply.indexOf(size.toLatin1());
-                if (idx > -1)
-                {
-                    idx += size.length();
-                    const int end_idx = reply.indexOf("<", idx);
-                    idx = reply.indexOf("http", idx);
-                    if (idx > -1 && end_idx > -1 && end_idx > idx)
-                    {
-                        const QString imgUrl = reply.mid(idx, end_idx - idx);
-                        if (imgUrl.contains("noimage"))
-                            continue;
-                        coverReply->deleteLater();
-                        coverReply = net.start(imgUrl);
-                        coverReply->setProperty("taa", taa);
-                        coverReply->setProperty("origTitle", origTitle);
-                        connect(coverReply, &NetworkReply::finished, this, &LastFM::albumFinished);
-                        return;
-                    }
-                }
-            }
-            coverNotFound = true;
-        }
-    }
-    if (coverNotFound && !origTitle.isEmpty())
-    {
-        // Swap title and artist and set "origTitle" to empty (non-null) to not enter into else-if
-        getAlbumCover(taa[1], taa[0], QString(), QStringLiteral(""), false); //This also will delete the old "coverReply"
-        return;
-    }
-    else if (coverNotFound && !titleAsAlbum && origTitle.isNull())
-    {
-        if (taa[2].isEmpty())
-        {
-             //Can't find the track, try find the album with track name
-            getAlbumCover(QString(), taa[1], taa[0], QString(), true); //This also will delete the old "coverReply"
-            return;
-        }
-        else if (!taa[0].isEmpty() && !taa[1].isEmpty() && !taa[2].isEmpty())
-        {
-             //Can't find the album, try find the track
-            getAlbumCover(taa[0], taa[1], QString(), QString()); //This also will delete the old "coverReply"
-            return;
-        }
-    }
-    coverReply->deleteLater();
-    coverReply = nullptr;
-}
 void LastFM::loginFinished()
 {
     if (loginReply->hasError())

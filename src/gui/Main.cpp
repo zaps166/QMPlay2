@@ -855,6 +855,11 @@ int main(int argc, char *argv[])
             settings.remove("audioWriters");
             settings.remove("videoWriters");
         }
+        if (Functions::parseVersion(lastVer) <= QDate(2026, 8, 2))
+        {
+            settings.init("DownloadCovers", settings.getBool("LastFM/DownloadCovers", true));
+            settings.init("AllowBigCovers", settings.getBool("LastFM/AllowBigCovers", true));
+        }
         if (settings.getBool("ForceChannels") && settings.getInt("ForceChannels") == 0)
         {
             // convert the old ForceChannels==true to ForceChannels=Qt::Checked

@@ -52,8 +52,6 @@ Extensions::Extensions() :
 #endif
 
 #ifdef USE_LASTFM
-    init("LastFM/DownloadCovers", true);
-    init("LastFM/AllowBigCovers", true);
     init("LastFM/UpdateNowPlayingAndScrobble", false);
     init("LastFM/Login", QString());
     init("LastFM/Password", QString());
@@ -188,17 +186,6 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
 #ifdef USE_LASTFM
     QGroupBox *lastFMB = new QGroupBox("LastFM");
 
-    downloadCoversGB = new QGroupBox(tr("Download covers"));
-    downloadCoversGB->setCheckable(true);
-    downloadCoversGB->setChecked(sets().getBool("LastFM/DownloadCovers"));
-
-    allowBigCovers = new QCheckBox(tr("Allow to download big covers"));
-    allowBigCovers->setChecked(sets().getBool("LastFM/AllowBigCovers"));
-
-    layout = new QGridLayout(downloadCoversGB);
-    layout->addWidget(allowBigCovers);
-    layout->setContentsMargins(3, 3, 3, 3);
-
     updateNowPlayingAndScrobbleB = new QCheckBox(tr("Scrobble"));
     updateNowPlayingAndScrobbleB->setChecked(sets().getBool("LastFM/UpdateNowPlayingAndScrobble"));
 
@@ -216,7 +203,6 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     connect(updateNowPlayingAndScrobbleB, &QAbstractButton::toggled, this, &ModuleSettingsWidget::loginPasswordEnable);
 
     layout = new QGridLayout(lastFMB);
-    layout->addWidget(downloadCoversGB);
     layout->addWidget(updateNowPlayingAndScrobbleB);
     layout->addWidget(loginE);
     layout->addWidget(passwordE);
@@ -264,8 +250,6 @@ bool ModuleSettingsWidget::saveSettings()
 #endif
 
 #ifdef USE_LASTFM
-    changed |= sets().maybeSet("LastFM/DownloadCovers", downloadCoversGB->isChecked());
-    changed |= sets().maybeSet("LastFM/AllowBigCovers", allowBigCovers->isChecked());
     changed |= sets().maybeSet("LastFM/UpdateNowPlayingAndScrobble", updateNowPlayingAndScrobbleB->isChecked() && !loginE->text().isEmpty());
     changed |= sets().maybeSet("LastFM/Login", loginE->text());
     if (loginE->text().isEmpty())

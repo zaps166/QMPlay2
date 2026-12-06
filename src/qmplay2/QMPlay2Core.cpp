@@ -6,6 +6,7 @@
 #include <VideoFilters.hpp>
 #include <GPUInstance.hpp>
 #include <Functions.hpp>
+#include <CoverFetcher.hpp>
 #ifdef USE_QML
 # include <CommonJS.hpp>
 #endif
@@ -94,8 +95,11 @@ QMPlay2CoreClass::QMPlay2CoreClass()
 #ifdef USE_QML
     , m_commonJS(new CommonJS(this))
 #endif
+    , m_coverFetcher(new CoverFetcher(this))
 {
     qmplay2Core = this;
+
+    connect(this, &QMPlay2CoreClass::updatePlaying, m_coverFetcher, &CoverFetcher::updatePlaying);
 
     QFile f(":/Languages.txt");
     if (f.open(QFile::ReadOnly))

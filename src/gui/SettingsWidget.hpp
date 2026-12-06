@@ -82,6 +82,8 @@ private:
     UiModulesList modulesList[3];
 
     QGroupBox *m_showCoversGB;
+    QCheckBox *m_downloadCoversB;
+    QCheckBox *m_allowBigCoversB;
     QCheckBox *m_showDirCoversB;
     QCheckBox *m_enlargeSmallCoversB;
     QCheckBox *m_blurCoversB;

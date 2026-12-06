@@ -50,6 +50,7 @@ set(QMPLAY2_HDR
     GPUInstance.hpp
     FFT.hpp
     PlaylistEntry.hpp
+    CoverFetcher.hpp
 )
 
 set(QMPLAY2_SRC
@@ -93,6 +94,7 @@ set(QMPLAY2_SRC
     X11BypassCompositor.cpp
     VideoOutputCommon.cpp
     GPUInstance.cpp
+    CoverFetcher.cpp
 )
 
 if(WIN32)

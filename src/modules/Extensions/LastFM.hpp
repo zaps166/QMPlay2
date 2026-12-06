@@ -30,8 +30,6 @@ public:
 private:
     bool set() override;
 
-    void getAlbumCover(const QString &title, const QString &artist, const QString &album, const QString &origTitle, bool titleAsAlbum = false);
-
     Q_SLOT void login();
     void logout(bool canClear = true);
 
@@ -42,21 +40,18 @@ private:
     void updatePlaying(bool play, QString title, QString artist, const QString &album, int length, bool needCover, const QString &fileName, const QString &url);
 
 private:
-    void albumFinished();
-private:
     void loginFinished();
     void scrobbleFinished();
 
     void processScrobbleQueue();
 private:
-    NetworkReply *coverReply, *loginReply;
+    NetworkReply *loginReply;
     QList<NetworkReply *> m_scrobbleReplies;
-    bool downloadCovers, dontShowLoginError, firstTime;
+    bool dontShowLoginError, firstTime;
     QString user, md5pass, session_key;
     QQueue<Scrobble> scrobbleQueue;
     QTimer updateTim, loginTimer;
     NetworkAccess net;
-    QStringList imageSizes;
 };
 
 #define LastFMName "LastFM"
