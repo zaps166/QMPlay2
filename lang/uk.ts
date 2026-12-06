@@ -3119,11 +3119,11 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Download covers if they aren&apos;t in the music file</source>
-        <translation type="unfinished"></translation>
+        <translation>Завантажити обкладинки, якщо їх немає в музичному файлі</translation>
     </message>
     <message>
         <source>Download large covers</source>
-        <translation type="unfinished"></translation>
+        <translation>Завантажити великі обладинки</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
