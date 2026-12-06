@@ -123,6 +123,7 @@ extern "C" {
 # include <QLocale>
 # include <QThread>
 # include <QTimer>
+# include <QtMath>
 # include <QDate>
 
 # ifdef USE_OPENGL
