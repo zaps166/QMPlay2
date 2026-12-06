@@ -97,7 +97,7 @@ void LastFM::getAlbumCover(const QString &title, const QString &artist, const QS
 
 void LastFM::login()
 {
-    static const QString getSessionURL = audioScrobbler2URL + QString("/?method=auth.getmobilesession&username=%1&authToken=%2&api_key=%3&api_sig=%4");
+    static const QString getSessionURL = audioScrobbler2URL + QStringLiteral("/?method=auth.getmobilesession&username=%1&authToken=%2&api_key=%3&api_sig=%4");
     if (!loginReply && !user.isEmpty() && md5pass.length() == 32)
     {
         const QString auth_token = QCryptographicHash::hash(QByteArray(user.toUtf8() + md5pass.toUtf8()), QCryptographicHash::Md5).toHex();
@@ -230,8 +230,6 @@ void LastFM::updatePlaying(bool play, QString title, QString artist, const QStri
             {
                 if (!scrobbleQueue.isEmpty() && currTime - scrobbleQueue.last().startTime < scrobbleSec)
                     scrobbleQueue.removeLast();
-                if (length < 0)
-                    length = 0;
                 scrobbleQueue.enqueue(scrobble);
             }
             else for (int i = 0; i < scrobbleQueue.count(); ++i)
