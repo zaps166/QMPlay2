@@ -1478,14 +1478,6 @@
         <translation>Calidad preferida: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Descargas de portadas</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Permitir descargar portadas grandes</translation>
-    </message>
-    <message>
         <source>Use the program via MPRIS2 interface</source>
         <translation>Utilizando el programa a través de la interfaz MPRIS2</translation>
     </message>
@@ -3124,6 +3116,14 @@ Parcialmente marcado no afecta a la búsqueda con la barra de progreso.</transla
     <message>
         <source>Contains:</source>
         <translation>Contiene:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

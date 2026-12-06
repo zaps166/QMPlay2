@@ -1342,14 +1342,6 @@
         <translation>Voorkeurskwaliteit: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Hoezen ophalen</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Grote hoezen ophalen</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Scrobbelen</translation>
     </message>
@@ -3072,6 +3064,14 @@ Kruis half aan om dit niet toe te passen op de schuifbalk.</translation>
     <message>
         <source>Contains:</source>
         <translation>Bevat:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

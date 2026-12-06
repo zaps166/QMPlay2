@@ -1486,10 +1486,6 @@
         <translation>Preferowana jakość: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Pobieraj okładki</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Scrobbluj</translation>
     </message>
@@ -1504,10 +1500,6 @@
     <message>
         <source>Last password</source>
         <translation>Poprzednio ustawione hasło</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Zezwalaj na pobieranie dużych okładek</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3124,6 +3116,14 @@ Częściowo zaznaczone nie wpływa na przeijanie na suwaku.</translation>
     <message>
         <source>Contains:</source>
         <translation>Zawiera:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation>Pobieraj okładki jeżeli nie ma ich w pliku muzycznym</translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation>Pobieraj większe okładki</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

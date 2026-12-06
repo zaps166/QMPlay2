@@ -1482,14 +1482,6 @@
         <translation>Предпочитаемое качество: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Загрузка обложек</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Разрешить загрузку большой обложки</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Скробблить</translation>
     </message>
@@ -3124,6 +3116,14 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Contains:</source>
         <translation>Содержит:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

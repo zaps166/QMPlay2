@@ -1346,14 +1346,6 @@
         <translation>Qualidade preferida: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Baixar capas</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Permitir o download de capas grandes</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3078,6 +3070,14 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Contains:</source>
         <translation>Contém:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

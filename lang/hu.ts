@@ -1334,14 +1334,6 @@
         <translation>Előnyben részesített minőség: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Borítók letöltése</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Nagyméretű borítókat is töltse le</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Scrobble</translation>
     </message>
@@ -3064,6 +3056,14 @@ Ha félig van bejelölve, nem befolyásolja a csúszkán történő léptetést.
     <message>
         <source>Contains:</source>
         <translation>Tartalmazza:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

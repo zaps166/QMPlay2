@@ -1489,10 +1489,6 @@
         <translation>Tercih edilen kalite: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Kapakları indir</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translatorcomment>Last Fm eklentisi. Dinlenen müziğin listesini tutuyor: Kaynak: https://eksisozluk.com/scrobble--2230871</translatorcomment>
         <translation>Dinleme günlüğü</translation>
@@ -1508,10 +1504,6 @@
     <message>
         <source>Last password</source>
         <translation>Son parola</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Büyük kapakları indirmeye izin ver</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3138,6 +3130,14 @@ Kısmen işaretli, sürgüde aramayı etkilemez.</translation>
     <message>
         <source>Contains:</source>
         <translation>İçerik:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

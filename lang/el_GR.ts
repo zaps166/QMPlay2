@@ -1486,10 +1486,6 @@
         <translation>Προτιμώμενη ποιότητα: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Λήψη εξώφυλλων</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Scrobble</translation>
     </message>
@@ -1504,10 +1500,6 @@
     <message>
         <source>Last password</source>
         <translation>Τελευταίος κωδικός πρόσβασης</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Επιτρέψτε την λήψη μεγάλων εξώφυλλων</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3212,6 +3204,14 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>Contains:</source>
         <translation>Περιέχει:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

@@ -1486,10 +1486,6 @@
         <translation>الجودة المفضلة: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>تنزيل صور الألبوم</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>سكروبل</translation>
     </message>
@@ -1504,10 +1500,6 @@
     <message>
         <source>Last password</source>
         <translation>آخر رمز مرور</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>السماح بتنزيل صور ألبوم كبيرة</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3124,6 +3116,14 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Contains:</source>
         <translation>يحتوي:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

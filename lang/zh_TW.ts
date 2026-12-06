@@ -1486,10 +1486,6 @@
         <translation>偏好畫質: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>下載封面</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>播放記錄</translation>
     </message>
@@ -1504,10 +1500,6 @@
     <message>
         <source>Last password</source>
         <translation>上次密碼</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>允許下載大封面</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3124,6 +3116,14 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Contains:</source>
         <translation>包含:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

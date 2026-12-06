@@ -1485,10 +1485,6 @@
         <translation>Bevorzugte Qualität: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Cover Downloads</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Scrobble</translation>
     </message>
@@ -1503,10 +1499,6 @@
     <message>
         <source>Last password</source>
         <translation>Letztes Passwort</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Erlaube das Herunterladen von großen Covers</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3123,6 +3115,14 @@ Teilweise geprüft wirkt sich nicht auf den Schieberegler aus.</translation>
     <message>
         <source>Contains:</source>
         <translation>Beinhaltet:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>

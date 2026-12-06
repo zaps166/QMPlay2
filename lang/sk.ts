@@ -1486,10 +1486,6 @@
         <translation>Uprednostňovaná kvalita: </translation>
     </message>
     <message>
-        <source>Download covers</source>
-        <translation>Prebrať obaly</translation>
-    </message>
-    <message>
         <source>Scrobble</source>
         <translation>Scrobblovať</translation>
     </message>
@@ -1504,10 +1500,6 @@
     <message>
         <source>Last password</source>
         <translation>Naposledy použité heslo</translation>
-    </message>
-    <message>
-        <source>Allow to download big covers</source>
-        <translation>Povoliť preberanie veľkých obrázkov obalov</translation>
     </message>
     <message>
         <source>Software decoder</source>
@@ -3124,6 +3116,14 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     <message>
         <source>Contains:</source>
         <translation>Obsahuje:</translation>
+    </message>
+    <message>
+        <source>Download covers if they aren&apos;t in the music file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download large covers</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
