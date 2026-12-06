@@ -297,13 +297,15 @@ void Functions::drawPixmap(QPainter &p, const QPixmap &pixmap, const QWidget *w,
         pixmapToDraw = pixmap;
     }
 
+    const qreal dpr = w->devicePixelRatioF();
+
     QSize pixmapSize = size * scale;
     if (!alwaysAllowEnlarge && aRatioMode == Qt::KeepAspectRatio)
     {
-        if (pixmapSize.width() > pixmap.width())
-            pixmapSize.setWidth(pixmap.width());
-        if (pixmapSize.height() > pixmap.height())
-            pixmapSize.setHeight(pixmap.height());
+        if (pixmapSize.width() * dpr > pixmap.width())
+            pixmapSize.setWidth(qFloor(pixmap.width() / dpr));
+        if (pixmapSize.height() * dpr > pixmap.height())
+            pixmapSize.setHeight(qFloor(pixmap.height() / dpr));
     }
     pixmapSize = pixmap.size().scaled(pixmapSize, aRatioMode);
 
@@ -312,9 +314,8 @@ void Functions::drawPixmap(QPainter &p, const QPixmap &pixmap, const QWidget *w,
         size.width()  / 2 - pixmapSize.width()  / 2,
         size.height() / 2 - pixmapSize.height() / 2
     };
-    if (isSmooth && (pixmapSize.width() < pixmap.width() / 2 || pixmapSize.height() < pixmap.height() / 2))
+    if (isSmooth && (pixmapSize.width() * dpr < pixmap.width() / 2.0 || pixmapSize.height() * dpr < pixmap.height() / 2.0))
     {
-        const qreal dpr = w->devicePixelRatioF();
         pixmapToDraw = pixmapToDraw.scaled(pixmapSize * dpr, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
         pixmapToDraw.setDevicePixelRatio(dpr);
         p.drawPixmap(pixmapPos, pixmapToDraw);
