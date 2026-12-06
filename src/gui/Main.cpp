@@ -269,6 +269,20 @@ static QCommandLineParser *createCmdParser(bool descriptions)
 
     return parser;
 }
+static bool optionTakesValue(const QString &option)
+{
+    static const QStringList optionsWithValue = {
+        QStringLiteral("open"),
+        QStringLiteral("opennew"),
+        QStringLiteral("enqueue"),
+        QStringLiteral("remove"),
+        QStringLiteral("profile"),
+        QStringLiteral("volume"),
+        QStringLiteral("speed"),
+        QStringLiteral("seek"),
+    };
+    return optionsWithValue.contains(option);
+}
 static QString fileArg(const QString &arg)
 {
     if (!arg.contains("://"))
@@ -284,7 +298,9 @@ static QList<QPair<QString, QString>> parseArguments(const QCommandLineParser &p
     QList<QPair<QString, QString>> arguments;
     for (const QString &option : parser.optionNames())
     {
-        QString value = parser.value(option);
+        QString value;
+        if (optionTakesValue(option))
+            value = parser.value(option);
         if (option == QStringLiteral("open") || option == QStringLiteral("enqueue") || option == QStringLiteral("opennew"))
             value = fileArg(value);
         arguments += {option, value};
