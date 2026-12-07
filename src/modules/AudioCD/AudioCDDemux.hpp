@@ -3,10 +3,10 @@
 
 #pragma once
 
+#include <AudioCDHeaders.hpp>
+
 #include <Demuxer.hpp>
 #include <Playlist.hpp>
-
-#include <AudioCDHeaders.hpp>
 
 class CDIODestroyTimer final : public QObject
 {
