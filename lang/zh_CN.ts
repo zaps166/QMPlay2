@@ -39,11 +39,11 @@
     </message>
     <message>
         <source>Programmer:</source>
-        <translation>作者:</translation>
+        <translation>作者：</translation>
     </message>
     <message>
         <source>Version:</source>
-        <translation>版本:</translation>
+        <translation>版本：</translation>
     </message>
     <message>
         <source>Logs</source>
@@ -105,11 +105,11 @@
     </message>
     <message>
         <source>Channel count: </source>
-        <translation>声道数: </translation>
+        <translation>声道数：</translation>
     </message>
     <message>
         <source>Sample rate: </source>
-        <translation>采样率: </translation>
+        <translation>采样率：</translation>
     </message>
     <message>
         <source>Play</source>
@@ -214,31 +214,31 @@
     </message>
     <message>
         <source>Slider button color:</source>
-        <translation>滑块颜色:</translation>
+        <translation>滑块颜色：</translation>
     </message>
     <message>
         <source>Slider highlight color:</source>
-        <translation>滑块高亮颜色:</translation>
+        <translation>滑块高亮颜色：</translation>
     </message>
     <message>
         <source>The color on the top and bottom:</source>
-        <translation>顶部和底部颜色:</translation>
+        <translation>顶部和底部颜色：</translation>
     </message>
     <message>
         <source>Color in the middle:</source>
-        <translation>中间颜色:</translation>
+        <translation>中间颜色：</translation>
     </message>
     <message>
         <source>Text color:</source>
-        <translation>文本颜色:</translation>
+        <translation>文本颜色：</translation>
     </message>
     <message>
         <source>Transparency: </source>
-        <translation>透明度: </translation>
+        <translation>透明度：</translation>
     </message>
     <message>
         <source>Do you want to remove: &quot;%1&quot;?</source>
-        <translation>您要移除: &quot;%1&quot;?</translation>
+        <translation>您要移除：&quot;%1&quot;吗？</translation>
     </message>
     <message>
         <source>is not writable, settings will be lost after restart. Consider creating a new color scheme!</source>
@@ -276,7 +276,7 @@
     </message>
     <message>
         <source>Path:</source>
-        <translation>路径:</translation>
+        <translation>路径：</translation>
     </message>
     <message>
         <source>No CD/DVD drives found!</source>
@@ -361,7 +361,7 @@
     </message>
     <message>
         <source>sets the parameters to: </source>
-        <translation>设置参数为: </translation>
+        <translation>设置参数为：</translation>
     </message>
     <message>
         <source>requires a change in one of the forced parameters, sound disabled ...</source>
@@ -369,7 +369,7 @@
     </message>
     <message>
         <source>Error during initialization: </source>
-        <translation>初使化时错误: </translation>
+        <translation>初使化时错误：</translation>
     </message>
 </context>
 <context>
@@ -380,7 +380,7 @@
     </message>
     <message>
         <source>Deinterlacing method (CUVID): </source>
-        <translation>反交错方法 (CUVID): </translation>
+        <translation>反交错方法 (CUVID)：</translation>
     </message>
 </context>
 <context>
@@ -404,11 +404,11 @@
     <message>
         <source>Deinterlacing method (%1): </source>
         <extracomment>%1 is the translated &quot;software decoding&quot; name</extracomment>
-        <translation>反交错方法 (%1): </translation>
+        <translation>反交错方法 (%1)：</translation>
     </message>
     <message>
         <source>Parity (if not detected automatically): </source>
-        <translation>奇偶校验（如果没有自动检测）: </translation>
+        <translation>奇偶校验（如果没有自动检测）：</translation>
     </message>
     <message>
         <source>software decoding</source>
@@ -435,100 +435,100 @@
     </message>
     <message>
         <source>Cannot open: </source>
-        <translation>无法打开: </translation>
+        <translation>无法打开：</translation>
     </message>
     <message>
         <source>title:</source>
-        <translation>标题:</translation>
+        <translation>标题：</translation>
     </message>
     <message>
         <source>format:</source>
-        <translation>格式:</translation>
+        <translation>格式：</translation>
     </message>
     <message>
         <source>Title:</source>
-        <translation>标题:</translation>
+        <translation>标题：</translation>
     </message>
     <message>
         <source>%1:</source>
         <extracomment>%1 is a translated tag name (e.g. &quot;Title&quot;, &quot;Artist&quot;, &quot;Album&quot;)</extracomment>
-        <translation>%1:</translation>
+        <translation>%1：</translation>
     </message>
     <message>
         <source>Address:</source>
-        <translation>地址:</translation>
+        <translation>地址：</translation>
     </message>
     <message>
         <source>File path: </source>
-        <translation>文件路径: </translation>
+        <translation>文件路径：</translation>
     </message>
     <message>
         <source>File name: </source>
-        <translation>文件名: </translation>
+        <translation>文件名：</translation>
     </message>
     <message>
         <source>Bitrate:</source>
-        <translation>比特率:</translation>
+        <translation>比特率：</translation>
     </message>
     <message>
         <source>Format:</source>
-        <translation>格式:</translation>
+        <translation>格式：</translation>
     </message>
     <message>
         <source>Programs:</source>
-        <translation>节目:</translation>
+        <translation>节目：</translation>
     </message>
     <message>
         <source>Chapters:</source>
-        <translation>章节:</translation>
+        <translation>章节：</translation>
     </message>
     <message>
         <source>codec:</source>
-        <translation>编解码器:</translation>
+        <translation>编解码器：</translation>
     </message>
     <message>
         <source>size:</source>
-        <translation>尺寸:</translation>
+        <translation>尺寸：</translation>
     </message>
     <message>
         <source>aspect ratio:</source>
-        <translation>纵横比:</translation>
+        <translation>纵横比：</translation>
     </message>
     <message>
         <source>FPS:</source>
-        <translation>帧数:</translation>
+        <translation>帧数：</translation>
     </message>
     <message>
         <source>bitrate:</source>
-        <translation>比特率:</translation>
+        <translation>比特率：</translation>
     </message>
     <message>
         <source>artist:</source>
-        <translation>艺术家:</translation>
+        <translation>艺术家：</translation>
     </message>
     <message>
         <source>sample rate:</source>
-        <translation>采样率:</translation>
+        <translation>采样率：</translation>
     </message>
     <message>
         <source>channels:</source>
-        <translation>声道:</translation>
+        <translation>声道：</translation>
     </message>
     <message>
         <source>Video streams:</source>
-        <translation>视频流:</translation>
+        <translation>视频流：</translation>
     </message>
     <message>
         <source>Audio streams:</source>
-        <translation>音频流:</translation>
+        <translation>音频流：</translation>
     </message>
     <message>
         <source>Subtitles streams:</source>
-        <translation>字幕流:</translation>
+        <translation>字幕流：</translation>
     </message>
     <message>
         <source>Attached files:</source>
-        <translation>附件:</translation>
+        <translation>附件：</translation>
     </message>
     <message>
         <source>Playback</source>
@@ -619,7 +619,7 @@
     </message>
     <message>
         <source>File size: </source>
-        <translation>文件大小: </translation>
+        <translation>文件大小：</translation>
     </message>
     <message>
         <source>Converting...</source>
@@ -746,7 +746,7 @@
     </message>
     <message>
         <source>File size: </source>
-        <translation>文件大小: </translation>
+        <translation>文件大小：</translation>
     </message>
     <message>
         <source>Choose a directory</source>
@@ -830,11 +830,11 @@
     </message>
     <message>
         <source>Deinterlacing method (VA-API, Intel only): </source>
-        <translation>反交错方法 (VA-API, 仅 Intel): </translation>
+        <translation>反交错方法 (VA-API, 仅 Intel)：</translation>
     </message>
     <message>
         <source>Deinterlacing method (VA-API): </source>
-        <translation>反交错方法 (VA-API): </translation>
+        <translation>反交错方法 (VA-API)：</translation>
     </message>
 </context>
 <context>
@@ -981,19 +981,19 @@
     </message>
     <message>
         <source>Audio bitrate: %1%2</source>
-        <translation>音频码率: %1%2</translation>
+        <translation>音频码率：%1%2</translation>
     </message>
     <message>
         <source>Video bitrate: %1%2</source>
-        <translation>视频码率: %1%2</translation>
+        <translation>视频码率：%1%2</translation>
     </message>
     <message>
         <source>visible: </source>
-        <translation>可见: </translation>
+        <translation>可见：</translation>
     </message>
     <message>
         <source>Buffer: </source>
-        <translation>缓冲: </translation>
+        <translation>缓冲：</translation>
     </message>
     <message>
         <source>interlaced</source>
@@ -1107,7 +1107,7 @@
     </message>
     <message>
         <source>Pointed position: </source>
-        <translation>指定位置: </translation>
+        <translation>指定位置：</translation>
     </message>
     <message>
         <source>Are you sure you want to quit?</source>
@@ -1215,7 +1215,7 @@
     </message>
     <message>
         <source>Default length: </source>
-        <translation>默认长度: </translation>
+        <translation>默认长度：</translation>
     </message>
     <message>
         <source>M3U support</source>
@@ -1235,7 +1235,7 @@
     </message>
     <message>
         <source>The maximum duration of subtitles without a specified length: </source>
-        <translation>未指定长度字幕的最大持续时间: </translation>
+        <translation>未指定长度字幕的最大持续时间：</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -1247,11 +1247,11 @@
     </message>
     <message>
         <source>Maximum latency: </source>
-        <translation>最大延迟: </translation>
+        <translation>最大延迟：</translation>
     </message>
     <message>
         <source>Playback device: </source>
-        <translation>回放设备: </translation>
+        <translation>回放设备：</translation>
     </message>
     <message>
         <source>Use shared memory</source>
@@ -1259,7 +1259,7 @@
     </message>
     <message>
         <source>XVideo outputs: </source>
-        <translation>XVideo 输出: </translation>
+        <translation>XVideo 输出：</translation>
     </message>
     <message>
         <source>OpenMPT enabled</source>
@@ -1395,19 +1395,19 @@
     </message>
     <message>
         <source>File extensions (semicolon separated): </source>
-        <translation>文件扩展名（用分号分隔）: </translation>
+        <translation>文件扩展名（用分号分隔）：</translation>
     </message>
     <message>
         <source>Channel count: </source>
-        <translation>声道数: </translation>
+        <translation>声道数：</translation>
     </message>
     <message>
         <source>Sample rate: </source>
-        <translation>采样率: </translation>
+        <translation>采样率：</translation>
     </message>
     <message>
         <source>Offset: </source>
-        <translation>位移值: </translation>
+        <translation>补偿值：</translation>
     </message>
     <message>
         <source>Little endian</source>
@@ -1479,11 +1479,11 @@
     </message>
     <message>
         <source>Preferred video codec: </source>
-        <translation>首选视频编解码器: </translation>
+        <translation>首选视频编解码器：</translation>
     </message>
     <message>
         <source>Preferred quality: </source>
-        <translation>首选质量: </translation>
+        <translation>首选质量：</translation>
     </message>
     <message>
         <source>Scrobble</source>
@@ -1563,7 +1563,7 @@
     </message>
     <message>
         <source>Notification timeout:</source>
-        <translation>通知超时:</translation>
+        <translation>通知超时：</translation>
     </message>
     <message>
         <source>Use a custom message for media change notifications</source>
@@ -1571,11 +1571,11 @@
     </message>
     <message>
         <source>Summary:</source>
-        <translation>概要:</translation>
+        <translation>概要：</translation>
     </message>
     <message>
         <source>Body:</source>
-        <translation>正文:</translation>
+        <translation>正文：</translation>
     </message>
     <message>
         <source>Dynamic range compression</source>
@@ -1683,15 +1683,15 @@
     </message>
     <message>
         <source>Refresh time: </source>
-        <translation>刷新时间: </translation>
+        <translation>刷新时间：</translation>
     </message>
     <message>
         <source>Displayed sound length: </source>
-        <translation>显示声音长度: </translation>
+        <translation>显示声音长度：</translation>
     </message>
     <message>
         <source>FFT spectrum size: </source>
-        <translation>FFT 频谱仪尺寸: </translation>
+        <translation>FFT 频谱仪尺寸：</translation>
     </message>
     <message>
         <source>Limit frequency in FFT spectrum</source>
@@ -1707,15 +1707,15 @@
     </message>
     <message>
         <source>Number of threads used to decode video: </source>
-        <translation>解码视频线程数: </translation>
+        <translation>解码视频线程数：</translation>
     </message>
     <message>
         <source>Low resolution decoding (only some codecs): </source>
-        <translation>低分辨率解码（仅部分编解码器）: </translation>
+        <translation>低分辨率解码（仅部分编解码器）：</translation>
     </message>
     <message>
         <source>Method of multithreaded decoding: </source>
-        <translation>多线程解码方法: </translation>
+        <translation>多线程解码方法：</translation>
     </message>
     <message>
         <source>Teletext page: </source>
@@ -1747,59 +1747,59 @@
     </message>
     <message>
         <source>Cut frequency: </source>
-        <translation>截断频率: </translation>
+        <translation>截断频率：</translation>
     </message>
     <message>
         <source>Feed level: </source>
-        <translation>传送级别: </translation>
+        <translation>传送级别：</translation>
     </message>
     <message>
         <source>Echo delay: </source>
-        <translation>回声延时: </translation>
+        <translation>回声延时：</translation>
     </message>
     <message>
         <source>Echo volume: </source>
-        <translation>回声音量: </translation>
+        <translation>回声音量：</translation>
     </message>
     <message>
         <source>Echo repeat: </source>
-        <translation>回声重复: </translation>
+        <translation>回声重复：</translation>
     </message>
     <message>
         <source>Peak limit: </source>
-        <translation>峰值限值: </translation>
+        <translation>峰值限值：</translation>
     </message>
     <message>
         <source>Release time: </source>
-        <translation>释放时间: </translation>
+        <translation>释放时间：</translation>
     </message>
     <message>
         <source>Fast compression ratio: </source>
-        <translation>快速压缩比: </translation>
+        <translation>快速压缩比：</translation>
     </message>
     <message>
         <source>Overall compression ratio: </source>
-        <translation>总压缩比: </translation>
+        <translation>总压缩比：</translation>
     </message>
     <message>
         <source>Sound equalizer quality: </source>
-        <translation>声音均衡器质量: </translation>
+        <translation>声音均衡器质量：</translation>
     </message>
     <message>
         <source>filter size: %1</source>
-        <translation>滤镜尺寸: %1</translation>
+        <translation>滤镜尺寸：%1</translation>
     </message>
     <message>
         <source>Slider count in sound equalizer: </source>
-        <translation>声音均衡器滑块数: </translation>
+        <translation>声音均衡器滑块数：</translation>
     </message>
     <message>
         <source>Minimum frequency: </source>
-        <translation>最低频率: </translation>
+        <translation>最低频率：</translation>
     </message>
     <message>
         <source>Maximum frequency: </source>
-        <translation>最高频率: </translation>
+        <translation>最高频率：</translation>
     </message>
     <message>
         <source>Not all audio filters are supported in QMPlay2. To use some filters like &apos;%4&apos;, you need to enable &quot;force channels conversion&quot; and &quot;use channel conversion before filters&quot; in playback settings. Please refer to the %1FFmpeg documentation%2.%3Available audio filters:</source>
@@ -1807,7 +1807,7 @@
     </message>
     <message>
         <source>Delay: </source>
-        <translation>延时: </translation>
+        <translation>延时：</translation>
     </message>
 </context>
 <context>
@@ -1845,11 +1845,11 @@
     </message>
     <message>
         <source>Size: </source>
-        <translation>尺寸: </translation>
+        <translation>尺寸：</translation>
     </message>
     <message>
         <source>Spacing: </source>
-        <translation>间隔: </translation>
+        <translation>间隔：</translation>
     </message>
     <message>
         <source>Bold</source>
@@ -1861,15 +1861,15 @@
     </message>
     <message>
         <source>Left: </source>
-        <translation>左: </translation>
+        <translation>左：</translation>
     </message>
     <message>
         <source>Right: </source>
-        <translation>右: </translation>
+        <translation>右：</translation>
     </message>
     <message>
         <source>Vertical: </source>
-        <translation>垂直: </translation>
+        <translation>垂直：</translation>
     </message>
     <message>
         <source>Subtitles alignment</source>
@@ -1881,11 +1881,11 @@
     </message>
     <message>
         <source>Outline: </source>
-        <translation>轮廓: </translation>
+        <translation>轮廓：</translation>
     </message>
     <message>
         <source>Shadow: </source>
-        <translation>阴影: </translation>
+        <translation>阴影：</translation>
     </message>
     <message>
         <source>Colors</source>
@@ -1893,11 +1893,11 @@
     </message>
     <message>
         <source>Text: </source>
-        <translation>文本: </translation>
+        <translation>文本：</translation>
     </message>
     <message>
         <source>Border: </source>
-        <translation>边框: </translation>
+        <translation>边框：</translation>
     </message>
 </context>
 <context>
@@ -2135,19 +2135,19 @@
     </message>
     <message>
         <source>Volume: </source>
-        <translation>音量: </translation>
+        <translation>音量：</translation>
     </message>
     <message>
         <source>Video delay: </source>
-        <translation>视频延时: </translation>
+        <translation>视频延时：</translation>
     </message>
     <message>
         <source>Subtitles delay: </source>
-        <translation>字幕延时: </translation>
+        <translation>字幕延时：</translation>
     </message>
     <message>
         <source>Subtitles size: </source>
-        <translation>字幕大小: </translation>
+        <translation>字幕大小：</translation>
     </message>
     <message>
         <source>Rotation is not supported by this video output module</source>
@@ -2191,7 +2191,7 @@
     </message>
     <message>
         <source>Loaded subtitles: </source>
-        <translation>已载入字幕: </translation>
+        <translation>已载入字幕：</translation>
     </message>
     <message>
         <source>Integer scaling: enabled</source>
@@ -2203,7 +2203,7 @@
     </message>
     <message>
         <source>Play speed: %1x</source>
-        <translation>播放速度: %1x</translation>
+        <translation>播放速度：%1x</translation>
     </message>
     <message>
         <source>Zoom: %1</source>
@@ -2211,7 +2211,7 @@
     </message>
     <message>
         <source>Aspect ratio: </source>
-        <translation>纵横比: </translation>
+        <translation>纵横比：</translation>
     </message>
     <message>
         <source>Custom aspect ratio</source>
@@ -2539,7 +2539,7 @@
     </message>
     <message>
         <source>Visible entries: </source>
-        <translation>可见项目: </translation>
+        <translation>可见项目：</translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list?</source>
@@ -2921,7 +2921,7 @@ QMPlay2 将不会放大图标！</translation>
     </message>
     <message>
         <source>The following changes require restarting the program:</source>
-        <translation>以下更改需要重新启动程序: </translation>
+        <translation>以下更改需要重新启动程序：</translation>
     </message>
     <message>
         <source>Confirm settings deletion</source>
@@ -3007,7 +3007,7 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Show covers from directory if they aren&apos;t in the music file</source>
-        <translation>如果音乐文件中不包含封面，从目录里显示</translation>
+        <translation>如果音乐文件中不包含封面则从目录里显示</translation>
     </message>
     <message>
         <source>Enlarge small covers</source>
@@ -3031,27 +3031,27 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Language: </source>
-        <translation>语言: </translation>
+        <translation>语言：</translation>
     </message>
     <message>
         <source>Style: </source>
-        <translation>样式: </translation>
+        <translation>样式：</translation>
     </message>
     <message>
         <source>Subtitles and tags encoding: </source>
-        <translation>字幕和标签编码: </translation>
+        <translation>字幕和标签编码：</translation>
     </message>
     <message>
         <source>Default audio language: </source>
-        <translation>默认音频语言: </translation>
+        <translation>默认音频语言：</translation>
     </message>
     <message>
         <source>Default subtitles language: </source>
-        <translation>默认字幕语言: </translation>
+        <translation>默认字幕语言：</translation>
     </message>
     <message>
         <source>Screenshots path: </source>
-        <translation>截图路径: </translation>
+        <translation>截图路径：</translation>
     </message>
     <message>
         <source>Browse</source>
@@ -3071,7 +3071,7 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Selected Profile: </source>
-        <translation>选定的配置: </translation>
+        <translation>选定的配置：</translation>
     </message>
     <message>
         <source>Automatically check and download updates</source>
@@ -3095,11 +3095,11 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Amplify: </source>
-        <translation>放大: </translation>
+        <translation>放大：</translation>
     </message>
     <message>
         <source>Amplify (no metadata): </source>
-        <translation>放大（无元数据）: </translation>
+        <translation>放大（无元数据）：</translation>
     </message>
     <message>
         <source> sec</source>
@@ -3115,15 +3115,15 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Contains:</source>
-        <translation>包含:</translation>
+        <translation>包含：</translation>
     </message>
     <message>
         <source>Download covers if they aren&apos;t in the music file</source>
-        <translation type="unfinished"></translation>
+        <translation>如果音乐文件中不包含则下载封面</translation>
     </message>
     <message>
         <source>Download large covers</source>
-        <translation type="unfinished"></translation>
+        <translation>下载大尺寸封面</translation>
     </message>
     <message>
         <source>Proxy server needs login</source>
@@ -3279,35 +3279,35 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Short seeking (left and right arrows): </source>
-        <translation>短跳转（左右方向键）: </translation>
+        <translation>短跳转（左右方向键）：</translation>
     </message>
     <message>
         <source>Long seeking (up and down arrows): </source>
-        <translation>长跳转（上下方向键）: </translation>
+        <translation>长跳转（上下方向键）：</translation>
     </message>
     <message>
         <source>Local buffer size (A/V packages count): </source>
-        <translation>本地缓冲大小（音视频包计数）: </translation>
+        <translation>本地缓冲大小（音视频包计数）：</translation>
     </message>
     <message>
         <source>Network buffer length: </source>
-        <translation>网络缓冲长度: </translation>
+        <translation>网络缓冲长度：</translation>
     </message>
     <message>
         <source>Percent of packages for backwards rewinding: </source>
-        <translation>回退时数据包的百分比: </translation>
+        <translation>回退时数据包的百分比：</translation>
     </message>
     <message>
         <source>Live stream buffer length: </source>
-        <translation>直播流缓冲长度: </translation>
+        <translation>直播流缓冲长度：</translation>
     </message>
     <message>
         <source>Start playback internet stream if it is buffered: </source>
-        <translation>如果缓冲完毕，开始回放网络流: </translation>
+        <translation>如果缓冲完毕，开始回放网络流：</translation>
     </message>
     <message>
         <source>Desired video stream quality: </source>
-        <translation>预期视频流质量： </translation>
+        <translation>预期视频流质量：</translation>
     </message>
     <message>
         <source>SD</source>
@@ -3327,15 +3327,15 @@ Partially checked doesn&apos;t affect seeking on slider.</source>
     </message>
     <message>
         <source>Maximum volume: </source>
-        <translation>最大音量: </translation>
+        <translation>最大音量：</translation>
     </message>
     <message>
         <source>Force samplerate: </source>
-        <translation>强制采样率: </translation>
+        <translation>强制采样率：</translation>
     </message>
     <message>
         <source>Force channels conversion: </source>
-        <translation>强制声道转换: </translation>
+        <translation>强制声道转换：</translation>
     </message>
     <message>
         <source>Use audio resampler and channel conversion before filters and visualizations</source>
@@ -3670,31 +3670,31 @@ Partially checked only if the content has less channels than the specified value
     </message>
     <message>
         <source>Title: </source>
-        <translation>标题: </translation>
+        <translation>标题：</translation>
     </message>
     <message>
         <source>Artist: </source>
-        <translation>艺术家: </translation>
+        <translation>艺术家：</translation>
     </message>
     <message>
         <source>Album: </source>
-        <translation>专辑: </translation>
+        <translation>专辑：</translation>
     </message>
     <message>
         <source>Comment: </source>
-        <translation>评论: </translation>
+        <translation>评论：</translation>
     </message>
     <message>
         <source>Genre: </source>
-        <translation>流派: </translation>
+        <translation>流派：</translation>
     </message>
     <message>
         <source>Year: </source>
-        <translation>年份: </translation>
+        <translation>年份：</translation>
     </message>
     <message>
         <source>Track: </source>
-        <translation>音轨: </translation>
+        <translation>音轨：</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -3719,7 +3719,7 @@ Partially checked only if the content has less channels than the specified value
         <source>Tone generator (%1%2):
 </source>
         <extracomment>%1 is the sample rate, %2 is the translated &quot;Hz&quot; unit</extracomment>
-        <translation>音频发生器 (%1%2):
+        <translation>音频发生器 (%1%2)：
 </translation>
     </message>
 </context>
@@ -3837,7 +3837,7 @@ Partially checked only if the content has less channels than the specified value
     <message>
         <source>%1: </source>
         <extracomment>%1 is a translated control name (e.g. &quot;Brightness&quot;, &quot;Contrast&quot;)</extracomment>
-        <translation>%1: </translation>
+        <translation>%1：</translation>
     </message>
     <message>
         <source>Gamma correction: </source>
