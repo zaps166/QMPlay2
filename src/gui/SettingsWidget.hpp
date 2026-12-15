@@ -32,6 +32,7 @@ struct UiModulesList
     QVBoxLayout *buttonsW;
     QToolButton *moveUp;
     QToolButton *moveDown;
+    bool dirty = false;
 };
 
 class SettingsWidget final : public QWidget
@@ -55,7 +56,6 @@ private:
     void setupGeneralUi(QWidget *w);
     void setupModulesListUi(QGroupBox *groupB, UiModulesList &ml);
 
-    void ensureUiState();
     void fillModulesLists();
 
     void applyGeneral(bool languageChanged);
@@ -206,7 +206,6 @@ private:
     QStringList m_restartReasons;
     QString m_newProfile;
     SettingsChangeFlags m_changeFlags;
-    int m_activeTab = 0;
 private:
     void chStyle();
     void apply();

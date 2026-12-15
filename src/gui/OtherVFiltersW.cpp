@@ -65,6 +65,20 @@ OtherVFiltersW::OtherVFiltersW(bool hw) :
             item->setCheckState(moduleInfo.type & Module::USERFLAG ? Qt::Checked : Qt::Unchecked);
         item->setText(moduleInfo.name);
     }
+
+    if (!hw)
+    {
+        connect(this, &QListWidget::itemChanged, this, [this] {
+            m_dirty = true;
+        });
+    }
+}
+
+void OtherVFiltersW::dropEvent(QDropEvent *e)
+{
+    QListWidget::dropEvent(e);
+    if (!hw && e->isAccepted())
+        m_dirty = true;
 }
 
 bool OtherVFiltersW::writeSettings()

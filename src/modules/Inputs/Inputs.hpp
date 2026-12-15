@@ -57,7 +57,7 @@ public:
         return hzW->getFreqs();
     }
 
-    void save();
+    bool save();
 
     QString execAndGet();
 private:

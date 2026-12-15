@@ -170,10 +170,12 @@ AddD::AddD(Settings &sets, QWidget *parent, ModuleSettingsWidget *moduleSetsW) :
     channelsB->setValue(sets.getString("ToneGenerator/freqs").split(',').count());
 }
 
-void AddD::save()
+bool AddD::save()
 {
-    sets.maybeSet("ToneGenerator/srate", getSampleRate());
-    sets.maybeSet("ToneGenerator/freqs", getFreqs());
+    bool changed = false;
+    changed |= sets.maybeSet("ToneGenerator/srate", getSampleRate());
+    changed |= sets.maybeSet("ToneGenerator/freqs", getFreqs());
+    return changed;
 }
 
 QString AddD::execAndGet()
@@ -284,7 +286,7 @@ void ModuleSettingsWidget::applyFreqs()
 bool ModuleSettingsWidget::saveSettings()
 {
     bool changed = false;
-    toneGenerator->save();
+    changed |= toneGenerator->save();
     if (pcmExtsE->text().isEmpty())
         pcmExtsE->setText(g_standartExts);
     changed |= sets().maybeSet("PCM", pcmB->isChecked());

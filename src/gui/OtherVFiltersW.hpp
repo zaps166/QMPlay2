@@ -12,6 +12,18 @@ public:
     ~OtherVFiltersW() = default;
 
     bool writeSettings();
+
+    inline bool isDirty() const
+    {
+        return m_dirty;
+    }
+    inline void clearDirty()
+    {
+        m_dirty = false;
+    }
+private:
+    void dropEvent(QDropEvent *e) override;
 private:
     bool hw;
+    bool m_dirty = false;
 };

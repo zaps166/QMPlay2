@@ -71,6 +71,23 @@ public:
     OtherVFiltersW *otherVFiltersW;
 };
 
+class ModulesListWidget final : public QListWidget
+{
+public:
+    inline explicit ModulesListWidget(QWidget *parent = nullptr) :
+        QListWidget(parent)
+    {}
+
+    bool *dirty = nullptr;
+protected:
+    void dropEvent(QDropEvent *e) override
+    {
+        QListWidget::dropEvent(e);
+        if (e->isAccepted() && dirty)
+            *dirty = true;
+    }
+};
+
 /**/
 
 void SettingsWidget::InitSettings()
@@ -518,6 +535,7 @@ SettingsWidget::SettingsWidget(int page, const QString &moduleName, QWidget *vid
             m_modulesListGroupBox[m] = groupB;
 
             setupModulesListUi(groupB, modulesList[m]);
+            static_cast<ModulesListWidget *>(modulesList[m].list)->dirty = &modulesList[m].dirty;
 
             connect(modulesList[m].list, &QListWidget::itemDoubleClicked, this, &SettingsWidget::openModuleSettings);
             connect(modulesList[m].moveUp, &QAbstractButton::clicked, this, &SettingsWidget::moveModule);
@@ -1084,7 +1102,7 @@ void SettingsWidget::setupModulesListUi(QGroupBox *ModulesList, UiModulesList &m
     ml.horizontalLayout->setSpacing(3);
     ml.horizontalLayout->setContentsMargins(3, 3, 3, 3);
 
-    ml.list = new QListWidget(ModulesList);
+    ml.list = new ModulesListWidget(ModulesList);
     QSizePolicy sizePolicy(QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Preferred);
     sizePolicy.setHorizontalStretch(0);
     sizePolicy.setVerticalStretch(0);
@@ -1674,7 +1692,7 @@ void SettingsWidget::createRendererSettings()
             changed |= settings->maybeSet("Vulkan/HDR", hdr->isChecked());
             changed |= settings->maybeSet("Vulkan/BT2020", bt2020->isChecked());
             if (renderers->currentData().toString() == "vulkan")
-                changed |= settings->maybeSet("Vulkan/UserApplied", true);
+                settings->maybeSet("Vulkan/UserApplied", true);
 
             *selectedDeviceFiltersEnabled = filtersEnabled;
             return changed;
@@ -1814,6 +1832,8 @@ void SettingsWidget::fillModulesLists()
             }
     for (int m = 0; m < 3; ++m)
     {
+        if (modulesList[m].dirty || modulesList[m].list->count())
+            continue;
         for (int i = 0; i < pluginsInstances[m].size(); i++)
         {
             QListWidgetItem *wI = new QListWidgetItem(writers[m][i]);
@@ -1826,14 +1846,6 @@ void SettingsWidget::fillModulesLists()
         if (modulesList[m].list->currentRow() < 0)
             modulesList[m].list->setCurrentRow(0);
     }
-}
-
-void SettingsWidget::ensureUiState()
-{
-    if (m_setRenderersCurrentIndexFn)
-        m_setRenderersCurrentIndexFn();
-    if (!modulesList[0].list->count() && !modulesList[1].list->count() && !modulesList[2].list->count())
-        fillModulesLists();
 }
 
 void SettingsWidget::applyGeneral(bool languageChanged)
@@ -1933,11 +1945,15 @@ void SettingsWidget::applyRenderer()
     for (auto &&fn : m_rendererApplyFunctions)
         rendererChanged |= fn();
 
-    QStringList videoWriters;
-    for (QListWidgetItem *wI : modulesList[0].list->findItems(QString(), Qt::MatchContains))
-        videoWriters += wI->text();
-    if (m_activeTab == 1 && QMPSettings.maybeSet("videoWriters", videoWriters))
-        rendererChanged = true;
+    if (modulesList[0].dirty)
+    {
+        QStringList videoWriters;
+        for (QListWidgetItem *wI : modulesList[0].list->findItems(QString(), Qt::MatchContains))
+            videoWriters += wI->text();
+        if (QMPSettings.maybeSet("videoWriters", videoWriters))
+            rendererChanged = true;
+        modulesList[0].dirty = false;
+    }
 
     if (rendererChanged)
         m_changeFlags |= SettingsChangeFlag::Renderer;
@@ -2025,15 +2041,21 @@ void SettingsWidget::applyPlayback()
         m_changeFlags |= SettingsChangeFlag::PlaybackUI;
     set("StoreARatioAndZoom", m_storeARatioAndZoomB->isChecked());
 
-    QStringList audioWriters, decoders;
-    for (QListWidgetItem *wI : modulesList[1].list->findItems(QString(), Qt::MatchContains))
-        audioWriters += wI->text();
-    for (QListWidgetItem *wI : modulesList[2].list->findItems(QString(), Qt::MatchContains))
-        decoders += wI->text();
-    if (m_activeTab == 2)
+    if (modulesList[1].dirty)
     {
+        QStringList audioWriters;
+        for (QListWidgetItem *wI : modulesList[1].list->findItems(QString(), Qt::MatchContains))
+            audioWriters += wI->text();
         set("audioWriters", audioWriters, true);
+        modulesList[1].dirty = false;
+    }
+    if (modulesList[2].dirty)
+    {
+        QStringList decoders;
+        for (QListWidgetItem *wI : modulesList[2].list->findItems(QString(), Qt::MatchContains))
+            decoders += wI->text();
         set("decoders", decoders, true);
+        modulesList[2].dirty = false;
     }
 }
 
@@ -2079,8 +2101,11 @@ void SettingsWidget::applyOSD()
 void SettingsWidget::applyVideoFilters()
 {
     bool changed = page6->deintSettingsW->writeSettings();
-    if (m_activeTab == 6 && page6->otherVFiltersW)
+    if (page6->otherVFiltersW && page6->otherVFiltersW->isDirty())
+    {
         changed |= page6->otherVFiltersW->writeSettings();
+        page6->otherVFiltersW->clearDirty();
+    }
     if (changed)
         m_changeFlags |= SettingsChangeFlag::InitFilters;
 }
@@ -2091,7 +2116,6 @@ void SettingsWidget::apply()
     m_restartReasons.clear();
     m_changeFlags = SettingsChangeFlags();
     m_newProfile.clear();
-    m_activeTab = tabW->currentIndex();
 
     // Switch translations before any tr() in the apply flow is evaluated, so
     // the combined restart message is entirely in the newly selected language.
@@ -2103,7 +2127,8 @@ void SettingsWidget::apply()
         QMPlay2Core.setLanguage();
     }
 
-    ensureUiState();
+    if (m_setRenderersCurrentIndexFn)
+        m_setRenderersCurrentIndexFn();
     applyGeneral(languageChanged);
     applyRenderer();
     applyPlayback();
@@ -2171,7 +2196,7 @@ void SettingsWidget::tabCh(int idx)
     if (idx == 1 && m_setRenderersCurrentIndexFn)
         m_setRenderersCurrentIndexFn();
 
-    if ((idx == 1 || idx == 2) && !modulesList[0].list->count() && !modulesList[1].list->count() && !modulesList[2].list->count())
+    if (idx == 1 || idx == 2)
     {
         fillModulesLists();
     }
@@ -2184,7 +2209,8 @@ void SettingsWidget::tabCh(int idx)
             QListWidgetItem *currI = modulesList[m].list->currentItem();
             if (currI)
                 lastM[m] = currI->text();
-            modulesList[m].list->clear();
+            if (!modulesList[m].dirty)
+                modulesList[m].list->clear();
         }
     }
 
@@ -2229,6 +2255,7 @@ void SettingsWidget::moveModule()
                 --row;
             mL->insertItem(row, item);
             mL->setCurrentItem(item);
+            modulesList[idx].dirty = true;
         }
     }
 }

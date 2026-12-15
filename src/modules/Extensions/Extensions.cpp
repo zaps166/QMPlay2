@@ -49,6 +49,9 @@ Extensions::Extensions() :
     init("YouTube/ShowUserName", false);
     init("YouTube/Subtitles", true);
     init("YouTube/SortBy", static_cast<int>(0));
+    init("YouTube/PreferredCodec", "VP9");
+    init("YouTube/QualityPreset", YouTube::getQualityPresets().at(3));
+    init("YouTube/AllowVp9HDR", false);
 #endif
 
 #ifdef USE_LASTFM

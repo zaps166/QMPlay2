@@ -17,6 +17,7 @@ Visualizations::Visualizations() :
     init("SimpleVis/SoundLength", ms);
     init("FFTSpectrum/Size", 8);
     init("FFTSpectrum/LimitFreq", 20000);
+    init("FFTSpectrum/LinearScale", false);
 }
 
 QList<Visualizations::Info> Visualizations::getModulesInfo(const bool) const
