@@ -871,6 +871,17 @@ QByteArray Functions::textWithFallbackEncoding(const QByteArray &data)
 
 QMatrix4x4 Functions::getYUVtoRGBmatrix(AVColorSpace colorSpace)
 {
+    if (colorSpace == AVCOL_SPC_YCGCO)
+    {
+        // Cb plane contains Cg, Cr plane contains Co
+        return QMatrix4x4(
+            1.0f, -1.0f,  1.0f, 0.0f,
+            1.0f,  1.0f,  0.0f, 0.0f,
+            1.0f, -1.0f, -1.0f, 0.0f,
+            0.0f,  0.0f,  0.0f, 1.0f
+        );
+    }
+
     const auto rbCoeff = [&]()->pair<float, float> {
         switch (colorSpace)
         {

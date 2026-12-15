@@ -291,6 +291,11 @@ int FFDecSW::decodeVideo(const Packet &encodedPacket, Frame &decoded, AVPixelFor
                 frame->colorspace = AVCOL_SPC_SMPTE170M;
             }
 #endif
+            if (codec_ctx->codec_id == AV_CODEC_ID_DXV && frame->colorspace == AVCOL_SPC_YCGCO && frame->color_range == AVCOL_RANGE_UNSPECIFIED)
+            {
+                // DXV decoder outputs full range YCgCo, but doesn't tag the range
+                frame->color_range = AVCOL_RANGE_JPEG;
+            }
             bool newFormat = false;
             if (codec_ctx->pix_fmt != lastPixFmt)
             {
