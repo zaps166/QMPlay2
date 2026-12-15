@@ -18,6 +18,7 @@ static QString stripQualifiers(QString name)
 CoverFetcher::CoverFetcher(QObject *parent) :
     QObject(parent)
 {
+    m_net.setMaxDownloadSize(1024 * 1024);
 }
 CoverFetcher::~CoverFetcher()
 {
@@ -64,7 +65,7 @@ void CoverFetcher::updatePlaying(
             searchAlbum = searchAlbum.mid(artistPrefix.length()).trimmed();
     }
     searchAlbum = stripQualifiers(searchAlbum);
-    if (artistName.isEmpty() || (track.isEmpty() && albumName.isEmpty()))
+    if (artistName.isEmpty() || (track.isEmpty() && searchAlbum.isEmpty()))
         return;
 
     m_title = track;
