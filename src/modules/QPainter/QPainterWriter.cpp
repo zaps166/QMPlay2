@@ -173,7 +173,7 @@ void QPainterDrawable::paintEvent(QPaintEvent *)
     QRegion clearRegion(rect());
     if (!img.isNull())
         clearRegion -= QRect(X, Y, W, H).translated(m_videoOffset);
-    for (const QRect &r : clearRegion.rects())
+    for (const QRect &r : clearRegion)
         p.fillRect(r, Qt::black);
 
     if (m_smoothTransform)
