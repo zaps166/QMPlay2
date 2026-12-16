@@ -80,13 +80,12 @@ extern "C" {
 #  include <va/va_vpp.h>
 #  include <va/va_drm.h>
 #  include <va/va_drmcommon.h>
+#  include <fcntl.h>
 #  ifdef USE_OPENGL
 #   include <EGL/egl.h>
 #   include <EGL/eglext.h>
 #  endif
 # endif
-
-# include <fcntl.h>
 
 # ifdef QMPlay2_D3D11VA
 #  include <d3dcompiler.h>
@@ -98,7 +97,9 @@ extern "C" {
 # ifdef QMPlay2_DXVA2
 #  include <d3d9.h>
 #  include <dxva2api.h>
-#  include <GL/wglext.h>
+#  ifdef USE_OPENGL
+#   include <GL/wglext.h>
+#  endif
 # endif
 
 #endif

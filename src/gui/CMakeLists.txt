@@ -206,9 +206,6 @@ endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE libqmplay2_iface)
 
-if(USE_FULL_PCH AND APPLE)
-    set_source_files_properties(macOS/QMPlay2MacExtensions.mm PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
-endif()
 qmplay2_add_precompile_headers(GUIHeaders.hpp ${GUI_HDR})
 
 if(WIN32)
