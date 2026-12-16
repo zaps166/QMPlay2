@@ -17,7 +17,7 @@ QPainterDrawable::QPainterDrawable(QPainterWriter &writer) :
 QPainterDrawable::~QPainterDrawable()
 {}
 
-void QPainterDrawable::draw(const Frame &newVideoFrame, bool canRepaint, bool entireScreen)
+void QPainterDrawable::draw(const Frame &newVideoFrame)
 {
     if (!newVideoFrame.isEmpty())
     {
@@ -28,34 +28,48 @@ void QPainterDrawable::draw(const Frame &newVideoFrame, bool canRepaint, bool en
         update();
         return;
     }
-    m_smoothTransform = (imgW != videoFrame.width() || imgH != videoFrame.height());
-    if (imgScaler.create(videoFrame))
+
+    if (!newVideoFrame.isEmpty())
+        refreshImage();
+    updateSmoothTransform();
+
+    const bool hasOsd = !osd_list.isEmpty();
+    QRect updateRect(X, Y, W, H);
+    updateRect.translate(m_videoOffset);
+    if (hasOsd || m_hasOsd)
     {
-        auto createImg = [this](int w, int h) {
-            auto imgData = reinterpret_cast<uint8_t *>(av_malloc(w * h * 4 + av_cpu_max_align()));
-            img = QImage(imgData, w, h, QImage::Format_RGB32, [](void *ptr) {
-                av_free(ptr);
-            }, imgData);
-        };
-        if (img.width() != videoFrame.width() || img.height() != videoFrame.height())
-        {
-            createImg(videoFrame.width(), videoFrame.height());
-        }
-        imgScaler.scale(videoFrame, img.bits());
-        if (Brightness != 0 || Contrast != 100 || Gamma != 0)
-            Functions::ImageEQ(Contrast, Brightness, Gamma, img.bits(), img.bytesPerLine() * img.height());
+        QRect osdRect(osdX, osdY, osdW, osdH);
+        osdRect.translate(m_osdOffset);
+        updateRect |= osdRect;
     }
-    if (canRepaint && !entireScreen)
+    m_hasOsd = hasOsd;
+    update(updateRect);
+}
+void QPainterDrawable::refreshImage()
+{
+    if (videoFrame.isEmpty() || !imgScaler.create(videoFrame))
+        return;
+
+    auto createImg = [this](int w, int h) {
+        auto imgData = reinterpret_cast<uint8_t *>(av_malloc(w * h * 4 + av_cpu_max_align()));
+        img = QImage(imgData, w, h, QImage::Format_RGB32, [](void *ptr) {
+            av_free(ptr);
+        }, imgData);
+    };
+    if (img.width() != videoFrame.width() || img.height() != videoFrame.height())
     {
-        update(QRect(X, Y, W, H).translated(m_videoOffset).united(QRect(osdX, osdY, osdW, osdH).translated(m_osdOffset)));
+        createImg(videoFrame.width(), videoFrame.height());
     }
-    else if (canRepaint && entireScreen)
-    {
-        update();
-    }
+    imgScaler.scale(videoFrame, img.bits());
+    if (Brightness != 0 || Contrast != 100 || Gamma != 0)
+        Functions::ImageEQ(Contrast, Brightness, Gamma, img.bits(), img.bytesPerLine() * img.height());
 }
 
-void QPainterDrawable::resizeEvent(QResizeEvent *e)
+void QPainterDrawable::resizeEvent(QResizeEvent *)
+{
+    updateSizes();
+}
+void QPainterDrawable::updateSizes()
 {
     const qreal dpr = devicePixelRatioF();
     const double displayAspectRatio = (writer.m_rotate90 && writer.aspect_ratio > 0.0)
@@ -64,12 +78,29 @@ void QPainterDrawable::resizeEvent(QResizeEvent *e)
     ;
     Functions::getImageSize(displayAspectRatio, writer.zoom, width(), height(), W, H, &X, &Y);
     Functions::getImageSize(writer.aspect_ratio, writer.zoom, width() * dpr, height() * dpr, imgW, imgH);
+    if (writer.m_rotate90)
+    {
+        Functions::getImageSize(displayAspectRatio, writer.zoom, width() * dpr, height() * dpr, videoW, videoH);
+    }
+    else
+    {
+        videoW = imgW;
+        videoH = imgH;
+    }
     Functions::getImageSize(writer.aspect_ratio, writer.zoom, width(), height(), osdW, osdH, &osdX, &osdY);
-
-    imgScaler.destroy();
-    img = QImage();
-
-    draw(Frame(), e ? false : true, true);
+    updateSmoothTransform();
+}
+void QPainterDrawable::updateSmoothTransform()
+{
+    if (img.isNull())
+    {
+        m_smoothTransform = false;
+        return;
+    }
+    m_smoothTransform = writer.m_rotate90
+        ? (videoH != img.width() || videoW != img.height())
+        : (videoW != img.width() || videoH != img.height())
+    ;
 }
 
 void QPainterDrawable::mousePressEvent(QMouseEvent *e)
@@ -125,6 +156,13 @@ void QPainterDrawable::resetOffsets()
 {
     m_videoOffset = QPoint();
     m_osdOffset = QPoint();
+    m_mousePos = QPoint();
+    if (m_moveVideo || m_moveOSD)
+    {
+        unsetCursor();
+        setProperty("customCursor", QVariant());
+        m_moveVideo = m_moveOSD = false;
+    }
     update();
 }
 
@@ -221,6 +259,7 @@ bool QPainterWriter::processParams(bool *)
         drawable = new QPainterDrawable(*this);
 
     bool doResizeEvent = false;
+    bool doRefreshImage = false;
 
     const double _aspect_ratio = getParam("AspectRatio").toDouble();
     const double _zoom = getParam("Zoom").toDouble();
@@ -229,16 +268,20 @@ bool QPainterWriter::processParams(bool *)
     const int Contrast = getParam("Contrast").toInt() + 100;
     const int Brightness = getParam("Brightness").toInt() * 256 / 100;
     const int Gamma = getParam("Gamma").toInt();
-    if (_aspect_ratio != aspect_ratio || _zoom != zoom || _flip != flip || rotate90 != m_rotate90 || Contrast != drawable->Contrast || Brightness != drawable->Brightness || Gamma != drawable->Gamma)
+    if (_aspect_ratio != aspect_ratio || _zoom != zoom || _flip != flip || rotate90 != m_rotate90)
     {
         zoom = _zoom;
         aspect_ratio = _aspect_ratio;
         flip = _flip;
         m_rotate90 = rotate90;
+        doResizeEvent = true;
+    }
+    if (Contrast != drawable->Contrast || Brightness != drawable->Brightness || Gamma != drawable->Gamma)
+    {
         drawable->Contrast = Contrast;
         drawable->Brightness = Brightness;
         drawable->Gamma = Gamma;
-        doResizeEvent = drawable->isVisible();
+        doRefreshImage = true;
     }
 
     const int _outW = getParam("W").toInt();
@@ -258,11 +301,18 @@ bool QPainterWriter::processParams(bool *)
     {
         drawable->resetOffsets();
         modParam("ResetOther", false);
-        doResizeEvent = true;
     }
 
     if (doResizeEvent)
-        drawable->resizeEvent(nullptr);
+    {
+        drawable->updateSizes();
+        drawable->update();
+    }
+    if (doRefreshImage)
+    {
+        drawable->refreshImage();
+        drawable->update();
+    }
 
     return readyWrite();
 }
@@ -287,7 +337,7 @@ AVPixelFormats QPainterWriter::supportedPixelFormats() const
 void QPainterWriter::writeVideo(const Frame &videoFrame, QMPlay2OSDList &&osdList)
 {
     drawable->osd_list = std::move(osdList);
-    drawable->draw(videoFrame, true, false);
+    drawable->draw(videoFrame);
 }
 
 QString QPainterWriter::name() const

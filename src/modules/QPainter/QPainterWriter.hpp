@@ -15,7 +15,9 @@ public:
     QPainterDrawable(class QPainterWriter &);
     ~QPainterDrawable();
 
-    void draw(const Frame &newVideoFrame, bool, bool);
+    void draw(const Frame &newVideoFrame);
+    void refreshImage();
+    void updateSizes();
 
     void resizeEvent(QResizeEvent *) override;
 
@@ -27,18 +29,21 @@ public:
 
     Frame videoFrame;
     QMPlay2OSDList osd_list;
-    int Brightness {}, Contrast {}, Gamma {};
+    int Brightness {}, Contrast {100}, Gamma {};
 private:
     void paintEvent(QPaintEvent *) override;
     bool event(QEvent *) override;
 
+    void updateSmoothTransform();
+
     int X {}, Y {}, W {}, H {}, imgW {}, imgH {};
+    int videoW {}, videoH {};
     int osdX {}, osdY {}, osdW {}, osdH {};
     QPainterWriter &writer;
     QImage img;
     ImgScaler imgScaler;
     QPoint m_videoOffset {}, m_osdOffset {}, m_mousePos {};
-    bool m_smoothTransform {}, m_moveVideo {}, m_moveOSD {};
+    bool m_smoothTransform {}, m_moveVideo {}, m_moveOSD {}, m_hasOsd {};
 };
 
 /**/
