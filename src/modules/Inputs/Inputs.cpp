@@ -192,7 +192,7 @@ void AddD::channelsChanged(int c)
     layout->addWidget(hzW, 2, 0, 1, 2);
     if (moduleSetsW)
     {
-        hzW->connectFreqs(moduleSetsW, [this] {
+        hzW->connectFreqs(moduleSetsW, [moduleSetsW = moduleSetsW] {
             moduleSetsW->applyFreqs();
         });
     }

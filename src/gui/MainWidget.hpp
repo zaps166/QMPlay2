@@ -183,7 +183,6 @@ private:
 #endif
 
     SettingsWidget *settingsW;
-    QMetaObject::Connection m_settingsDestroyedConn;
     AboutWidget *aboutW;
     bool isCompactView, wasShow, fullScreen, seekSFocus, m_restoreWindowOnVideo = false;
     bool m_fullscreenPanelsRightSide = false;

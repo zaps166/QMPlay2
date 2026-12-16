@@ -302,8 +302,8 @@ MainWidget::MainWidget(QList<QPair<QString, QString>> &arguments)
 
     connect(playlistDock, &PlaylistDock::play, &playC, &PlayClass::play);
     connect(playlistDock, &PlaylistDock::repeatEntry, &playC, &PlayClass::repeatEntry);
-    connect(playlistDock, &PlaylistDock::stop, &playC, [this] {
-        playC.stop();
+    connect(playlistDock, &PlaylistDock::stop, &playC, [pc = &playC] {
+        pc->stop();
     });
     connect(playlistDock, &PlaylistDock::addAndPlayRestoreWindow, this, [this] {
         m_restoreWindowOnVideo = true;
@@ -1440,19 +1440,16 @@ void MainWidget::showSettings(const QString &moduleName)
             fullScreenDockWidgetState.clear();
             m_compactViewDockWidgetState.clear();
         });
-        m_settingsDestroyedConn = connect(settingsW, &QObject::destroyed, this, [this] {
-            showSettings();
+        connect(settingsW, &QObject::destroyed, this, [this] {
+            if (sender() == settingsW)
+                settingsW = nullptr;
         });
     }
     else
     {
-        bool showAgain = sender() != settingsW;
-        if (showAgain)
-            disconnect(m_settingsDestroyedConn);
         settingsW->close();
         settingsW = nullptr;
-        if (showAgain)
-            showSettings(moduleName);
+        showSettings(moduleName);
     }
 }
 void MainWidget::showSettings()
@@ -1565,7 +1562,8 @@ void MainWidget::about()
             aboutW->setWindowFlag(Qt::WindowStaysOnTopHint);
         aboutW->show();
         connect(aboutW, &QObject::destroyed, this, [this] {
-            about();
+            if (sender() == aboutW)
+                aboutW = nullptr;
         });
     }
     else
