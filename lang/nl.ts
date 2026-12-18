@@ -1334,6 +1334,10 @@
         <translation>Toon ondertiteling van YouTube. Hierbij wordt de standaard ondertiteltaal en QMPlay2-taal gevolgd.</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Automatische audiotranslatie door YouTube toestaan</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Voorkeursvideocodec: </translation>
     </message>

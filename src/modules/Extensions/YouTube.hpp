@@ -139,6 +139,7 @@ private:
     NetworkAccess net;
 
     bool m_allowSubtitles;
+    bool m_allowAutoTranslatedAudio = false;
 
     QActionGroup *m_qualityGroup = nullptr, *m_sortByGroup = nullptr;
 

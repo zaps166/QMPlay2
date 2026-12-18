@@ -374,6 +374,7 @@ bool YouTube::set()
 
     resultsW->setColumnCount(sets().getBool("YouTube/ShowUserName") ? 3 : 2);
     m_allowSubtitles = sets().getBool("YouTube/Subtitles");
+    m_allowAutoTranslatedAudio = sets().getBool("YouTube/AllowAutoTranslatedAudio");
     m_sortByIdx = qBound(0, sets().getInt("YouTube/SortBy"), 3);
     m_sortByGroup->actions().at(m_sortByIdx)->setChecked(true);
     return true;
@@ -1233,12 +1234,20 @@ QStringList YouTube::getYouTubeVideo(const QString &param, const QString &url, I
     m_itagsMutex.unlock();
 
     QHash<int, QPair<QStringList, QStringList>> itagsData;
+    QSet<QString> addedAudioFormats;
+
+    QList<QJsonObject> sortedFormats;
+    sortedFormats.reserve(formats.size());
+    for (auto &&formatVal : formats)
+        sortedFormats.append(formatVal.toObject());
+    std::stable_partition(sortedFormats.begin(), sortedFormats.end(), [](const QJsonObject &format) {
+        return !format["protocol"].toString().contains("dash", Qt::CaseInsensitive);
+    });
 
     double timeToWait = 0.0;
 
-    for (auto &&formatVal : formats)
+    for (auto &&format : std::as_const(sortedFormats))
     {
-        const auto format = formatVal.toObject();
         if (format.isEmpty())
             continue;
 
@@ -1251,18 +1260,30 @@ QStringList YouTube::getYouTubeVideo(const QString &param, const QString &url, I
 
         const auto itagStr = format["format_id"].toString().split('-');
         const auto note = format[QStringLiteral("format_note")].toString();
+        const auto language = format[QStringLiteral("language")].toString();
         const auto itag = itagStr.value(0).toInt();
         const auto url = format["url"].toString();
         const auto ext = format["ext"].toString();
-        if (itag != 0 && !url.isEmpty() && !ext.isEmpty() && (!note.contains(QStringLiteral("DRC")) || sets().getBool(QStringLiteral("YouTube/AllowDRC"))))
+        const bool isDrc = note.contains(QStringLiteral("DRC"));
+        const bool isAutoTranslatedAudio = note.contains(QStringLiteral("dubbed"), Qt::CaseInsensitive) || url.contains(QStringLiteral("dubbed-auto"), Qt::CaseInsensitive);
+        if (itag != 0 && !url.isEmpty() && !ext.isEmpty()
+            && (!isDrc || sets().getBool(QStringLiteral("YouTube/AllowDRC")))
+            && (!isAutoTranslatedAudio || m_allowAutoTranslatedAudio))
         {
-            itagsData[itag].first += url;
-            itagsData[itag].second += "." + ext;
             if (audioItags.contains(itag))
             {
-                urlLanguages[url] = format[QStringLiteral("language")].toString();
+                const auto formatKey = QStringLiteral("%1|%2|%3|%4")
+                    .arg(itag)
+                    .arg(language, isDrc ? QStringLiteral("1") : QStringLiteral("0"), isAutoTranslatedAudio ? QStringLiteral("1") : QStringLiteral("0"));
+                if (addedAudioFormats.contains(formatKey))
+                    continue;
+                addedAudioFormats.insert(formatKey);
+                urlLanguages[url] = language;
                 urlNotes[url] = note;
             }
+
+            itagsData[itag].first += url;
+            itagsData[itag].second += "." + ext;
             if (format.contains(QStringLiteral("available_at")))
             {
                 if (const auto availableAt = format[QStringLiteral("available_at")].toDouble(); qIsFinite(availableAt))

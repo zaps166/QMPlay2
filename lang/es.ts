@@ -1470,6 +1470,10 @@
         <translation>Demultiplexor</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Permitir la traducción automática de audio por YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Códec de vídeo preferido: </translation>
     </message>

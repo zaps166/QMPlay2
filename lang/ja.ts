@@ -1471,6 +1471,10 @@
         <translation>デマルチプレクサ</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>YouTube による音声の自動翻訳を許可する</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>優先するビデオコーデック: </translation>
     </message>

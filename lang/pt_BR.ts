@@ -1338,6 +1338,10 @@
         <translation>Exibir legendas do YouTube. Segue o idioma padrão das legendas e do QMPlay2.</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Permitir tradução automática de áudio pelo YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation type="unfinished"></translation>
     </message>

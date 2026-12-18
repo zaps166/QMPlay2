@@ -1478,6 +1478,10 @@
         <translation>عكس حالة القناة اليمنى</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>السماح بالترجمة التلقائية للصوت من YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>ترميز الفيديو المفضل: </translation>
     </message>

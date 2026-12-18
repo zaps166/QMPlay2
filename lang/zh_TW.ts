@@ -1478,6 +1478,10 @@
         <translation>反相右聲道</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>允許 YouTube 自動翻譯音訊</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>偏好的視訊編解碼器：</translation>
     </message>

@@ -1478,6 +1478,10 @@
         <translation>Αντιστροφή φάσης στο δεξί κανάλι</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Να επιτρέπεται η αυτόματη μετάφραση ήχου από το YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Προτιμώμενος κωδικοποιητής βίντεο: </translation>
     </message>

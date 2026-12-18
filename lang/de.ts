@@ -1477,6 +1477,10 @@
         <translation>Phasenumkehr im rechten Kanal</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Automatische Audioübersetzung durch YouTube erlauben</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Bevorzugter Videocodec: </translation>
     </message>

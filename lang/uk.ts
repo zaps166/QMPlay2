@@ -1478,6 +1478,10 @@
         <translation>Реверс фази в правому каналі</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Дозволити автоматичний переклад звуку від YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Бажаний відеокодек: </translation>
     </message>

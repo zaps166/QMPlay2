@@ -1326,6 +1326,10 @@
         <translation>Feliratok megjelenítése a YouTube-ról, az alapértelmezett feliratnyelv és a QMPlay2 nyelve szerint.</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>A YouTube automatikus hangfordításának engedélyezése</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Előnyben részesített videokodek: </translation>
     </message>

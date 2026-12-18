@@ -52,6 +52,7 @@ Extensions::Extensions() :
     init("YouTube/PreferredCodec", "VP9");
     init("YouTube/QualityPreset", YouTube::getQualityPresets().at(3));
     init("YouTube/AllowVp9HDR", false);
+    init("YouTube/AllowAutoTranslatedAudio", false);
 #endif
 
 #ifdef USE_LASTFM
@@ -158,6 +159,9 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     subtitlesB->setToolTip(tr("Display subtitles from YouTube. Follow default subtitles language and QMPlay2 language."));
     subtitlesB->setChecked(sets().getBool("YouTube/Subtitles"));
 
+    m_allowAutoTranslatedAudio = new QCheckBox(tr("Allow automatic audio translation by YouTube"));
+    m_allowAutoTranslatedAudio->setChecked(sets().getBool("YouTube/AllowAutoTranslatedAudio"));
+
     int idx;
 
     m_preferredCodec = new QComboBox;
@@ -178,11 +182,12 @@ ModuleSettingsWidget::ModuleSettingsWidget(Module &module) :
     layout = new QGridLayout(youTubeB);
     layout->addWidget(userNameB, 0, 0, 1, 2);
     layout->addWidget(subtitlesB, 1, 0, 1, 2);
-    layout->addWidget(new QLabel(tr("Preferred video codec: ")), 2, 0, 1, 1);
-    layout->addWidget(m_preferredCodec, 2, 1, 1, 1);
-    layout->addWidget(new QLabel(tr("Preferred quality: ")), 3, 0, 1, 1);
-    layout->addWidget(qualityPreset, 3, 1, 1, 1);
-    layout->addWidget(m_allowVp9Hdr, 4, 0, 1, 2);
+    layout->addWidget(m_allowAutoTranslatedAudio, 2, 0, 1, 2);
+    layout->addWidget(new QLabel(tr("Preferred video codec: ")), 3, 0, 1, 1);
+    layout->addWidget(m_preferredCodec, 3, 1, 1, 1);
+    layout->addWidget(new QLabel(tr("Preferred quality: ")), 4, 0, 1, 1);
+    layout->addWidget(qualityPreset, 4, 1, 1, 1);
+    layout->addWidget(m_allowVp9Hdr, 5, 0, 1, 2);
     layout->setContentsMargins(2, 2, 2, 2);
 #endif
 
@@ -250,6 +255,7 @@ bool ModuleSettingsWidget::saveSettings()
     changed |= sets().maybeSet("YouTube/QualityPreset", qualityPreset->currentText());
     changed |= sets().maybeSet("YouTube/PreferredCodec", m_preferredCodec->currentText());
     changed |= sets().maybeSet("YouTube/AllowVp9HDR", m_allowVp9Hdr->isChecked());
+    changed |= sets().maybeSet("YouTube/AllowAutoTranslatedAudio", m_allowAutoTranslatedAudio->isChecked());
 #endif
 
 #ifdef USE_LASTFM

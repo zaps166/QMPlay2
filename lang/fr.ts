@@ -1475,6 +1475,10 @@
         <translation>Inverser la phase du canal de droite</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Autoriser la traduction audio automatique par YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation type="unfinished"></translation>
     </message>

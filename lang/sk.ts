@@ -1478,6 +1478,10 @@
         <translation>Otočiť fázu pravého kanála</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Povoliť automatický preklad zvuku od YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Uprednostňovaný videokodek: </translation>
     </message>

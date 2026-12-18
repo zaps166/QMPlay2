@@ -1538,6 +1538,10 @@
         <translation>Wyświetla napisy z YouTube. Uwzględnia domyślny język dla napisów oraz język QMPlay2.</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Zezwalaj na automatyczne tłumaczenie dźwięku przez YouTube</translation>
+    </message>
+    <message>
         <source>Decoder enabled</source>
         <translation>Dekoder włączony</translation>
     </message>

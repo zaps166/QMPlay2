@@ -1481,6 +1481,10 @@
         <translation>Sağ kanal evresini tersine çevir</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>YouTube tarafından otomatik ses çevirisine izin ver</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Tercih edilen video kodlayıcısı: </translation>
     </message>

@@ -1474,6 +1474,10 @@
         <translation>Программный декодер</translation>
     </message>
     <message>
+        <source>Allow automatic audio translation by YouTube</source>
+        <translation>Разрешить автоматический перевод звука от YouTube</translation>
+    </message>
+    <message>
         <source>Preferred video codec: </source>
         <translation>Предпочитаемый кодек видео: </translation>
     </message>
