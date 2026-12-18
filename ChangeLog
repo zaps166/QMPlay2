@@ -1,3 +1,17 @@
+Changes in QMPlay2 26.12.xx:
+    - add option to allow automatic audio translation on YouTube,
+    - download covers from Deezer instead of Last.fm,
+    - add gamma, rotation and video/OSD panning in QPainter,
+    - add real 10-bit OpenGL support (opt-in via QMPLAY2_OPENGL_10BIT),
+    - improve Vulkan HQ downscale quality,
+    - fix DXV YCgCo and NotchLC colorspaces,
+    - fix zoom and predefined aspect ratio rounding errors,
+    - refactor settings apply flow,
+    - fix YouTube itags bug and wait for stream availability,
+    - require RubberBand 3.1,
+    - update translations,
+    - other minor fixes,
+
 Changes in QMPlay2 26.08.02:
     - don't close panel when mouse is pressed inside window on full screen (regression fix),
     - use BT.2020 surface for BT.2020 videos in Vulkan (enabled by default for Wayland),
