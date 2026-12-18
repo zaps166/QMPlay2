@@ -70,8 +70,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation type="unfinished"></translation>
+        <source>Credits</source>
+        <translation>Crédits</translation>
     </message>
     <message>
         <source>GitHub download page</source>

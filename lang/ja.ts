@@ -70,8 +70,8 @@
         <translation>ビデオとオーディオのプレイヤー</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>寄稿者</translation>
+        <source>Credits</source>
+        <translation>クレジット</translation>
     </message>
     <message>
         <source>GitHub download page</source>

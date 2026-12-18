@@ -58,8 +58,8 @@
         <translation>Log de alterações</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Contribuidores</translation>
+        <source>Credits</source>
+        <translation>Créditos</translation>
     </message>
     <message>
         <source>Clear log</source>

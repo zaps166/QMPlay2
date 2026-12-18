@@ -70,8 +70,8 @@
         <translation>Video ve ses oynatıcısı</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Katkıda bulunanlar</translation>
+        <source>Credits</source>
+        <translation>Emeği geçenler</translation>
     </message>
     <message>
         <source>GitHub download page</source>

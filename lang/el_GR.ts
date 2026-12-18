@@ -70,8 +70,8 @@
         <translation>αναπαραγωγέας ήχου και εικόνας</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Συνεισφέροντες</translation>
+        <source>Credits</source>
+        <translation>Συντελεστές</translation>
     </message>
     <message>
         <source>GitHub download page</source>

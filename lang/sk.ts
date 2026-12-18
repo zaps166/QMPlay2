@@ -70,8 +70,8 @@
         <translation>prehrávač videa a zvuku</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Prispievatelia</translation>
+        <source>Credits</source>
+        <translation>Poďakovanie</translation>
     </message>
     <message>
         <source>GitHub download page</source>

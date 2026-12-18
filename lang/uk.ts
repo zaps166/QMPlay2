@@ -70,8 +70,8 @@
         <translation>аудіо- та відеопрогравач</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Співавтори</translation>
+        <source>Credits</source>
+        <translation>Автори</translation>
     </message>
     <message>
         <source>GitHub download page</source>

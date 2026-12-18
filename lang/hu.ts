@@ -58,8 +58,8 @@
         <translation>Változásnapló</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Közreműködők</translation>
+        <source>Credits</source>
+        <translation>Köszönetnyilvánítás</translation>
     </message>
     <message>
         <source>Clear log</source>

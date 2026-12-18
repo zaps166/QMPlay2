@@ -70,8 +70,8 @@
         <translation>проигрыватель видео и аудио</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Участники</translation>
+        <source>Credits</source>
+        <translation>Авторы</translation>
     </message>
     <message>
         <source>GitHub download page</source>

@@ -70,8 +70,8 @@
         <translation>视频和音频播放器</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>协助开发</translation>
+        <source>Credits</source>
+        <translation>鸣谢</translation>
     </message>
     <message>
         <source>GitHub download page</source>

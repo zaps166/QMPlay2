@@ -70,8 +70,8 @@
         <translation>مشغل الفيديو والصوت</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>المساهمين</translation>
+        <source>Credits</source>
+        <translation>الشكر والتقدير</translation>
     </message>
     <message>
         <source>GitHub download page</source>

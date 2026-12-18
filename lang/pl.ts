@@ -70,8 +70,8 @@
         <translation>odtwarzacz filmów i dźwięku</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Osoby wspierające</translation>
+        <source>Credits</source>
+        <translation>Podziękowania</translation>
     </message>
     <message>
         <source>GitHub download page</source>

@@ -58,8 +58,8 @@
         <translation>Wijzigingslog</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Bijdragers</translation>
+        <source>Credits</source>
+        <translation>Colofon</translation>
     </message>
     <message>
         <source>Clear log</source>

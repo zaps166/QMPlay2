@@ -60,7 +60,7 @@ AboutWidget::AboutWidget()
     auE->setFrameShadow(QFrame::Plain);
     auE->setReadOnly(true);
     auE->viewport()->setProperty("cursor", QCursor(Qt::ArrowCursor));
-    tabW->addTab(auE, tr("Contributors"));
+    tabW->addTab(auE, tr("Credits"));
 
     clrLogB = new QPushButton;
     clrLogB->setText(tr("Clear log"));
@@ -99,7 +99,7 @@ void AboutWidget::showEvent(QShowEvent *)
         cl.close();
     }
 
-    QFile au(QMPlay2Core.getShareDir() + "AUTHORS");
+    QFile au(QMPlay2Core.getShareDir() + "CREDITS");
     if (au.open(QFile::ReadOnly))
     {
         auE->setPlainText(au.readAll());

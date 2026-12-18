@@ -70,8 +70,8 @@
         <translation>Video-und Audio-Player</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Mitwirkende</translation>
+        <source>Credits</source>
+        <translation>Danksagungen</translation>
     </message>
     <message>
         <source>GitHub download page</source>

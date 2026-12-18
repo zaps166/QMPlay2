@@ -70,8 +70,8 @@
         <translation>reproductor de audio y vídeo</translation>
     </message>
     <message>
-        <source>Contributors</source>
-        <translation>Colaboradores</translation>
+        <source>Credits</source>
+        <translation>Créditos</translation>
     </message>
     <message>
         <source>GitHub download page</source>
