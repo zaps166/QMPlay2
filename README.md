@@ -33,12 +33,10 @@ Table of Contents
 - run the following command: `yay -S qmplay2-git`
 
 #### Easy installation on openSUSE
-- Don't mix FFmpeg from different repositories!
-- Run the following commands:
+
 ##### openSUSE Tumbleweed
+- Run the following command:
 ```sh
-sudo zypper ar https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed Packman
-sudo zypper dup --allow-vendor-change --from "Packman"
 sudo zypper in QMPlay2
 ```
 #### Easy installation on Fedora
@@ -62,7 +60,7 @@ sudo dnf install qmplay2
 
 ## YouTube
 
-You can change the default audio and video quality of YouTube contents. Click on the "Settings" icon on the left of the search bar, change the order of audio and/or video quality priorities and apply changes.
+You can change the default audio and video quality of YouTube contents. Use the quality button on the left of the search bar to select a quality preset, or click on the "Settings" icon to configure the preferred video codec and quality preset in the Extensions module settings and apply changes.
 If the chosen quality can't be found on YouTube content, QMPlay2 will try using the next entry on the quality list.
 
 YouTube videos don't work without external "yt-dlp" software, so QMPlay2 will download it automatically. You can remove downloaded "yt-dlp" from settings.
@@ -112,7 +110,7 @@ Hardware acceleration is disabled by default, but you can enable it in "Settings
 
 ### VA-API + OpenGL information:
 
-VA-API + OpenGL uses EGL for OpenGL context creation. On X11 QMPlay2 tries to detect if EGL can be used, but the detection can fail. In this case you can try do it manually: `export QT_XCB_GL_INTEGRATION=xcb_glx` and run QMPlay2 from command line. If everything is working properly, you can export this variable globally. In case of multiple GPUs installed in system VA-API requires to use the same device as OpenGL. QMPlay2 detects it automatically, but if the detection fails, try to do it manually, e.g.: `export QMPLAY2_EGL_CARD_FILE_PATH=/dev/dri/card1` and run QMPlay2 from command line. If everything is working properly, you can export this variable globally.
+VA-API + OpenGL uses EGL for OpenGL context creation. On X11 QMPlay2 tries to detect if EGL can be used, but the detection can fail. In case of multiple GPUs installed in system VA-API requires to use the same device as OpenGL. QMPlay2 detects it automatically, but if the detection fails, try to do it manually, e.g.: `export QMPLAY2_EGL_CARD_FILE_PATH=/dev/dri/card1` and run QMPlay2 from command line. If everything is working properly, you can export this variable globally.
 
 ## Deinterlacing
 
@@ -206,11 +204,14 @@ For CMake build be sure that you have CMake 3.16 or higher.
 ### You need devel packages:
 
 #### Necessary:
-- Qt5 >= 5.15.2:
-    - Qt5DBus - Linux/BSD only,
-    - Qt5Svg - for SVG icons,
-    - Qt5Qml - for MediaBrowser,
-    - Qt6Core5Compat - for Qt6,
+- Qt 6 >= 6.1 (default) or Qt 5 >= 5.15.2 (with `-DBUILD_WITH_QT6=OFF`):
+    - Widgets and GUI modules (base),
+    - DBus - Linux/BSD only,
+    - Svg - for SVG icons,
+    - Qml - for MediaBrowser,
+    - OpenGLWidgets - for OpenGL support (Qt 6 only),
+    - LinguistTools - for translations,
+    - Core5Compat - for QTextCodec (Qt 6 only),
 - FFmpeg >= 4.0:
     - libavformat - requires OpenSSL or GnuTLS for https support,
     - libavcodec - for FFmpeg module only,
@@ -231,6 +232,7 @@ For CMake build be sure that you have CMake 3.16 or higher.
 - AudioCD: libcdio and libcddb,
 - ALSA (Linux only): libasound,
 - OpenMPT: libopenmpt,
+- RubberBand >= 3.1: rubberband,
 - PipeWire - libpipewire,
 - PulseAudio - libpulse-simple,
 - PortAudio: portaudio (v19),
@@ -238,11 +240,11 @@ For CMake build be sure that you have CMake 3.16 or higher.
 
 ### Dependencies:
 
-##### Arch Linux / Manjaro Linux dependencies
+##### Arch Linux dependencies
 
 - Common packages:
 ```sh
-sudo pacman -S cmake ninja gcc pkg-config ffmpeg libass libva libxv alsa-lib libcdio taglib libcddb libpulse libgme libsidplayfp qt6-base qt6-tools qt6-5compat qt6-svg qt6-declarative pipewire
+sudo pacman -S cmake ninja gcc pkg-config ffmpeg libass libva libxv alsa-lib libcdio taglib libcddb libpulse libgme libsidplayfp rubberband shaderc qt6-base qt6-tools qt6-5compat qt6-svg qt6-declarative pipewire
 ```
 
 ### Running the compilation for Linux/BSD using CMake:
@@ -254,57 +256,10 @@ sudo pacman -S cmake ninja gcc pkg-config ffmpeg libass libva libxv alsa-lib lib
     - if CMake finishes without errors, run: `ninja -C build`,
     - if compiling finishes without errors, install it: `sudo ninja -C build install`.
 
-CMake options (option - default value: description):
-- CMake options and the default settings:
-    - `CMAKE_INSTALL_PREFIX` - mostly it is `/usr/local`: installation directory.
-    - `CMAKE_BUILD_TYPE` - `Release`.
-    - `LANGUAGES` - `All` - a space-separated list of translations to compile into QMPlay2.
-    - `SOLID_ACTIONS_INSTALL_PATH` - Linux/BSD only, autodetect: you can specify the path manually.
-    - `SET_INSTALL_RPATH` - non-Windows only, `ON` on macOS, `OFF` anywhere else: sets RPATH after installation.
-    - `USE_FFMPEG` - ON: enable/disable FFmpeg module.
-    - `USE_FFMPEG_VKVIDEO`: autodetect: enabled if Vulkan is enabled and FFmpeg version is >= 6.1.
-    - `USE_FFMPEG_VAAPI`: autodetect: enabled if libva, libva-drm, and egl exist.
-    - `USE_FFMPEG_AVDEVICE` - autodetect on Linux, `OFF` on non-Linux OS: it allows to use e.g. V4L2 devices.
-    - `USE_INPUTS` - ON: enable/disable Inputs module.
-    - `USE_EXTENSIONS` - ON: enable/disable Extensions module.
-    - `USE_MPRIS2` - Linux/BSD only, `ON`: enable/disable MPRIS2 in Extensions module.
-    - `USE_VISUALIZATIONS` - ON: enable/disable Visualizations module.
-    - `USE_AUDIOFILTERS` - ON: enable/disable AudioFilters module.
-    - `USE_VIDEOFILTERS` - ON: enable/disable VideoFilters module.
-    - `USE_OPENGL` - `ON`: enable/disable OpenGL support.
-    - `USE_VULKAN` - autodetect: enable/disable Vulkan support.
-    - `USE_AUDIOCD` - autodetect: enabled if libcdio and libcddb exist: enable/disable AudioCD module.
-    - `USE_ALSA` - `ON` on Linux: enable/disable ALSA module.
-    - `USE_PORTAUDIO` - `ON` on non-Linux OS: enable/disable PortAudio module.
-    - `USE_PULSEAUDIO` - autodetect on Linux/BSD, `OFF` anywhere else: enable/disable PulseAudio module.
-    - `USE_XVIDEO` - autodetect on X11: enabled if libxv exists: enable/disable XVideo module.
-    - `USE_CHIPTUNE_GME` - autodetect: enabled if libgme exists.
-    - `USE_CHIPTUNE_SID` - autodetect: enabled if libsidplayfp exists.
-    - `USE_TAGLIB` - `ON`: enable/disable tag editor.
-    - `USE_CMD` - Windows only, `OFF`.
-    - `USE_LASTFM` - `ON`: enable/disable LastFM in Extensions module.
-    - `USE_LIBASS` - `ON`: enable/disable libass (subtitles engine) dependency.
-    - `USE_CUVID` - `ON`: enable/disable CUVID module.
-    - `USE_LYRICS` - `ON`: enable/disable lyrics module.
-    - `USE_MEDIABROWSER` - `ON`: enable/disable MediaBrowser module.
-    - `USE_RADIO` - `ON`: enable/disable Radio Browser module.
-    - `USE_YOUTUBE` - `ON`: enable/disable YouTube module.
-    - `USE_ASAN` - `OFF`: enable/disable address sanitizer.
-    - `USE_UBSAN` - `OFF`: enable/disable undefined behavior sanitizer.
-    - `CMAKE_INTERPROCEDURAL_OPTIMIZATION` - `OFF`: enable/disable link-time code generation (LTO).
-    - `USE_GIT_VERSION` - `ON`: append Git HEAD to QMPlay2 version (if exists).
-    - `USE_UPDATES` - `ON`: enable/disable software updates.
-    - `FIND_HWACCEL_DRIVERS_PATH` - `OFF`: Find drivers path for hwaccel, useful for universal package.
-    - `BUILD_WITH_QT6` - ON: Build with Qt6.
-
-Using other Qt installation of CMake:
-- `Qt6Widgets_DIR`: path to the Qt6Widgets cmake directory (e.g. `~/qtbase/lib/cmake/Qt6Widgets`).
-- `Qt6DBus_DIR`: path to the Qt6DBus cmake directory (e.g. `~/qtbase/lib/cmake/Qt66Bus`).
-- `Qt6LinguistTools_DIR`: path to the Qt6LinguistTools cmake directory (e.g. `~/qtbase/lib/cmake/Qt6LinguistTools`).
-- `Qt6Svg_DIR`: path to the Qt6Svg cmake directory (e.g. `~/qtbase/lib/cmake/Qt6Svg`).
-- `Qt6Qml_DIR`: path to the Qt6Qml cmake directory (e.g. `~/qtbase/lib/cmake/Qt6Qml`).
-
-Every CMake option must be prepended with `-D` and new value is set after `=`.
+To list all available CMake options with their default values and descriptions, run:
+```sh
+cmake -GNinja -LAH -B build -S .
+```
 
 You can strip binaries during installation to save disk space: `sudo ninja -C build install/strip`.
 
@@ -342,7 +297,7 @@ sudo ninja -C build uninstall
 
 #### macOS:
 
-- Install [Brew](http://brew.sh) and developer command line tools.
+- Install [Brew](https://brew.sh) and developer command line tools.
 - Download and install Qt6 for macOS (ignore errors about missing XCode if any).
 - Download and install CMake for macOS:
  - create symlink for `cmake` CLI (from Bundle) to `/usr/local/bin`.
