@@ -71,7 +71,7 @@
     </message>
     <message>
         <source>Credits</source>
-        <translation>Автори</translation>
+        <translation>Подяки</translation>
     </message>
     <message>
         <source>GitHub download page</source>
