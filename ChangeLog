@@ -1,4 +1,4 @@
-Changes in QMPlay2 26.12.xx:
+Changes in QMPlay2 26.12.21:
     - add option to allow automatic audio translation on YouTube,
     - download covers from Deezer instead of Last.fm,
     - add gamma, rotation and video/OSD panning in QPainter,

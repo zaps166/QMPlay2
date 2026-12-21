@@ -8,7 +8,7 @@
 #ifndef QMPlay2GitHEAD
     #define QMPlay2GitHEAD
 #endif
-#define QMPlay2Version "26.08.02" QMPlay2GitHEAD
+#define QMPlay2Version "26.12.21" QMPlay2GitHEAD
 
 QByteArray Version::get()
 {
