@@ -64,13 +64,16 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOMOC_COMPILER_PREDEFINES OFF)
 
-option(USE_FULL_PCH "Use full precompiled headers (also with QMPlay2 headers)" OFF)
+option(USE_PCH "Use precompiled headers" ON)
+add_feature_info("PCH" USE_PCH "Use precompiled headers")
+
+option(USE_FULL_PCH "Use precompiled headers for all includes (also with QMPlay2 headers)" OFF)
 add_feature_info("Full PCH" USE_FULL_PCH "Use full precompiled headers")
 
 macro(qmplay2_add_precompile_headers SingleHeader)
     if(USE_FULL_PCH)
         target_precompile_headers(${PROJECT_NAME} PRIVATE ${ARGN})
-    else()
+    elseif(USE_PCH)
         target_precompile_headers(${PROJECT_NAME} PRIVATE ${SingleHeader})
     endif()
 endmacro()
