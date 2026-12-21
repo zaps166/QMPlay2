@@ -14,14 +14,18 @@ static QRecursiveMutex g_mutex;
 
 static inline QString getYtDlpFileName()
 {
+#ifdef Q_OS_MACOS
+    return "yt-dlp_macos";
+#else
     return "yt-dlp"
-#ifdef Q_OS_WIN
-# ifdef Q_PROCESSOR_X86_32
+# ifdef Q_OS_WIN
+#  ifdef Q_PROCESSOR_X86_32
         "_x86"
-# endif
+#  endif
         ".exe"
-#endif
+# endif
     ;
+#endif
 }
 
 static QString getCustomFilePath()
