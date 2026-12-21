@@ -1051,6 +1051,8 @@ bool Downloader::modifyConvertAction(QAction *action, bool addRemoveButton)
     }
 
     QFormLayout *layout = new QFormLayout(&dialog);
+    layout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+    layout->setRowWrapPolicy(QFormLayout::DontWrapRows);
     layout->setContentsMargins(4, 4, 4, 4);
     layout->setSpacing(4);
     layout->addRow(tr("Preset name"), nameE);
