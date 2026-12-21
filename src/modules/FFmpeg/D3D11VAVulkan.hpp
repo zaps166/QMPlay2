@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <FFmpegHeaders.hpp>
+
 #include <vulkan/VulkanHWInterop.hpp>
 
 using Microsoft::WRL::ComPtr;
