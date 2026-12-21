@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include <Demuxer.hpp>
-
 #include <ChiptuneHeaders.hpp>
+
+#include <Demuxer.hpp>
 
 class Reader;
 
