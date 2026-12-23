@@ -14,7 +14,7 @@ static QRecursiveMutex g_mutex;
 
 static inline QString getYtDlpFileName()
 {
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS) && defined(USE_YTDLP_MACOS)
     return "yt-dlp_macos";
 #else
     return "yt-dlp"
