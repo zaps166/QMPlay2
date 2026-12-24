@@ -259,6 +259,9 @@ if(USE_YOUTUBEDL)
     list(APPEND QMPLAY2_SRC
         YouTubeDL.cpp
     )
+    if(USE_YTDLP_MACOS)
+        set_source_files_properties(YouTubeDL.cpp PROPERTIES COMPILE_DEFINITIONS USE_YTDLP_MACOS)
+    endif()
 endif()
 
 set(QMPLAY2_RESOURCES
