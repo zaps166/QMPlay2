@@ -408,7 +408,17 @@ foreach(property IN ITEMS LINK_LIBRARIES LINK_DIRECTORIES INCLUDE_DIRECTORIES CO
         "$<TARGET_PROPERTY:${PROJECT_NAME},INTERFACE_${property}>"
     )
 endforeach()
+add_library(libqmplay2_build SHARED IMPORTED GLOBAL)
+set_target_properties(libqmplay2_build PROPERTIES
+    IMPORTED_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}${CMAKE_SHARED_LIBRARY_SUFFIX}"
+)
+if(WIN32)
+    set_target_properties(libqmplay2_build PROPERTIES
+        IMPORTED_IMPLIB "${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_IMPORT_LIBRARY_PREFIX}${PROJECT_NAME}${CMAKE_IMPORT_LIBRARY_SUFFIX}"
+        INTERFACE_LINK_DEPENDS "$<TARGET_LINKER_FILE:${PROJECT_NAME}>"
+    )
+endif()
 target_link_libraries(libqmplay2_iface
     INTERFACE
-    $<TARGET_LINKER_FILE:${PROJECT_NAME}>
+    libqmplay2_build
 )
