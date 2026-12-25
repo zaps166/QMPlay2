@@ -372,17 +372,20 @@ target_link_libraries(${PROJECT_NAME}
     ${LIBQMPLAY2_LIBS}
 )
 if(USE_VULKAN)
-    target_link_libraries(${PROJECT_NAME}
-        PRIVATE
-        $<FILTER:$<TARGET_OBJECTS:QmVk>,EXCLUDE,.*\\.[gp]ch>
+    add_library(QmVk_iface INTERFACE)
+    target_include_directories(QmVk_iface
+        INTERFACE
+        $<TARGET_PROPERTY:QmVk,INTERFACE_INCLUDE_DIRECTORIES>
     )
-    target_compile_definitions(${PROJECT_NAME}
-        PUBLIC
+    target_compile_definitions(QmVk_iface
+        INTERFACE
         $<TARGET_PROPERTY:QmVk,INTERFACE_COMPILE_DEFINITIONS>
     )
-    target_include_directories(${PROJECT_NAME}
+    target_link_libraries(${PROJECT_NAME}
+        PRIVATE
+        QmVk
         PUBLIC
-        $<TARGET_PROPERTY:QmVk,INTERFACE_INCLUDE_DIRECTORIES>
+        QmVk_iface
     )
 endif()
 if(BUILD_WITH_QT6)
