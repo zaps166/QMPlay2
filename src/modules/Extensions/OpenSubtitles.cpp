@@ -381,7 +381,7 @@ void OpenSubtitles::parseXml(const QByteArray &data, QTreeWidgetItem *parentTwi)
             else if (name == QStringLiteral("MovieID"))
             {
                 if (subtitle->movieUrl.isEmpty())
-                    subtitle->movieUrl = getBaseUrl() + attrs.value(QStringLiteral("Link")).toString();
+                    subtitle->movieUrl = getBaseUrl() + attrs.value(QStringLiteral("Link")).toString() + "/xml";
             }
             else if (name == QStringLiteral("SeriesSeason"))
             {
